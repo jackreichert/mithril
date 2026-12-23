@@ -16,3 +16,7 @@ The authors' central conclusion is that **understanding the code and the change 
 ## Why Mithril cites it
 
 `skills/review.md` execute mode treats reading as the weak step and gives the reviewer a stronger way to understand a change: run it. Cited as `BB-MCR`. This paper supports the claim that reading-only review under-delivers on defects and that understanding is the constraint. It does not measure executing reviewers; that part rests on `BB-ET3`.
+
+## Pairs with
+
+- [Sadowski et al. 2018](18-Modern-Code-Review-A-Case-Study-at-Google.md) — the same modern-review definition at Google. Understandability is the origin story there, and the logs show a median change of 24 lines and a median of one reviewer. This note's findings are not rewritten by that study.

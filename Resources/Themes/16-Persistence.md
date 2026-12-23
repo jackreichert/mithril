@@ -16,7 +16,7 @@ Most "ORM problems" are pattern mismatches: a team picks a mapping technology be
 - **Transactions: short, deliberate, isolation-aware** (PEAA ch. 5; DDIA ch. 7) — the transaction boundary is a *use case*, not a method that happens to touch the DB (and one aggregate, in Theme 06 terms). Isolation levels are a menu of permitted anomalies: read committed (non-repeatable reads allowed), snapshot/repeatable read (write skew allowed — the on-call-doctors bug), serializable (correct, contended). The finding pattern: code assuming serializable behavior while the connection defaults to read committed.
 - **Concurrency across think-time** (PEAA offline-concurrency) — a user edit spanning minutes can't hold a DB transaction. **Optimistic Offline Lock** (version column, conflict on stale write — the default), **Pessimistic Offline Lock** (reserve first — when conflicts are common and merges are painful), **Coarse-Grained Lock** (one version for an aggregate). Missing version checks on read-modify-write over user think-time = silent lost updates.
 - **Resources leak by default** (Bloch items 7–9) — connections, statements, cursors are non-memory resources; GC finalization is not a strategy. try-with-resources/`using`/context-manager idioms make release deterministic; a connection acquired outside such a scope is a leak the load test will find in production.
-- **Schema evolves by expand–contract** (CD ch. 12; Theme 14) — the data layer's deployment contract: migrations versioned in the repo, backward-compatible one release each way, destructive steps deferred a release.
+- **Schema evolves by expand–contract** (CD ch. 12; Theme 14; *Refactoring Databases*) — the data layer's deployment contract: migrations versioned in the repo, backward-compatible one release each way, destructive steps deferred a release. Ambler and Sadalage add the catalog test: the move is a refactoring only when behavior is preserved across that window. A change that alters results is a transformation.
 
 ## Key concepts & frameworks
 
@@ -36,6 +36,7 @@ Most "ORM problems" are pattern mismatches: a team picks a mapping technology be
 - [**Domain-Driven Design** — Evans](../Books/Domain-Systems-Design/10-Domain-Driven-Design.md) — repositories and aggregate-shaped consistency.
 - [**Effective Java** — Bloch](../Books/Language-Specific/22-Effective-Java.md) — items 7–9: resource lifecycle discipline.
 - [**Continuous Delivery** — Humble & Farley](../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — ch. 12: managing data (expand–contract).
+- [**Refactoring Databases** — Ambler & Sadalage](../Books/Canon/47-Refactoring-Databases.md) — which schema moves preserve behavior, and the transition window when the database is shared.
 
 ## What the skill encodes (operational checklist)
 

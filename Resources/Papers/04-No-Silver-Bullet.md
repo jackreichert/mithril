@@ -16,27 +16,18 @@ Almost 40 years later: still true.
 ## The core distinction
 
 ### Essential difficulties
-Inherent in the nature of software:
+Essence is the difficulty inherent in the nature of the software: the specification, design, and testing of the conceptual construct. Brooks, following Aristotle, divides the difficulties into essence and accident. Accident is what attends production today and is not inherent. Essence is not a synonym for "the user's problem." That narrower use belongs to Moseley and Marks.
 - **Complexity** — software is "the most complex thing yet built by man." More moving parts than any cathedral, ship, or bridge.
 - **Conformity** — software must conform to *humanly imposed* arbitrary standards (legacy systems, business rules, regulations).
 - **Changeability** — software is constantly modified; its very pliability invites change.
 - **Invisibility** — software has no obvious geometric representation; we can't see it whole.
 
 ### Accidental difficulties
-Imposed by our tools and circumstances. Examples Brooks cites:
-- Awkward syntax.
-- Poor debuggers.
-- Hand-managed memory.
-- Slow compile/edit cycles.
-- Manual deployment.
-
-These can be removed by better tools.
+The abstract's examples are severe hardware constraints, awkward programming languages, and lack of machine time. Better tools can shrink those. Hand-managed memory and manual deployment are later illustrations. They are not the examples the essay lists.
 
 ## The argument
 
-Past 10x productivity gains (assembly → high-level languages, time-sharing, integrated environments) all came from **removing accidental complexity**. By the 1980s, accidental complexity was largely *gone* — most cycles now spent on *essential* complexity.
-
-So no future tool can give 10x because there's no 10x of accidental complexity left to remove. Future gains must come from attacking *essential* complexity, which is fundamentally hard.
+Large past gains (high-level languages, time-sharing, unified programming environments) came from removing accidental difficulty. The order-of-magnitude claim is a conditional hinge. Unless the accidental share is more than nine-tenths of the effort, shrinking every accidental activity to zero time still fails to yield a tenfold improvement. Brooks does not say the accidental residue has already vanished. He estimates that what remains of it is too small, by itself, to be the source of another 10×. Attacks on essence remain hard because essence is the conceptual construct.
 
 ## Brooks's predictions on candidate "silver bullets"
 
@@ -69,5 +60,6 @@ The essential/accidental frame is the most useful tool for evaluating *any* "thi
 
 ## Pairs with
 - **The Mythical Man-Month** ch. 16 (the essay's home).
-- **Out of the Tar Pit** (Moseley & Marks) — restates and refines the thesis.
-- *A Philosophy of Software Design* — practical complexity-management.
+- [Out of the Tar Pit](03-Out-of-the-Tar-Pit.md) — narrows essence to the users' problem, and names required accidental complexity that is separated rather than deleted.
+- [EWD 447](10-On-the-Role-of-Scientific-Thought.md) — the specification as the interface between users and builders. A different cut from essence/accident.
+- *A Philosophy of Software Design* — practical complexity-management. Deep modules are Ousterhout's term.

@@ -7,6 +7,12 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 > **2026-06 expansion:** 13 books (#29–41) were added to close named gaps — concurrency (JCiP), performance & query hygiene (SQL Performance Explained, Database Internals, Systems Performance), reliability/ops (SRE), functional discipline (Grokking Simplicity, Domain Modeling Made Functional), security-by-design (Building Secure and Reliable Systems, Threat Modeling), distributed/integration (Building Microservices, Enterprise Integration Patterns), change-economics (Tidy First?), and DDD how-to (Implementing DDD). Chapter summaries and THEMES.md are updated; skill integration follows.
 >
 > **2026-08 usability expansion:** Steve Krug's *Don't Make Me Think, Revisited* and *Rocket Surgery Made Easy* (#45–46) add task-centered interface heuristics and a lightweight observe-fix-retest practice. Theme 20 and `mithril-usability` own this material, alongside rather than inside the WCAG-focused accessibility layer.
+>
+> **2026-12 gap fill:** Listed, with skill integration following, in the same way the 2026-06 books were listed before they were absorbed. *Refactoring Databases* (#47) is behavior-preserving schema change plus the transition window a shared database requires. *Debugging* (#48, Agans) is the nine-rule search method. *The Design of Everyday Things*, revised edition (#49), is the signifier, gulf, and slip model under Krug. Papers: Saltzer & Schroeder 1975, Thompson 1984, Cook's *How Complex Systems Fail*, and QuickCheck (Claessen & Hughes, ICFP 2000). The 2000 QuickCheck paper specifies properties, generators, conditional properties, and, in section 5.4, Gill's `smaller` extension. Later shrinking libraries are outside that citation. Standards notes: a privacy floor (purpose, minimization, retention) and a memory-safety floor. The existing supply-chain note gains an SPDX license-identity section. These sources are not yet encoded in the skills.
+>
+> **2026-12 primary reading:** The Brooks, Parnas, Tar Pit, Waldo, and QuickCheck notes were corrected against the papers, and five further papers were listed. Skill integration follows. Dijkstra, EWD 447: separation of concerns, with correctness kept apart from desirability. Simon 1962: near-decomposability over two time scales. Lamport 1978: happened-before, with the clock condition running one way. Fischer, Lynch, and Paterson 1985: no completely asynchronous consensus protocol tolerates one unannounced process death, inside that model. Gilbert and Lynch 2002: atomic consistency, availability, and partition tolerance, including the trivial constructions. An example, a QuickCheck property, and a proof obligation stay three instruments. The sentences for Hoare, Meyer, and EWD 340 live in the QuickCheck note. There is no separate file for them.
+>
+> **2026-12 course sources:** Four papers and one essay that the code-quality and architecture readings use, and that this library did not have, are now listed. Narrow clauses are in the architecture, review, code-quality, and distributed skills. Style catalogs, the five pictures, ownership, readability certification, the median of 24 lines, and prefix schemes stay unencoded. Garlan and Shaw 1994: a style is a vocabulary of components and connectors plus constraints on how they combine. Fielding and Taylor 2000: REST constrains connectors and treats data as an architectural element. The fetched PDF does not print a journal, a volume, or a DOI. Kruchten 1995: logical, process, development, and physical views, plus scenarios. Sadowski, Söderberg, Church, Sipko, and Bacchelli 2018: at Google, understandability was the foremost reason review was introduced, and the logs show a median change of 24 lines and a median of one reviewer. Spolsky, 11 May 2005: the fact that makes a line wrong has to be on the line, and Apps Hungarian is not Systems Hungarian. DevOps primaries already carried by Continuous Delivery, Accelerate, the SRE book, Twelve-Factor, and Theme 14 were not given new files. Conway 1968 stays the pointer in Theme 06. Garlan's 2000 roadmap is one sentence inside the 1994 note.
 
 ---
 
@@ -24,6 +30,7 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 | 6 | **A Philosophy of Software Design** | John Ousterhout | 2018/2021 | Complexity theory, deep modules, information hiding |
 | 7 | **Working Effectively with Legacy Code** | Michael Feathers | 2004 | Seams, test harnesses, safe change in untested systems |
 | 34 | **Tidy First?** | Kent Beck | 2023 | Tidyings catalog, structure-vs-behavior, coupling/cohesion, design economics |
+| 47 | **Refactoring Databases** | Scott W. Ambler, Pramod J. Sadalage | 2006 | Behavior-preserving schema change, transition window, structural and data-quality refactorings; transformations are not refactorings |
 
 ### Clean Architecture Trilogy (Uncle Bob)
 
@@ -73,6 +80,7 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 |---|-------|--------|------|-------|
 | 45 | **Don't Make Me Think, Revisited** (3rd ed.) | Steve Krug | 2014 | Task clarity, scanning, hierarchy, navigation, mobile usability, and inexpensive testing |
 | 46 | **Rocket Surgery Made Easy** | Steve Krug | 2009 | Lightweight usability testing, recruiting, facilitation, observation, prioritization, and retesting |
+| 49 | **The Design of Everyday Things** (revised and expanded) | Donald A. Norman | 2013 | Signifiers distinct from affordances, gulfs of execution and evaluation, mapping, feedback, constraints, slips vs mistakes |
 
 ### Language-Specific (High Signal)
 
@@ -96,6 +104,7 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 | 31 | **Database Internals** | Alex Petrov | 2019 | Storage engines (B-tree/LSM), WAL, distributed consensus & replication |
 | 32 | **Systems Performance** (2nd ed.) | Brendan Gregg | 2020 | Performance methodology — USE method, latency analysis, profiling, observability |
 | 33 | **Site Reliability Engineering** | Beyer, Jones, Petoff, Murphy (eds.) | 2016 | SLIs/SLOs, error budgets, toil, four golden signals, incident response |
+| 48 | **Debugging** | David J. Agans | 2002 | Nine rules for finding a bug: reproduce, look, one change at a time, a vanished symptom is not a fix |
 
 ### Functional
 
@@ -117,8 +126,10 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 
 | # | Resource | Focus |
 |---|----------|-------|
-| — | **Software Supply Chain Security** (SLSA / SBOM / signed artifacts) | Provenance, lockfiles, CI trust, SCA — [`08-Supply-Chain-Security.md`](Resources/Standards/08-Supply-Chain-Security.md) |
+| — | **Software Supply Chain Security** (SLSA / SBOM / signed artifacts / SPDX license id) | Provenance, lockfiles, CI trust, SCA, license identity — [`08-Supply-Chain-Security.md`](Resources/Standards/08-Supply-Chain-Security.md) |
 | — | **WCAG 2.2** | POUR / Level AA product floor — [`09-WCAG.md`](Resources/Standards/09-WCAG.md) · Theme 19 · `skills/accessibility.md` |
+| — | **Privacy floor** | Purpose, minimization, retention — [`11-Privacy-Floor.md`](Resources/Standards/11-Privacy-Floor.md). Not legal advice |
+| — | **Memory safety** | Bounds, lifetimes, memory-safe languages, C++ Core Guidelines, CISA roadmaps — [`12-Memory-Safety.md`](Resources/Standards/12-Memory-Safety.md) |
 
 ---
 
@@ -164,6 +175,7 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 | **Things You Should Never Do, Part I** | Never rewrite from scratch |
 | **Painless Software Schedules** | Evidence-based estimation |
 | **The Law of Leaky Abstractions** | All non-trivial abstractions leak |
+| **Making Wrong Code Look Wrong** | The fact that makes a line wrong has to be on the line. Apps Hungarian marks a kind. Systems Hungarian restates a storage type |
 
 ### Google Engineering Practices
 
@@ -181,6 +193,8 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 | **OWASP ASVS** | Application Security Verification Standard |
 | **The Twelve-Factor App** (12factor.net) | SaaS application methodology |
 | **NASA's Power of 10 Rules** | Safety-critical C coding rules |
+| **Privacy floor** | Purpose, minimization, retention. Not legal advice |
+| **Memory safety** | Bounds, lifetimes, prefer a memory-safe language |
 | **Google Style Guides** | Python, Java, C++, Go, JS style standards |
 | **Airbnb JavaScript Style Guide** | Most-starred JS style guide |
 | **PEP 8** (Python) | Python style standard |
@@ -193,6 +207,20 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 | **A Note on Distributed Computing** | Waldo et al. (1994) | Why distributed objects ≠ local objects |
 | **Out of the Tar Pit** | Moseley, Marks (2006) | Complexity theory, functional-relational programming |
 | **No Silver Bullet** | Fred Brooks (1987) | Essential vs. accidental complexity |
+| **Expectations, Outcomes, and Challenges of Modern Code Review** | Bacchelli, Bird (2013) | Understanding the change is the bottleneck in review |
+| **The Protection of Information in Computer Systems** | Saltzer, Schroeder (1975) | Eight design principles for protection |
+| **Reflections on Trusting Trust** | Ken Thompson (1984) | A clean source is not a clean binary if the toolchain is not |
+| **How Complex Systems Fail** | Richard I. Cook | Eighteen observations; root cause is the wrong question |
+| **QuickCheck** | Claessen, Hughes (ICFP 2000) | Properties as functions, random generators. Section 5.4 records Gill's `smaller`. Later shrinking libraries are outside this citation |
+| **On the role of scientific thought** | Dijkstra (EWD 447, 1974) | Separation of concerns; correctness is distinct from desirability |
+| **The Architecture of Complexity** | Herbert A. Simon (1962) | Near-decomposability: short-run independence, long-run aggregate dependence |
+| **Time, Clocks, and the Ordering of Events** | Leslie Lamport (1978) | Happened-before. The clock condition runs one way |
+| **Impossibility of Distributed Consensus with One Faulty Process** | Fischer, Lynch, Paterson (1985) | One unannounced death in a completely asynchronous model |
+| **Brewer's Conjecture** | Gilbert, Lynch (2002) | Atomic, available, and partition-tolerant, including the trivial constructions |
+| **An Introduction to Software Architecture** | Garlan, Shaw (1994) | A style is a vocabulary of components and connectors, plus constraints. Inheritance is not a connector |
+| **Principled Design of the Modern Web Architecture** | Fielding, Taylor (2000) | REST constrains connectors. A resource is any named information. The fetched PDF prints no journal venue |
+| **Architectural Blueprints—The “4+1” View Model** | Kruchten (1995) | Logical, process, development, and physical views, plus scenarios |
+| **Modern Code Review: A Case Study at Google** | Sadowski, Söderberg, Church, Sipko, Bacchelli (2018) | Understandability first. Median change 24 lines. Median one reviewer |
 
 ---
 
@@ -200,29 +228,32 @@ Foundation reading for clean-code skill synthesis. This file is the **per-resour
 
 | Concept | Primary Source(s) |
 |---------|-------------------|
-| Naming | Clean Code ch.2, APOSD, Art of Readable Code |
+| Naming | Clean Code ch.2, APOSD, Art of Readable Code, Spolsky 2005 (collocation; Apps Hungarian) |
 | Function design | Clean Code ch.3, Code Complete |
 | SOLID | Agile Software Development, Uncle Bob articles, Clean Architecture |
 | Design patterns | GoF, Head First Design Patterns, Agile Software Development |
-| Refactoring | Fowler Refactoring 2nd ed., Working Effectively with Legacy Code, Tidy First?, Agile Software Development |
-| Testing / TDD | TDD by Example, Agile Software Development, GOOS, Art of Unit Testing, xUnit Test Patterns, Khorikov |
+| Refactoring | Fowler Refactoring 2nd ed., Working Effectively with Legacy Code, Tidy First?, Refactoring Databases, Agile Software Development |
+| Testing / TDD | TDD by Example, Agile Software Development, GOOS, Art of Unit Testing, xUnit Test Patterns, Khorikov, QuickCheck (2000; example, property, and proof obligation kept apart) |
 | Test doubles | Mocks Aren't Stubs (Fowler), Art of Unit Testing, xUnit Test Patterns ch.11 |
 | Test strategy / distribution | Test Pyramid (Fowler/Vocke), Diverse Fantastical Shapes (Fowler) |
 | Test quality / pillars | Khorikov Four Pillars, GOOS ch.18, Art of Unit Testing ch.7–9 |
 | Flaky tests | Eradicating Non-Determinism (Fowler) |
-| Architecture | Clean Architecture, PEAA, DDD, Implementing DDD |
+| Architecture | Clean Architecture, PEAA, DDD, Implementing DDD, Garlan & Shaw 1994, Kruchten 1995, Fielding & Taylor 2000 |
 | Error handling | Clean Code ch.7, Release It!, Domain Modeling Made Functional (Result/railway) |
 | Concurrency | Java Concurrency in Practice, Clean Code ch.13, Effective Java ch.11 |
 | Functional programming | Grokking Simplicity, Domain Modeling Made Functional, SICP, Uncle Bob FP Basics |
 | Performance | SQL Performance Explained, Systems Performance, Database Internals, Code Complete, DDIA, Theme 18 |
-| Distributed / integration | Waldo, DDIA, Building Microservices, Enterprise Integration Patterns, Release It! |
-| Reliability / operability | Site Reliability Engineering, Release It!, 12-Factor, Accelerate, Observability Engineering |
+| Distributed / integration | Waldo, Lamport 1978, FLP 1985, Gilbert & Lynch 2002, DDIA, Building Microservices, Enterprise Integration Patterns, Release It! |
+| Reliability / operability | Site Reliability Engineering, Release It!, 12-Factor, Accelerate, Observability Engineering, Debugging (Agans), How Complex Systems Fail (Cook) |
 | API / contracts | API Design Patterns, Hyrum's Law (SE@G), expand-contract (CD / DDIA) |
-| Supply chain | SLSA/SBOM note, OWASP A08, delivery + security skills |
-| Security | OWASP Top 10, ASVS, Threat Modeling, Building Secure and Reliable Systems |
-| Code review | Software Eng @ Google, Google Eng Practices |
-| Complexity management | APOSD, Out of the Tar Pit, No Silver Bullet |
-| Usability / interaction clarity | Don't Make Me Think, Revisited; Rocket Surgery Made Easy |
+| Supply chain | SLSA/SBOM note (including SPDX license identity), Thompson's trusting-trust limit, OWASP A08, delivery + security skills |
+| Security | OWASP Top 10, ASVS, Threat Modeling, Building Secure and Reliable Systems, Saltzer & Schroeder, memory-safety floor |
+| Privacy | Privacy floor (purpose, minimization, retention). Not a statute and not legal advice |
+| Schema evolution | Refactoring Databases, Continuous Delivery expand-contract |
+| Code review | Software Eng @ Google, Google Eng Practices, Bacchelli & Bird 2013, Sadowski et al. 2018 |
+| Complexity management | APOSD, Out of the Tar Pit, No Silver Bullet, Parnas 1972, EWD 447, Simon 1962 |
+| Usability / interaction clarity | Don't Make Me Think, Revisited; Rocket Surgery Made Easy; The Design of Everyday Things (revised, 2013) |
+| Debugging method | Debugging (Agans); SRE troubleshooting; Cook on systemic failure |
 | Lightweight user testing | Rocket Surgery Made Easy; Don't Make Me Think, Revisited chs.8–9 |
 
 ---

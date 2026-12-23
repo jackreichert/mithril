@@ -67,6 +67,7 @@ Publisher: Pearson / Prentice Hall.
 |---|-------|--------|---------|-----------|
 | 45 | Don't Make Me Think, Revisited (3rd ed.) | Steve Krug | 978-0321965516 | New Riders / Pearson (2014) |
 | 46 | Rocket Surgery Made Easy | Steve Krug | 978-0321657299 | New Riders (2009) |
+| 49 | The Design of Everyday Things (revised and expanded) | Donald A. Norman | 978-0465050659 | Basic Books (2013). The 1988 book was titled *The Psychology of Everyday Things* |
 
 ## Language-Specific
 
@@ -77,6 +78,15 @@ Publisher: Pearson / Prentice Hall.
 | 24 | SICP (2nd ed.) | Abelson, Sussman | 978-0262510875 | Yes — CC BY-SA at <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html> and <https://sarabander.github.io/sicp/> |
 
 SICP is unusual — MIT Press released it under Creative Commons. If you want SICP locally, fetch from one of those mirrors; the version is fully redistributable.
+
+## 2026-12 additions outside the sections above
+
+| # | Title | Author | ISBN-13 | Publisher |
+|---|-------|--------|---------|-----------|
+| 47 | Refactoring Databases: Evolutionary Database Design | Scott W. Ambler, Pramod J. Sadalage | 978-0321293534 | Addison-Wesley (2006). Print edition. A later ebook printing uses 978-0132652117 |
+| 48 | Debugging: The 9 Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems | David J. Agans | 978-0814471685 | AMACOM (2002) |
+
+#49 is in the Usability section above.
 
 ## How to access library copies
 

@@ -63,7 +63,7 @@ After a solution is planned and *before* implementation begins:
 ## Article II — Code
 *Deep reference: [`skills/code-quality.md`](skills/code-quality.md), [`skills/concurrency.md`](skills/concurrency.md)*
 
-- **Names reveal intent.** A reader infers purpose from the name. Units and constraints belong in the name (`timeout_ms`, `max_retries`). Follow the repo's names. A generic word is a finding only when a neighbor already uses a clearer domain word. No magic numbers.
+- **Names reveal intent.** A reader infers purpose from the name. Units and constraints belong in the name (`timeout_ms`, `max_retries`). Follow the repo's names. A generic word is a finding only when a neighbor already uses a clearer domain word. When two values share a type and mixing them is the bug, the name at the use carries the kind. A prefix scheme is not required. No magic numbers.
 - **Functions do one thing.** Extract a nested block only when its name hides a real abstraction. Line count is not a reason to split.
 - **Arguments.** A boolean that selects behavior is two functions. Do not treat argument count as a finding.
 - **DRY, but not prematurely.** Before adding a function, check whether the logic already exists or belongs in a shared module — don't bury general-purpose code where the next person will re-implement it. Two copies that will diverge are a smell; two that coincidentally match are not (Rule of Three).
@@ -79,7 +79,8 @@ After a solution is planned and *before* implementation begins:
 
 - **SOLID by default.** One reason to change per module. Depend on abstractions, inject dependencies, keep interfaces small and focused.
 - **Decompose classes by change axis, not size.** A class should describe one responsibility without "and" or "or"; disjoint method/field clusters and independently changing business, persistence, or transport concerns are extraction signals. Extract only a coherent design decision behind a narrower interface — never split for line count or create shallow pass-through classes.
-- **Dependencies point inward.** Domain logic does not import frameworks, I/O, or persistence. Keep the dependency arrows aimed at stable abstractions.
+- **Dependencies point inward.** Domain logic does not import frameworks, I/O, or persistence. Keep the dependency arrows aimed at stable abstractions. A "layer" sentence names which it is: that source-dependency direction, a protocol between neighbors, or construction layers (about four to six). A dependency arrow and a runtime connector are different claims. Inheritance is not a connector.
+- **A resource API request stands alone.** Each request carries what the connector needs, and the target is a resource, not an implementation identifier. A call that needs application state from an earlier request on that connection is the distributed rule below, separate from a missing timeout.
 - **No dependency cycles; depend toward stability.** The module/package dependency graph stays acyclic (ADP) — break any cycle with an interface or a shared third component. A module depends only on ones more stable than itself (SDP), never the reverse.
 - **Favor composition + DI over inheritance.**
 - **Deep modules, narrow interfaces** (APOSD): hide complexity behind a small surface. Information hiding beats exposing internals for convenience.
@@ -91,7 +92,7 @@ After a solution is planned and *before* implementation begins:
 ## Article IV — Tests (write them *with*, or *before*, the code)
 *Deep reference: [`skills/test-quality.md`](skills/test-quality.md), [`skills/review.md`](skills/review.md)*
 
-- **Establish a review contract before judging code.** For behavior changes, state the goal and the examples you are reviewing against; for refactors, state the behavior that must remain unchanged. Do not invent that contract from the implementation under review. If the request does not pin it, label the contract assumed, tag findings that depend on it, and list the open questions. Do not halt the review, and do not require Gherkin or a story-level acceptance test before judging.
+- **Establish a review contract before judging code.** For behavior changes, state the goal and the examples you are reviewing against; for refactors, state the behavior that must remain unchanged. Do not invent that contract from the implementation under review. If the request does not pin it, label the contract assumed, tag findings that depend on it, and list the open questions. Do not halt the review, and do not require Gherkin or a story-level acceptance test before judging. If the contract says the design was settled outside this diff, a blocking design finding needs the diff to contradict that contract. Design still leads the review order.
 
 - **TDD where it pays:** for non-trivial logic, follow Uncle Bob's **Three Laws** — (1) no production code except to make a failing test pass; (2) no more test than is sufficient to fail; (3) no more production code than is sufficient to pass. That is the Red → Green → Refactor cycle. Tests written after the fact tend to test implementation, not behavior.
 - **Test behavior, not internals.** A safe refactor must leave the suite green; a behavior change must turn it red. Mock only externals (I/O, clock, network, randomness) — never your own code.
