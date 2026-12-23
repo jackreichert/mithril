@@ -15,7 +15,7 @@ Each agent is a focused lens. The orchestrator picks which lenses are relevant t
 
 The framework is a **distillation of the canonical CS literature** into agent-executable form. The pipeline:
 
-1. **Source selection.** A reading list of 46 canonical books plus key articles and papers (Clean Code, Refactoring, A Philosophy of Software Design, Agile Software Development, Don't Make Me Think, Clean Architecture, GOOS, Designing Data-Intensive Applications, PEAA, Release It!, Continuous Delivery, GoF, the OWASP standards, etc.) — the full inventory lives in [`CS-Best-Practices-Resources.md`](CS-Best-Practices-Resources.md).
+1. **Source selection.** A reading list of 49 canonical books plus key articles and papers (Clean Code, Refactoring, A Philosophy of Software Design, Agile Software Development, Don't Make Me Think, Clean Architecture, GOOS, Designing Data-Intensive Applications, PEAA, Release It!, Continuous Delivery, GoF, the OWASP standards, etc.) — the full inventory lives in [`CS-Best-Practices-Resources.md`](CS-Best-Practices-Resources.md).
 2. **Per-source summaries.** Each book/article was summarized into a structured note in [`Resources/`](Resources/) (Books, Articles, Papers, Standards, Originals). Book chapter entries contain at least three sentences so a reader can understand the idea, why it matters, and how to apply or qualify it without prior knowledge.
 3. **Cross-source themes.** The summaries are synthesized into **20 concept guides** in [`Resources/Themes/`](Resources/Themes/) (plus the one-file horizontal cut, [`THEMES.md`](THEMES.md)) — a Tier 1→5 curriculum (foundations → construction → design at scale → verification → systems in production). Each theme walks how the idea builds across its sources, names the real tensions instead of papering over them, and ends with the operational checklist its skill encodes. The learning on-ramp, and the reasoning layer the skills cite.
 4. **Synthesis into skills.** The themes and summaries were synthesized into concise, source-grounded runtime prompts in [`skills/`](skills/). These are both the executable specialists and the sole content source.
@@ -60,13 +60,13 @@ The framework keeps one canonical agent definition in `skills/`. See [`CONTRIBUT
 | `skills/code-quality.md` | Size-as-prompt calibration, reuse and placement (incl. resolver bypass), supported packages (stdlib or an already-declared dependency before hand-rolling; vet added dependencies), sibling survey (open the shared-core or other-integration implementation and flag unstated divergence), names, errors, contracts, performance (load X → outcome Y; observability-only hot-path cost), pattern misuse | `mithril-code-quality` |
 | `skills/smells.md` | Runs on every source diff and project scan. Refactoring ch. 3 smell vocabulary, each with its catalog move; flagged only with a concrete maintenance consequence, never as proof of a defect | `mithril-smells` |
 | `skills/lint-fix.md` | Default in diff mode (`/mithril nofix` opts out; project and deep stay report-only). The only specialist with `Edit`: project linter autofix then hand-fix on changed files, never suppressing, committed separately | `mithril-lint-fix` |
-| `skills/architecture.md` | Sonnet. New modules and layer-crossing imports only. Dependency direction, cycles, public-contract evolution, timeouts at integration points | `mithril-architecture` |
+| `skills/architecture.md` | Sonnet. New modules, layer-crossing imports, and a resource API whose request no longer stands alone. Dependency direction (name which layer), cycles, public-contract evolution, timeouts at integration points, resource target | `mithril-architecture` |
 | `skills/refactor.md` | Opt-in. Mode 1 simplify (light) + Mode 2 named, test-first refactor plan with the WELC seam ranking, Branch by Abstraction & Strangler Fig | `mithril-refactor` |
 | `skills/review.md` | Confidence-scored review (quick / full-PR / follow-up), per-commit review of sliced PRs, the Look Here First human inspection brief, an execute mode (default for logic diffs in non-test code, opt-in otherwise) that runs the changed code in a throwaway fixture, and a done check (`/mithril review done <ticket-path>`, path only; branch keys are not resolved). **Enforced by script** (`scripts/done-check.sh`, executed by the plugin hook `hooks/done-verdict.sh` on hosts that load `hooks/hooks.json`; tests `bash tests/done-check.sh` and `bash tests/done-hook.sh`): extract runs when `/mithril review done` expands, and `verdict` runs on the agent's rows before the review can conclude. The script reads the ticket's "What done looks like" lines (any heading level or case, bullets, numbered lines, prose, CRLF, fences ignored), prints "Done check: skipped (no ticket)" or "flagged, ticket has no done section" (flagged fails), and runs `verdict` on the rows the agent returns; its exit code is the done verdict, so any NOT DONE or UNCHECKABLE line, a DONE without evidence, an N/A without a reason, or a duplicate, unknown or missing line id gives NEEDS WORK and the agent cannot say SHIP IT itself. **Model-judged, not enforced**: whether each check a fresh reviewer writes and runs is a good one, and whether its recorded evidence is true; there is no calibration fixture for this yet. Sources: `SCRUM-DoD`, `ANT-HARNESS`, `ANT-BEA` | `mithril-review` |
 | `skills/security-review.md` | Scanners, then a manual read. Tenant scoping, exact-match allowlists, fail-closed, exploit-or-downgrade. No empty-category report and no PHI policy | `mithril-security-review` |
 | `skills/test-quality.md` | False confidence, behavior-vs-internals, determinism, failure edges. Acceptance scenarios only when the repo has them | `mithril-test-quality` |
 | `skills/delivery.md` | Deploy/rollback safety: expand-contract, build-once, config and secrets, process hygiene, feature flags, lockfiles | `mithril-delivery` |
-| `skills/distributed.md` | Waldo categories, timeouts and retries, idempotency, outbox/sagas, ordering, consistency, boundaries, trace context | `mithril-distributed` |
+| `skills/distributed.md` | Waldo categories, timeouts and retries, idempotency, outbox/sagas, ordering, consistency, boundaries, a connector that needs prior-request state or names an implementation identifier, trace context | `mithril-distributed` |
 | `skills/concurrency.md` | The three hazards (atomicity, visibility, liveness) and a high-signal flag list, including async mutation across `await` | `mithril-concurrency` |
 | `skills/persistence.md` | Lost updates, transactions, N+1, query cost (sargable, keyset), migration safety, connection handling | `mithril-persistence` |
 | `skills/gates.md` | Opt-in tool floor. SKIPPED is never PASS. Coverage, CRAP, mutation, and function length are reported, not failed, unless the repo writes the threshold down | `mithril-gates` |
@@ -165,6 +165,7 @@ Below: the books, articles, and chapters that drove each skill's content. Sectio
   - ch.25 Code-Tuning Strategies → Performance section
   - ch.31 Layout and Style → Formatting section
 - **The Art of Readable Code** — Boswell & Foucher (2011) → Naming section surface clarity
+- **Making Wrong Code Look Wrong** — Joel Spolsky (2005) → the kind in the name when two values share a type. A prefix scheme is not required (`JS-05`)
 - **The Pragmatic Programmer** — Hunt & Thomas (1999/2019)
   - DRY (knowledge, not text), fail fast → Code Smells / Error Handling / Reuse & Placement
   - ch.4 Design by Contract → Structure & Contracts section
@@ -214,6 +215,9 @@ Below: the books, articles, and chapters that drove each skill's content. Sectio
 - **Hexagonal Architecture (Ports and Adapters)** — Alistair Cockburn (alistair.cockburn.us) → Hexagonal Architecture subsection (sibling of Clean Architecture)
 - **"How Do Committees Invent?"** — Melvin Conway (1968) → Conway's Law subsection
 - **Team Topologies** — Matthew Skelton & Manuel Pais (2019) → Conway's Law subsection (Inverse Conway Maneuver)
+- **An Introduction to Software Architecture** — Garlan & Shaw (1994) → a layer finding names its sentence; inheritance is not a connector (`GS-94`). The style catalog stays unencoded
+- **Architectural Blueprints—The “4+1” View Model** — Kruchten (1995) → development-view construction layers, about four to six (`KR-95`). The five pictures are not required
+- **Principled Design of the Modern Web Architecture** — Fielding & Taylor (2000) → on an HTTP or resource API, each request stands alone and the target is a resource (`FT-00`). The fetched PDF prints no journal venue. The rest of the style stays unencoded
 
 ---
 
@@ -325,6 +329,7 @@ Below: the books, articles, and chapters that drove each skill's content. Sectio
 
 **Articles & Papers**
 - **A Note on Distributed Computing** — Waldo, Wyant, Wollrath, Kendall (1994) → § 0 Waldo's Four Differences (organizing principle)
+- **Principled Design of the Modern Web Architecture** — Fielding & Taylor (2000) → a call that needs prior-request application state, or that names an implementation identifier (`FT-00`). Separate from a missing timeout. Cookies and frames stay unencoded. The fetched PDF prints no journal venue
 - **Microservices** — Fowler & Lewis (martinfowler.com) → Microservice Boundaries section
 - **CQRS** — Fowler (martinfowler.com) → CQRS / Event Sourcing section
 - **Event Sourcing** — Fowler (martinfowler.com) → CQRS / Event Sourcing section
@@ -422,6 +427,7 @@ Below: the books, articles, and chapters that drove each skill's content. Sectio
 - **The Standard of Code Review** — Google Engineering Practices → "net positive over current state, not perfection" framing
 - **What to Look For in a Code Review** — Google Engineering Practices → ranked review dimensions
 - **The CL Author's Guide / Small CLs** — Google Engineering Practices → CL-size guidance (≤200 sweet spot, >400 split, refactor + feature in separate CLs)
+- **Modern Code Review at Google** — Sadowski et al. (2018) → if the contract settled design outside the diff, a blocking design finding needs the diff to contradict it (`SAD-18`). Ownership, readability, and the median of 24 lines stay unencoded
 
 **Lineage**
 - `code-reviewer` agent from `~/.claude/plugins/marketplaces/claude-plugins-official/plugins/pr-review-toolkit/agents/code-reviewer.md`
@@ -522,6 +528,33 @@ The master resource list (`CS-Best-Practices-Resources.md`) is larger than the e
 | **SICP** | Foundational/educational; filters through FP discipline, concurrency, patterns | [24-SICP.md](Resources/Books/Language-Specific/24-SICP.md) |
 | **NASA's Power of 10 Rules** | Safety-critical C; overlaps code-quality / gates, not a full skill | [04-NASA-Power-of-10.md](Resources/Standards/04-NASA-Power-of-10.md) |
 | **Effective Java** (full 90 items) | Language-specific; selected items in persistence/patterns/concurrency | [22-Effective-Java.md](Resources/Books/Language-Specific/22-Effective-Java.md) |
+
+### Listed 2026-12 (skill integration follows)
+
+Summaries and theme pointers exist. The runtime skills do not yet encode these as rules. Do not describe them as already synthesized.
+
+| Source | Will inform | Summary |
+|--------|-------------|---------|
+| **Refactoring Databases** (Ambler & Sadalage) | `refactor`, `persistence` | [47-Refactoring-Databases.md](Resources/Books/Canon/47-Refactoring-Databases.md) |
+| **Debugging** (Agans) | operability / troubleshooting | [48-Debugging.md](Resources/Books/Performance-Reliability/48-Debugging.md) |
+| **The Design of Everyday Things**, revised 2013 (Norman) | `usability` | [49-The-Design-of-Everyday-Things.md](Resources/Books/Usability/49-The-Design-of-Everyday-Things.md) |
+| **QuickCheck** (Claessen & Hughes, ICFP 2000) | `test-quality`. Section 5.4 records Gill's `smaller`. Later shrinking libraries stay outside this citation. The note also keeps an example, a property, and a proof obligation apart | [09-QuickCheck.md](Resources/Papers/09-QuickCheck.md) |
+| **EWD 447** (Dijkstra, 1974) | complexity theme. Separation of concerns. Listed, not encoded | [10-On-the-Role-of-Scientific-Thought.md](Resources/Papers/10-On-the-Role-of-Scientific-Thought.md) |
+| **The Architecture of Complexity** (Simon, 1962) | complexity theme. Near-decomposability. Listed, not encoded | [11-The-Architecture-of-Complexity.md](Resources/Papers/11-The-Architecture-of-Complexity.md) |
+| **Time, Clocks, and the Ordering of Events** (Lamport, 1978) | `distributed`, when integrated. Happened-before. Listed, not encoded | [12-Time-Clocks-and-the-Ordering-of-Events.md](Resources/Papers/12-Time-Clocks-and-the-Ordering-of-Events.md) |
+| **Impossibility of Distributed Consensus** (Fischer, Lynch, Paterson, 1985) | `distributed`, when integrated. One unannounced death, asynchronous model. Listed, not encoded | [13-Impossibility-of-Distributed-Consensus.md](Resources/Papers/13-Impossibility-of-Distributed-Consensus.md) |
+| **Brewer's Conjecture** (Gilbert & Lynch, 2002) | `distributed`, when integrated. Atomic data, including trivial constructions. Listed, not encoded | [14-Brewers-Conjecture.md](Resources/Papers/14-Brewers-Conjecture.md) |
+| **An Introduction to Software Architecture** (Garlan & Shaw, 1994) | `architecture`. Name which layer. Inheritance is not a connector. Style catalog unencoded | [15-An-Introduction-to-Software-Architecture.md](Resources/Papers/15-An-Introduction-to-Software-Architecture.md) |
+| **Principled Design of the Modern Web Architecture** (Fielding & Taylor, 2000) | `architecture`, `distributed`. Request stands alone; target is a resource. The fetched PDF prints no journal venue. Rest of the style unencoded | [16-Principled-Design-of-the-Modern-Web-Architecture.md](Resources/Papers/16-Principled-Design-of-the-Modern-Web-Architecture.md) |
+| **The 4+1 View Model** (Kruchten, 1995) | `architecture`. Development-view layers, about four to six. Five pictures not required | [17-Architectural-Blueprints-The-4-plus-1-View-Model.md](Resources/Papers/17-Architectural-Blueprints-The-4-plus-1-View-Model.md) |
+| **Modern Code Review at Google** (Sadowski et al., 2018) | `review`. Design-settled-outside guard. Ownership, readability, and median 24 unencoded | [18-Modern-Code-Review-A-Case-Study-at-Google.md](Resources/Papers/18-Modern-Code-Review-A-Case-Study-at-Google.md) |
+| **Making Wrong Code Look Wrong** (Spolsky, 2005) | `code-quality`. Kind in the name. Prefix scheme unencoded | [05-Making-Wrong-Code-Look-Wrong.md](Resources/Articles/Joel-Spolsky/05-Making-Wrong-Code-Look-Wrong.md) |
+| **Saltzer & Schroeder** (1975) | `security-review` | [06-The-Protection-of-Information-in-Computer-Systems.md](Resources/Papers/06-The-Protection-of-Information-in-Computer-Systems.md) |
+| **Reflections on Trusting Trust** (Thompson) | `security-review`, `delivery` | [07-Reflections-on-Trusting-Trust.md](Resources/Papers/07-Reflections-on-Trusting-Trust.md) |
+| **How Complex Systems Fail** (Cook) | observability, incident review | [08-How-Complex-Systems-Fail.md](Resources/Papers/08-How-Complex-Systems-Fail.md) |
+| **Privacy floor** | `security-review`. Not legal advice | [11-Privacy-Floor.md](Resources/Standards/11-Privacy-Floor.md) |
+| **Memory safety** | `security-review`. Not a language tutorial | [12-Memory-Safety.md](Resources/Standards/12-Memory-Safety.md) |
+| **SPDX license identity** | `delivery`, `security-review` (added inside the existing supply-chain note) | [08-Supply-Chain-Security.md](Resources/Standards/08-Supply-Chain-Security.md) |
 
 ### Deeply absorbed into skills + Constitution (2024–2026)
 

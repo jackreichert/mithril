@@ -12,7 +12,12 @@ Resources/
 │   ├── Domain-Systems-Design/         # DDD, enterprise, distributed systems
 │   ├── Testing/                       # TDD, unit testing, test patterns
 │   ├── Engineering-Culture-Process/   # Scale, delivery, team dynamics, DORA, Team Topologies
-│   └── Language-Specific/             # Java, readability, foundational CS
+│   ├── Language-Specific/             # Java, readability, foundational CS
+│   ├── Concurrency/                   # Shared-memory concurrency
+│   ├── Functional/                    # FP discipline and functional domain modeling
+│   ├── Security/                      # Security and threat modeling
+│   ├── Performance-Reliability/       # Query cost, storage engines, SRE, debugging
+│   └── Usability/                     # Task clarity and interaction models
 ├── Articles/
 │   ├── Martin-Fowler/                 # martinfowler.com / refactoring.com
 │   ├── Robert-Martin/                 # blog.cleancoder.com
@@ -21,8 +26,8 @@ Resources/
 │   ├── Google-Engineering/            # google.github.io/eng-practices
 │   ├── Bach-Bolton/                   # satisfice.com (exploratory testing)
 │   └── Anthropic/                     # anthropic.com/engineering (agent and evaluator design)
-├── Standards/                         # OWASP, 12-Factor, NASA Power of 10, style guides
-├── Papers/                            # Parnas, Waldo, Moseley/Marks, Brooks, Bacchelli/Bird
+├── Standards/                         # OWASP, 12-Factor, NASA Power of 10, style guides, supply chain, WCAG, privacy, memory safety
+├── Papers/                            # Parnas, Waldo, Moseley/Marks, Brooks, Bacchelli/Bird, Saltzer/Schroeder, Thompson, Cook, QuickCheck, EWD 447, Simon, Lamport, FLP, Gilbert & Lynch, Garlan & Shaw, Fielding & Taylor, Kruchten, Sadowski et al.
 ├── Themes/                            # 20 cross-source concept guides (Tier 1→5 curriculum) — the synthesis layer
 └── Originals/
     ├── README.md                      # Canonical URLs for open-licensed sources
@@ -72,3 +77,23 @@ Skill text cites sources by these ids so long citations stay out of the prompts.
 | `SCRUM-DoD` | Scrum Guide, Commitment: Definition of Done | `Standards/10-Scrum-Guide-Definition-of-Done.md` |
 | `ANT-HARNESS` | Anthropic, Harness design for long-running application development | `Articles/Anthropic/01-Harness-Design-for-Long-Running-Apps.md` |
 | `ANT-BEA` | Anthropic, Building effective agents | `Articles/Anthropic/02-Building-Effective-Agents.md` |
+| `RDB-proc` | Refactoring Databases, transition window (both schemas, then contract) | `Books/Canon/47-Refactoring-Databases.md` |
+| `AGANS-9` | Debugging, Agans's nine rules | `Books/Performance-Reliability/48-Debugging.md` |
+| `DOET-err` | Design of Everyday Things, revised edition (signifiers, gulfs, slips vs mistakes) | `Books/Usability/49-The-Design-of-Everyday-Things.md` |
+| `SS-75` | Saltzer and Schroeder, eight protection principles | `Papers/06-The-Protection-of-Information-in-Computer-Systems.md` |
+| `TRUST-84` | Thompson, Reflections on Trusting Trust | `Papers/07-Reflections-on-Trusting-Trust.md` |
+| `COOK-CSF` | Cook, How Complex Systems Fail | `Papers/08-How-Complex-Systems-Fail.md` |
+| `QC-2000` | QuickCheck, Claessen and Hughes, ICFP 2000 (Gill's `smaller` in §5.4; later shrinking libraries are outside this id) | `Papers/09-QuickCheck.md` |
+| `EWD-447` | Dijkstra, On the role of scientific thought (separation of concerns) | `Papers/10-On-the-Role-of-Scientific-Thought.md` |
+| `SIMON-62` | Simon, The Architecture of Complexity (near-decomposability) | `Papers/11-The-Architecture-of-Complexity.md` |
+| `LAMP-78` | Lamport, Time, Clocks, and the Ordering of Events (happened-before) | `Papers/12-Time-Clocks-and-the-Ordering-of-Events.md` |
+| `FLP-85` | Fischer, Lynch, Paterson, asynchronous consensus with one unannounced death | `Papers/13-Impossibility-of-Distributed-Consensus.md` |
+| `GL-02` | Gilbert and Lynch, Brewer's conjecture for atomic data | `Papers/14-Brewers-Conjecture.md` |
+| `GS-94` | Garlan and Shaw, components, connectors, and style (CMU-CS-94-166). Layer sentence and inheritance-is-not-a-connector are in `mithril-architecture`. The style catalog is not | `Papers/15-An-Introduction-to-Software-Architecture.md` |
+| `FT-00` | Fielding and Taylor, REST as connector constraints. The fetched PDF prints no journal venue. A request that stands alone, aimed at a resource, is in `mithril-architecture` and `mithril-distributed`. Cookies, frames, and the rest of the style are not | `Papers/16-Principled-Design-of-the-Modern-Web-Architecture.md` |
+| `KR-95` | Kruchten, four views plus scenarios (IEEE Software, November 1995). A layer finding names the development view's four-to-six construction layers. The five pictures are not required | `Papers/17-Architectural-Blueprints-The-4-plus-1-View-Model.md` |
+| `SAD-18` | Sadowski et al., modern code review at Google (ICSE-SEIP 2018). The design-settled-outside guard is in `mithril-review`. Median 24, ownership, and readability are not | `Papers/18-Modern-Code-Review-A-Case-Study-at-Google.md` |
+| `JS-05` | Spolsky, Making Wrong Code Look Wrong (2005). The kind in the name when the type will not separate it, in `mithril-code-quality`. A prefix scheme is not required | `Articles/Joel-Spolsky/05-Making-Wrong-Code-Look-Wrong.md` |
+| `PRIV-floor` | Privacy floor: purpose, minimization, retention | `Standards/11-Privacy-Floor.md` |
+| `MEM-safe` | Memory safety: bounds, lifetimes, memory-safe languages | `Standards/12-Memory-Safety.md` |
+| `SCS-LIC` | Supply-chain note, SPDX license identity (not a CVE) | `Standards/08-Supply-Chain-Security.md` |

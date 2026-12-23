@@ -16,6 +16,10 @@ Security review inverts the normal reviewer's question from "does this work?" to
 - **The supply chain is code you run** (A06 + A08) — vulnerable/outdated components, unpinned versions, missing lockfiles, unverified artifacts, and CI/CD steps that fetch-and-execute over trust boundaries. The dependency diff is part of the security diff.
 - **Detection is a requirement** (A09) — log authentication events, access-control failures, and sensitive operations; protect log integrity; route alerts somewhere a human answers. A breach you can't see or reconstruct is the worst-case outcome of "we'll add logging later."
 - **Verify at depth with ASVS; multiply with tools** — ASVS's control families (authn, session, access control, validation, crypto, config, logging) turn the Top 10's risks into per-control checklists at three assurance levels. SAST/SCA/secrets/IaC scanners run when available — and the review *states which didn't*, keeping the coverage profile honest (the skill's tool stance: recommended, not required; absence never silent).
+- **The eight principles under the checklist** (Saltzer & Schroeder, 1975) — economy of mechanism, fail-safe defaults, complete mediation, open design, separation of privilege, least privilege, least common mechanism, psychological acceptability. Work factor and compromise recording are discussed in that paper and are not part of the eight.
+- **A clean diff is not a clean binary** (Thompson, 1984) — source review cannot prove the toolchain that compiled it. That limit is why the build is in the security diff.
+- **Bounds and lifetimes are a class of their own** (memory-safety floor) — prefer a memory-safe language for new code. The C++ Core Guidelines are the rule set when the code must stay in C++. This is not a language tutorial.
+- **Purpose, minimum, retention** (privacy floor) — a collection about a person needs a purpose, the smallest data that purpose uses, and an end. Not legal advice, and not a substitute for access control.
 
 ## Key concepts & frameworks
 
@@ -35,6 +39,10 @@ Security review inverts the normal reviewer's question from "does this work?" to
 - [**The Twelve-Factor App**](../Standards/03-The-Twelve-Factor-App.md) — config in the environment: the secrets-handling control.
 - [**Release It!** — Nygard](../Books/Domain-Systems-Design/13-Release-It.md) — unbounded inputs and resource exhaustion as availability attacks (stability meets security).
 - [**NASA's Power of 10**](../Standards/04-NASA-Power-of-10.md) — the safety-critical cousin: bounded loops, checked returns — context for how constrained code eliminates whole vulnerability classes.
+- [**The Protection of Information in Computer Systems** — Saltzer & Schroeder](../Papers/06-The-Protection-of-Information-in-Computer-Systems.md) — the eight principles behind least privilege, deny-by-default, complete mediation, and open design.
+- [**Reflections on Trusting Trust** — Thompson](../Papers/07-Reflections-on-Trusting-Trust.md) — the limit of source review when the compiler is the thing you did not read.
+- [**Memory safety**](../Standards/12-Memory-Safety.md) — bounds, lifetimes, memory-safe languages, the C++ Core Guidelines as the in-language rule set.
+- [**Privacy floor**](../Standards/11-Privacy-Floor.md) — purpose, minimization, retention. Not legal advice.
 
 ## What the skill encodes (operational checklist)
 

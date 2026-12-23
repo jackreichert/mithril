@@ -18,7 +18,7 @@ Most requirement failures aren't communication failures at review time — they'
 
 ## Key concepts & frameworks
 
-- **Key example** — one artifact, three jobs: requirement, acceptance test, documentation.
+- **Key example** — one concrete case doing three jobs: requirement, acceptance test, documentation. It is one case. It is not a QuickCheck property over generated inputs, and it is not a Hoare triple or a Meyer precondition and postcondition. Those two live in the [QuickCheck note](../Papers/09-QuickCheck.md) so the distinction has a file to point at. Combinatorial exhaustion still belongs to unit and property tests.
 - **Three Amigos / specification workshop** — the collaboration pattern that surfaces edge cases pre-code.
 - **Declarative vs. imperative scenarios** — business intent vs. UI mechanics; the single most common spec finding.
 - **Given-When-Then / Gherkin** — one behavior per scenario; parameterize only what varies the outcome (Scenario Outlines for boundary families).

@@ -52,6 +52,7 @@ All entries © Joel Spolsky / Fog Creek / Stack Exchange.
 | Things You Should Never Do, Part I | <https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/> |
 | Painless Software Schedules | <https://www.joelonsoftware.com/2000/03/29/painless-software-schedules/> |
 | The Law of Leaky Abstractions | <https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/> |
+| Making Wrong Code Look Wrong | <https://www.joelonsoftware.com/2005/05/11/making-wrong-code-look-wrong/> |
 
 Joel's articles are a relevant exception worth noting: his older posts have been reprinted in book collections (*Joel on Software*, *More Joel on Software*, *Smart and Gets Things Done*) which are the canonical "buy if you want offline" form.
 
