@@ -116,7 +116,7 @@ A reviewer cannot call code correct without knowing the behavior it must impleme
 |---|---|
 | Any source files | mithril-code-quality + mithril-smells (always, in diff, project and deep runs) |
 | A new module, or a new import that crosses a layer (domain importing DB, HTTP, or a framework). Not a class, constructor, field, or public-method edit inside an existing module | mithril-architecture |
-| Test files (`*.test.*`, `*.spec.*`, `*_test.*`, `test_*.py`) or executable specs (`*.feature`, Given/When/Then) | mithril-test-quality |
+| Test files (`*.test.*`, `*.spec.*`, `*_test.*`, `test_*.py`) or executable specs (`*.feature`, Given/When/Then). Also a behavior-affecting source change from Step 1.6 when the diff has no test file | mithril-test-quality |
 | Auth/payment/api paths, input handling, sessions, secrets, tenant/agency scoping, logging of request or patient data | mithril-security-review |
 | New or changed route handlers, controllers, queue consumers, or jobs | mithril-flow |
 | Migrations (`migrations/`, `db/migrate/`, `alembic/`, `prisma/migrations/`), Dockerfiles, k8s, CI/CD config, feature-flag config, `.env*` templates | mithril-delivery |
@@ -236,7 +236,7 @@ Everything above is read-only; this is the only step that edits files, and only 
 
 A flow pass on a critical path, plus the specialists Step 2 would select for those files. Expensive: if the in-scope list (after the Case C exclusions) exceeds **40 files**, require a narrower path or explicit confirmation. Do not walk every method for inputs and outputs. Flow greps its own entry points.
 
-Spawn in parallel: `mithril-flow` on the in-scope entry points, and the Step 2 specialists whose signals match (mithril-smells on any source file; security on auth, tenant scope, or secrets; persistence on SQL; concurrency on a lock or a mutation across `await`). Not a method-by-method code-quality dump, and not architecture unless the diff adds a module or a layer-crossing import.
+Spawn in parallel: `mithril-flow` on the in-scope entry points, and the Step 2 specialists whose signals match (mithril-smells on any source file; test-quality on a behavior-affecting change or a test file; security on auth, tenant scope, or secrets; persistence on SQL; concurrency on a lock or a mutation across `await`). Not a method-by-method code-quality dump, and not architecture unless the diff adds a module or a layer-crossing import.
 
 **Summary (do not delegate).** Flow map (entry → key paths → sinks), findings by severity tagged `file:method:line` under Step 5's rules, verdict. Structural notes from flow are suggestions, not findings.
 
