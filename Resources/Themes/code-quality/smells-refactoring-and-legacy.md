@@ -1,6 +1,6 @@
-# 04 — Smells, Refactoring & Legacy Rescue
+# Smells, Refactoring & Legacy Rescue
 
-> **Tier 2 · Construction.** How code gets better without getting broken: the smell vocabulary, the catalog of behavior-preserving moves, the legacy-code playbook for when there are no tests, and the strategies for replacements too big to do in one step. **Skill:** [`skills/refactor.md`](../../skills/refactor.md) · agent `mithril-refactor`.
+> **Code quality.** How code gets better without getting broken: the smell vocabulary, the catalog of behavior-preserving moves, the legacy-code playbook for when there are no tests, and the strategies for replacements too big to do in one step. **Skill:** [`skills/refactor.md`](../../../skills/refactor.md) · agent `mithril-refactor`.
 
 ## The idea in one paragraph
 
@@ -31,13 +31,13 @@ Refactoring is a precise term the industry has diluted: a change that improves i
 
 ## The sources
 
-- ★ [**Refactoring, 2nd ed.** — Fowler](../Books/Canon/05-Refactoring.md) — the smell catalog (ch. 3) and the moves (ch. 6–12); with the [online catalog](../Articles/Martin-Fowler/01-Refactoring-Catalog.md) and [Code Smells](../Articles/Martin-Fowler/02-Code-Smells.md).
-- ★ [**Working Effectively with Legacy Code** — Feathers](../Books/Canon/07-Working-Effectively-with-Legacy-Code.md) — seams, characterization tests, sprout/wrap, the ch. 25 dependency-breaking catalog.
-- [**Refactoring Databases** — Ambler & Sadalage](../Books/Canon/47-Refactoring-Databases.md) — behavior-preserving schema change, the transition window a shared database requires, and transformations kept out of the word "refactoring."
-- [**Technical Debt** — Fowler](../Articles/Martin-Fowler/03-Technical-Debt.md) — the quadrant; when to pay.
-- [**Branch by Abstraction** — Fowler/Hammant](../Articles/Martin-Fowler/10-BranchByAbstraction.md) and [**Strangler Fig** — Fowler](../Articles/Martin-Fowler/08-Strangler-Fig-Pattern.md) — large-scale replacement without stopping the world.
-- [**Things You Should Never Do, Part I** — Spolsky](../Articles/Joel-Spolsky/02-Things-You-Should-Never-Do-Part-I.md) — why the rewrite keeps losing.
-- [**Clean Code** — Martin](../Books/Canon/01-Clean-Code.md) — ch. 17 smells and heuristics, cross-checked against Fowler's catalog.
+- ★ [**Refactoring, 2nd ed.** — Fowler](../../Books/Canon/05-Refactoring.md) — the smell catalog (ch. 3) and the moves (ch. 6–12); with the [online catalog](../../Articles/Martin-Fowler/01-Refactoring-Catalog.md) and [Code Smells](../../Articles/Martin-Fowler/02-Code-Smells.md).
+- ★ [**Working Effectively with Legacy Code** — Feathers](../../Books/Canon/07-Working-Effectively-with-Legacy-Code.md) — seams, characterization tests, sprout/wrap, the ch. 25 dependency-breaking catalog.
+- [**Refactoring Databases** — Ambler & Sadalage](../../Books/Canon/47-Refactoring-Databases.md) — behavior-preserving schema change, the transition window a shared database requires, and transformations kept out of the word "refactoring."
+- [**Technical Debt** — Fowler](../../Articles/Martin-Fowler/03-Technical-Debt.md) — the quadrant; when to pay.
+- [**Branch by Abstraction** — Fowler/Hammant](../../Articles/Martin-Fowler/10-BranchByAbstraction.md) and [**Strangler Fig** — Fowler](../../Articles/Martin-Fowler/08-Strangler-Fig-Pattern.md) — large-scale replacement without stopping the world.
+- [**Things You Should Never Do, Part I** — Spolsky](../../Articles/Joel-Spolsky/02-Things-You-Should-Never-Do-Part-I.md) — why the rewrite keeps losing.
+- [**Clean Code** — Martin](../../Books/Canon/01-Clean-Code.md) — ch. 17 smells and heuristics, cross-checked against Fowler's catalog.
 
 ## What the skill encodes (operational checklist)
 
@@ -50,4 +50,4 @@ Refactoring is a precise term the industry has diluted: a change that improves i
 
 ## Connects to
 
-[03 — Readable Code](03-Readable-Code.md) (the qualities refactoring restores) · [08 — Test-First](08-Test-First-TDD-as-Design.md) (red-green-*refactor*: the third step is this theme) · [09 — Test Quality](09-Test-Quality.md) (resistance-to-refactoring determines whether the net holds) · [14 — Delivery](14-Delivery.md) (Branch by Abstraction is what makes trunk-based development survive big changes).
+[Readable Code](readable-code.md) (the qualities refactoring restores) · [Test-First](../other/verification/test-first.md) (red-green-*refactor*: the third step is this theme) · [Test Quality](../other/verification/test-quality.md) (resistance-to-refactoring determines whether the net holds) · [Delivery](../systems-design/delivery.md) (Branch by Abstraction is what makes trunk-based development survive big changes).

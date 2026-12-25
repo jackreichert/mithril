@@ -36,4 +36,4 @@ An agent-executable floor for a vulnerability class, not a language tutorial. Me
 - [NASA Power of 10](04-NASA-Power-of-10.md) — the safety-critical C sibling.
 - [The Protection of Information in Computer Systems](../Papers/06-The-Protection-of-Information-in-Computer-Systems.md) — economy of mechanism. An unsafe language spends that budget on bounds the compiler will not keep.
 - [OWASP Top 10](01-OWASP-Top-10.md) — memory safety is not one of the ten titles, and it is still how many native vulnerabilities arrive.
-- Theme [12 — Security](../Themes/12-Security-Review.md).
+- Theme [Security](../Themes/other/security/security-review.md).

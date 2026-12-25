@@ -1,6 +1,6 @@
-# 15 — Distributed Systems: Respecting the Network
+# Distributed Systems: Respecting the Network
 
-> **Tier 5 · Systems in production.** Why a remote call is never just a slow local call, what the network actually promises (nothing), and the honest costs of the patterns that cope — replication, partitioning, idempotency, service boundaries, CQRS/ES. **Skill:** [`skills/distributed.md`](../../skills/distributed.md) · agent `mithril-distributed` (cross-boundary tracing: `mithril-flow`).
+> **Systems design.** Why a remote call is never just a slow local call, what the network actually promises (nothing), and the honest costs of the patterns that cope — replication, partitioning, idempotency, service boundaries, CQRS/ES. **Skill:** [`skills/distributed.md`](../../../skills/distributed.md) · agent `mithril-distributed` (cross-boundary tracing: `mithril-flow`).
 
 ## The idea in one paragraph
 
@@ -34,15 +34,15 @@ In November 1994, Waldo and colleagues argued that local and distributed computi
 
 ## The sources
 
-- ★ [**A Note on Distributed Computing** — Waldo et al.](../Papers/02-A-Note-on-Distributed-Computing.md) — the seam, and the ranking of the four differences.
-- [**Principled Design of the Modern Web Architecture** — Fielding & Taylor](../Papers/16-Principled-Design-of-the-Modern-Web-Architecture.md) — stateless connectors and named resources. The skill flags the call that needs prior-request application state, or that names an implementation identifier. The rest of the style stays unencoded.
-- [**Time, Clocks, and the Ordering of Events** — Lamport](../Papers/12-Time-Clocks-and-the-Ordering-of-Events.md) — happened-before. Listed. Skill integration follows.
-- [**Impossibility of Distributed Consensus** — Fischer, Lynch, Paterson](../Papers/13-Impossibility-of-Distributed-Consensus.md) — the asynchronous model and the one-death theorem. Listed. Skill integration follows.
-- [**Brewer's Conjecture** — Gilbert and Lynch](../Papers/14-Brewers-Conjecture.md) — atomic data, including the trivial constructions. Listed. Skill integration follows.
-- ★ [**Designing Data-Intensive Applications** — Kleppmann](../Books/Domain-Systems-Design/12-Designing-Data-Intensive-Applications.md) — chs. 5–9, 11, as this library's book note states them. Chapter 8 in the arc above is that paraphrase.
-- [**Microservices** — Fowler & Lewis](../Articles/Martin-Fowler/09-Microservices.md) — boundary characteristics and costs.
-- [**CQRS**](../Articles/Martin-Fowler/06-CQRS.md) and [**Event Sourcing**](../Articles/Martin-Fowler/07-Event-Sourcing.md) — Fowler — the sharp tools, with their own warnings.
-- [**Release It!** — Nygard](../Books/Domain-Systems-Design/13-Release-It.md) — stability patterns at integration points.
+- ★ [**A Note on Distributed Computing** — Waldo et al.](../../Papers/02-A-Note-on-Distributed-Computing.md) — the seam, and the ranking of the four differences.
+- [**Principled Design of the Modern Web Architecture** — Fielding & Taylor](../../Papers/16-Principled-Design-of-the-Modern-Web-Architecture.md) — stateless connectors and named resources. The skill flags the call that needs prior-request application state, or that names an implementation identifier. The rest of the style stays unencoded.
+- [**Time, Clocks, and the Ordering of Events** — Lamport](../../Papers/12-Time-Clocks-and-the-Ordering-of-Events.md) — happened-before. Listed. Skill integration follows.
+- [**Impossibility of Distributed Consensus** — Fischer, Lynch, Paterson](../../Papers/13-Impossibility-of-Distributed-Consensus.md) — the asynchronous model and the one-death theorem. Listed. Skill integration follows.
+- [**Brewer's Conjecture** — Gilbert and Lynch](../../Papers/14-Brewers-Conjecture.md) — atomic data, including the trivial constructions. Listed. Skill integration follows.
+- ★ [**Designing Data-Intensive Applications** — Kleppmann](../../Books/Domain-Systems-Design/12-Designing-Data-Intensive-Applications.md) — chs. 5–9, 11, as this library's book note states them. Chapter 8 in the arc above is that paraphrase.
+- [**Microservices** — Fowler & Lewis](../../Articles/Martin-Fowler/09-Microservices.md) — boundary characteristics and costs.
+- [**CQRS**](../../Articles/Martin-Fowler/06-CQRS.md) and [**Event Sourcing**](../../Articles/Martin-Fowler/07-Event-Sourcing.md) — Fowler — the sharp tools, with their own warnings.
+- [**Release It!** — Nygard](../../Books/Domain-Systems-Design/13-Release-It.md) — stability patterns at integration points.
 
 ## What the skill encodes (operational checklist)
 
@@ -58,4 +58,4 @@ In November 1994, Waldo and colleagues argued that local and distributed computi
 
 ## Connects to
 
-[05 — Architecture](05-Architecture-Dependencies-and-Boundaries.md) (stability patterns; boundaries as dependency discipline) · [06 — DDD & Conway's Law](06-Domain-Driven-Design-and-Conways-Law.md) (bounded contexts as the only sane service boundaries) · [16 — Persistence](16-Persistence.md) (transactions and isolation, single-node edition) · [12 — Security](12-Security-Review.md) (every hop is a trust boundary) · [01 — Complexity & Deep Modules](01-Complexity-and-Deep-Modules.md) (distribution is the most expensive complexity you can buy — spend it knowingly).
+[Architecture](architecture-boundaries-and-resilience.md) (stability patterns; boundaries as dependency discipline) · [DDD & Conway's Law](domain-and-conway.md) (bounded contexts as the only sane service boundaries) · [Persistence](persistence.md) (transactions and isolation, single-node edition) · [Security](../other/security/security-review.md) (every hop is a trust boundary) · [Complexity & Deep Modules](../code-quality/complexity-and-deep-modules.md) (distribution is the most expensive complexity you can buy — spend it knowingly).

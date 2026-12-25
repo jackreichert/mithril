@@ -44,4 +44,4 @@ The paper's examples are 1970s operating systems, capabilities, and access-contr
 - [OWASP Top 10](../Standards/01-OWASP-Top-10.md) and [ASVS](../Standards/02-OWASP-ASVS.md) — the modern risk map and the verification spine.
 - [NASA Power of 10](../Standards/04-NASA-Power-of-10.md) — a different constraint set that also shrinks mechanism.
 - [Memory safety](../Standards/12-Memory-Safety.md) — one class of hole that economy of mechanism cannot review away inside an unsafe language.
-- Theme [12 — Security](../Themes/12-Security-Review.md).
+- Theme [Security](../Themes/other/security/security-review.md).

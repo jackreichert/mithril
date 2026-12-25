@@ -49,7 +49,7 @@ The modern statement of **observability as a product capability**: the ability t
 
 ## Cross-refs in this library
 
-- Theme [18 — Performance & Operability](../../Themes/18-Performance-and-Operability.md)
-- Theme [14 — Delivery](../../Themes/14-Delivery.md)
+- Theme [Performance & Operability](../../Themes/systems-design/performance-and-operability.md)
+- Theme [Delivery](../../Themes/systems-design/delivery.md)
 - [SRE summary](33-Site-Reliability-Engineering.md)
 - Skills: `delivery.md` § observability; `distributed.md` tracing; `security-review.md` logging/PII

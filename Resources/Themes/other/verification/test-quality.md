@@ -1,6 +1,6 @@
-# 09 — Test Quality: The Suite as an Asset
+# Test Quality: The Suite as an Asset
 
-> **Tier 4 · Verification.** What separates a suite that enables change from one that punishes it: the four pillars, the double taxonomy, the smell catalog, flakiness eradication, and distribution strategy — with coverage demoted to what it really is. **Skill:** [`skills/test-quality.md`](../../skills/test-quality.md) · agent `mithril-test-quality` (mutation floor: [`skills/gates.md`](../../skills/gates.md)).
+> **Other · Verification.** What separates a suite that enables change from one that punishes it: the four pillars, the double taxonomy, the smell catalog, flakiness eradication, and distribution strategy — with coverage demoted to what it really is. **Skill:** [`skills/test-quality.md`](../../../../skills/test-quality.md) · agent `mithril-test-quality` (mutation floor: [`skills/gates.md`](../../../../skills/gates.md)).
 
 ## The idea in one paragraph
 
@@ -25,14 +25,14 @@ A test suite is a codebase whose maintenance you've committed to forever; the on
 
 ## The sources
 
-- ★ [**Unit Testing: Principles, Practices, and Patterns** — Khorikov](../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md) — the four pillars and the behavior-vs-implementation rule.
-- [**The Art of Unit Testing** — Osherove](../Books/Testing/16-The-Art-of-Unit-Testing.md) — F.I.R.S.T., AAA, the maintainable-test craft.
-- [**xUnit Test Patterns** — Meszaros](../Books/Testing/17-xUnit-Test-Patterns.md) — the smell catalog and fixture strategies.
-- [**GOOS** — Freeman & Pryce](../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — ch. 18 listen to the tests; ch. 19 mutation as the coverage oracle.
-- [**Mocks Aren't Stubs**](../Articles/Martin-Fowler/13-Mocks-Arent-Stubs.md) · [**UnitTest**](../Articles/Martin-Fowler/14-UnitTest.md) · [**Test Pyramid**](../Articles/Martin-Fowler/15-Test-Pyramid.md) · [**Eradicating Non-Determinism**](../Articles/Martin-Fowler/16-Eradicating-Non-Determinism-in-Tests.md) · [**Shapes of Testing**](../Articles/Martin-Fowler/17-Diverse-Fantastical-Shapes-of-Testing.md) — Fowler's testing bliki spine.
-- [**Software Engineering at Google**](../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — ch. 11: the Beyoncé Rule; testing culture at scale.
-- [**Clean Code** — Martin](../Books/Canon/01-Clean-Code.md) — ch. 9: tests held to production standards.
-- [**QuickCheck** — Claessen & Hughes, ICFP 2000](../Papers/09-QuickCheck.md) — properties as Haskell functions, generators, conditional properties, and Gill's `smaller` in section 5.4. Cite `QC-2000` for that paper. Cite later libraries for their shrinking. The same note holds the example and the proof obligation so this theme can point at them.
+- ★ [**Unit Testing: Principles, Practices, and Patterns** — Khorikov](../../../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md) — the four pillars and the behavior-vs-implementation rule.
+- [**The Art of Unit Testing** — Osherove](../../../Books/Testing/16-The-Art-of-Unit-Testing.md) — F.I.R.S.T., AAA, the maintainable-test craft.
+- [**xUnit Test Patterns** — Meszaros](../../../Books/Testing/17-xUnit-Test-Patterns.md) — the smell catalog and fixture strategies.
+- [**GOOS** — Freeman & Pryce](../../../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — ch. 18 listen to the tests; ch. 19 mutation as the coverage oracle.
+- [**Mocks Aren't Stubs**](../../../Articles/Martin-Fowler/13-Mocks-Arent-Stubs.md) · [**UnitTest**](../../../Articles/Martin-Fowler/14-UnitTest.md) · [**Test Pyramid**](../../../Articles/Martin-Fowler/15-Test-Pyramid.md) · [**Eradicating Non-Determinism**](../../../Articles/Martin-Fowler/16-Eradicating-Non-Determinism-in-Tests.md) · [**Shapes of Testing**](../../../Articles/Martin-Fowler/17-Diverse-Fantastical-Shapes-of-Testing.md) — Fowler's testing bliki spine.
+- [**Software Engineering at Google**](../../../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — ch. 11: the Beyoncé Rule; testing culture at scale.
+- [**Clean Code** — Martin](../../../Books/Canon/01-Clean-Code.md) — ch. 9: tests held to production standards.
+- [**QuickCheck** — Claessen & Hughes, ICFP 2000](../../../Papers/09-QuickCheck.md) — properties as Haskell functions, generators, conditional properties, and Gill's `smaller` in section 5.4. Cite `QC-2000` for that paper. Cite later libraries for their shrinking. The same note holds the example and the proof obligation so this theme can point at them.
 
 ## What the skill encodes (operational checklist)
 
@@ -47,4 +47,4 @@ A test suite is a codebase whose maintenance you've committed to forever; the on
 
 ## Connects to
 
-[08 — Test-First](08-Test-First-TDD-as-Design.md) (the loop that produces these tests) · [10 — Specification by Example](10-Specification-by-Example.md) (the acceptance layer above) · [13 — Gates & Metrics](13-Gates-and-Metrics.md) (coverage floors and mutation scores, measured) · [03 — Readable Code](03-Readable-Code.md) (tests are code; Obscure Test is its readability failure).
+[Test-First](test-first.md) (the loop that produces these tests) · [Specification by Example](specification-by-example.md) (the acceptance layer above) · [Gates & Metrics](gates-and-metrics.md) (coverage floors and mutation scores, measured) · [Readable Code](../../code-quality/readable-code.md) (tests are code; Obscure Test is its readability failure).

@@ -1,6 +1,6 @@
-# 10 — Specification by Example
+# Specification by Example
 
-> **Tier 4 · Verification.** The layer upstream of test quality: getting the *right* behavior specified before any code exists, as concrete examples that are simultaneously the requirement, the acceptance test, and documentation that cannot go stale. **Skill:** acceptance-scenario quality is checked by [`skills/test-quality.md`](../../skills/test-quality.md) · agent `mithril-test-quality`; the review contract lives in the `/mithril` router and [`skills/review.md`](../../skills/review.md).
+> **Other · Verification.** The layer upstream of test quality: getting the *right* behavior specified before any code exists, as concrete examples that are simultaneously the requirement, the acceptance test, and documentation that cannot go stale. **Skill:** acceptance-scenario quality is checked by [`skills/test-quality.md`](../../../../skills/test-quality.md) · agent `mithril-test-quality`; the review contract lives in the `/mithril` router and [`skills/review.md`](../../../../skills/review.md).
 
 ## The idea in one paragraph
 
@@ -18,7 +18,7 @@ Most requirement failures aren't communication failures at review time — they'
 
 ## Key concepts & frameworks
 
-- **Key example** — one concrete case doing three jobs: requirement, acceptance test, documentation. It is one case. It is not a QuickCheck property over generated inputs, and it is not a Hoare triple or a Meyer precondition and postcondition. Those two live in the [QuickCheck note](../Papers/09-QuickCheck.md) so the distinction has a file to point at. Combinatorial exhaustion still belongs to unit and property tests.
+- **Key example** — one concrete case doing three jobs: requirement, acceptance test, documentation. It is one case. It is not a QuickCheck property over generated inputs, and it is not a Hoare triple or a Meyer precondition and postcondition. Those two live in the [QuickCheck note](../../../Papers/09-QuickCheck.md) so the distinction has a file to point at. Combinatorial exhaustion still belongs to unit and property tests.
 - **Three Amigos / specification workshop** — the collaboration pattern that surfaces edge cases pre-code.
 - **Declarative vs. imperative scenarios** — business intent vs. UI mechanics; the single most common spec finding.
 - **Given-When-Then / Gherkin** — one behavior per scenario; parameterize only what varies the outcome (Scenario Outlines for boundary families).
@@ -28,11 +28,11 @@ Most requirement failures aren't communication failures at review time — they'
 
 ## The sources
 
-- [**Agile Software Development** — Martin](../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — ch. 3 user stories as revisable planning units; ch. 4 acceptance tests as the executable definition of story completion; ch. 18 the Payroll iteration in practice.
-- ★ [**Specification by Example** — Adzic](../Books/Testing/28-Specification-by-Example.md) — the seven process patterns and the case-study evidence. (Given-When-Then grammar from Dan North's BDD and the Cucumber lineage, covered in the summary.)
-- [**The Clean Coder** — Martin](../Books/Clean-Architecture-Trilogy/09-The-Clean-Coder.md) — ch. 7: acceptance tests as the definition of done; ambiguity as professional negligence.
-- [**Continuous Delivery** — Humble & Farley](../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — ch. 8: the automated acceptance-test stage.
-- [**Domain-Driven Design** — Evans](../Books/Domain-Systems-Design/10-Domain-Driven-Design.md) — the ubiquitous language the examples are written in.
+- [**Agile Software Development** — Martin](../../../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — ch. 3 user stories as revisable planning units; ch. 4 acceptance tests as the executable definition of story completion; ch. 18 the Payroll iteration in practice.
+- ★ [**Specification by Example** — Adzic](../../../Books/Testing/28-Specification-by-Example.md) — the seven process patterns and the case-study evidence. (Given-When-Then grammar from Dan North's BDD and the Cucumber lineage, covered in the summary.)
+- [**The Clean Coder** — Martin](../../../Books/Clean-Architecture-Trilogy/09-The-Clean-Coder.md) — ch. 7: acceptance tests as the definition of done; ambiguity as professional negligence.
+- [**Continuous Delivery** — Humble & Farley](../../../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — ch. 8: the automated acceptance-test stage.
+- [**Domain-Driven Design** — Evans](../../../Books/Domain-Systems-Design/10-Domain-Driven-Design.md) — the ubiquitous language the examples are written in.
 
 ## What the skill encodes (operational checklist)
 
@@ -47,4 +47,4 @@ Most requirement failures aren't communication failures at review time — they'
 
 ## Connects to
 
-[08 — Test-First](08-Test-First-TDD-as-Design.md) (the failing acceptance test that starts the outside-in loop) · [09 — Test Quality](09-Test-Quality.md) (the layer below; same brittleness physics) · [06 — DDD & Conway's Law](06-Domain-Driven-Design-and-Conways-Law.md) (the ubiquitous language, negotiated in examples) · [14 — Delivery](14-Delivery.md) (the acceptance stage that keeps the documentation alive) · [02 — The Professional's Discipline](02-The-Professionals-Discipline.md) (post-validation against *written* acceptance criteria).
+[Test-First](test-first.md) (the failing acceptance test that starts the outside-in loop) · [Test Quality](test-quality.md) (the layer below; same brittleness physics) · [DDD & Conway's Law](../../systems-design/domain-and-conway.md) (the ubiquitous language, negotiated in examples) · [Delivery](../../systems-design/delivery.md) (the acceptance stage that keeps the documentation alive) · [The Professional's Discipline](../practice/professionals-discipline.md) (post-validation against *written* acceptance criteria).

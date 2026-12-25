@@ -1,6 +1,6 @@
-# 20 — Usability: Obvious Interfaces, Tested with Users
+# Usability: Obvious Interfaces, Tested with Users
 
-> **Tier 4 · Verification (UI).** Making important tasks easy to discover, understand, complete, and recover through clear interaction design and direct observation of representative users. **Skill:** [`skills/usability.md`](../../skills/usability.md) · agent `mithril-usability`.
+> **Other · Interfaces.** Making important tasks easy to discover, understand, complete, and recover through clear interaction design and direct observation of representative users. **Skill:** [`skills/usability.md`](../../../../skills/usability.md) · agent `mithril-usability`.
 
 ## The idea in one paragraph
 
@@ -35,11 +35,11 @@ Usability asks whether a person can complete the intended task without avoidable
 
 ## Sources
 
-- [**Don't Make Me Think, Revisited** — Krug](../Books/Usability/45-Dont-Make-Me-Think-Revisited.md) — scanning behavior, visual hierarchy, navigation, concise content, mobile usability, goodwill, accessibility, and inexpensive testing.
-- [**Rocket Surgery Made Easy** — Krug](../Books/Usability/46-Rocket-Surgery-Made-Easy.md) — lightweight recruiting, task design, facilitation, observation, debriefing, prioritization, and iterative follow-through.
-- [**The Design of Everyday Things** — Norman, revised 2013](../Books/Usability/49-The-Design-of-Everyday-Things.md) — signifiers, gulfs of execution and evaluation, mapping, feedback, constraints, conceptual models, and slips versus mistakes.
-- [**WCAG 2.2**](../Standards/09-WCAG.md) — the accessibility floor that usability review complements rather than replaces.
-- [**Specification by Example**](../Books/Testing/28-Specification-by-Example.md) — concrete goals and observable outcomes that help turn product intent into realistic research tasks.
+- [**Don't Make Me Think, Revisited** — Krug](../../../Books/Usability/45-Dont-Make-Me-Think-Revisited.md) — scanning behavior, visual hierarchy, navigation, concise content, mobile usability, goodwill, accessibility, and inexpensive testing.
+- [**Rocket Surgery Made Easy** — Krug](../../../Books/Usability/46-Rocket-Surgery-Made-Easy.md) — lightweight recruiting, task design, facilitation, observation, debriefing, prioritization, and iterative follow-through.
+- [**The Design of Everyday Things** — Norman, revised 2013](../../../Books/Usability/49-The-Design-of-Everyday-Things.md) — signifiers, gulfs of execution and evaluation, mapping, feedback, constraints, conceptual models, and slips versus mistakes.
+- [**WCAG 2.2**](../../../Standards/09-WCAG.md) — the accessibility floor that usability review complements rather than replaces.
+- [**Specification by Example**](../../../Books/Testing/28-Specification-by-Example.md) — concrete goals and observable outcomes that help turn product intent into realistic research tasks.
 
 ## What the skill encodes
 
@@ -53,4 +53,4 @@ Usability asks whether a person can complete the intended task without avoidable
 
 ## Connects to
 
-[19 — Accessibility](19-Accessibility.md) (whether diverse users can operate the interface) · [10 — Specification](10-Specification-by-Example.md) (task goals and observable outcomes) · [02 — Professional Discipline](02-The-Professionals-Discipline.md) (short evidence loops and replanning) · [11 — Code Review](11-Code-Review.md) (UI review findings grounded in consequences rather than taste).
+[Accessibility](accessibility.md) (whether diverse users can operate the interface) · [Specification](../verification/specification-by-example.md) (task goals and observable outcomes) · [Professional Discipline](../practice/professionals-discipline.md) (short evidence loops and replanning) · [Code Review](../verification/code-review.md) (UI review findings grounded in consequences rather than taste).

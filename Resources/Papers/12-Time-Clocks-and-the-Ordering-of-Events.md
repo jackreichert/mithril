@@ -24,4 +24,4 @@ The paper sets the failure problem aside and then states the limit this theme ne
 
 - [Waldo et al. 1994](02-A-Note-on-Distributed-Computing.md) — the seam between local and remote. This paper is the order relation, not that seam.
 - [FLP 1985](13-Impossibility-of-Distributed-Consensus.md) — what asynchrony does to consensus. Lamport 1978 does not prove that result.
-- Theme [15 — Distributed systems](../Themes/15-Distributed-Systems.md).
+- Theme [Distributed systems](../Themes/systems-design/distributed-systems.md).

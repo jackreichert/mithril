@@ -1,6 +1,6 @@
-# 19 — Accessibility: Inclusive Interfaces
+# Accessibility: Inclusive Interfaces
 
-> **Tier 4 · Verification (UI).** Making interactive software usable by people who use keyboards, assistive technology, and diverse sensory/motor profiles — WCAG as the floor, semantic HTML as the default. **Skill:** [`skills/accessibility.md`](../../skills/accessibility.md) · agent `mithril-accessibility`.
+> **Other · Interfaces.** Making interactive software usable by people who use keyboards, assistive technology, and diverse sensory/motor profiles — WCAG as the floor, semantic HTML as the default. **Skill:** [`skills/accessibility.md`](../../../../skills/accessibility.md) · agent `mithril-accessibility`.
 
 ## The idea in one paragraph
 
@@ -24,7 +24,7 @@ Accessibility is not a coat of paint after design: it is **whether the interface
 
 ## Sources
 
-- WCAG 2.2 (W3C) — [`Resources/Standards/09-WCAG.md`](../Standards/09-WCAG.md)
+- WCAG 2.2 (W3C) — [`Resources/Standards/09-WCAG.md`](../../../Standards/09-WCAG.md)
 - WAI-ARIA Authoring Practices (APG)
 - HTML semantics (buttons, links, forms, landmarks)
 - Inclusive design practice (GOV.UK / Inclusive Components patterns)
@@ -39,4 +39,4 @@ Accessibility is not a coat of paint after design: it is **whether the interface
 
 ## Connects to
 
-[20 — Usability](20-Usability-and-User-Testing.md) (task clarity and direct user observation complement the accessibility floor) · [03 — Readable Code](03-Readable-Code.md) (names for humans include AT users) · [11 — Code Review](11-Code-Review.md) (UI CL review dimensions) · [12 — Security](12-Security-Review.md) (don't break a11y with hostile UX) · [10 — Specification](10-Specification-by-Example.md) (acceptance examples should include AT-critical flows when relevant).
+[Usability](usability.md) (task clarity and direct user observation complement the accessibility floor) · [Readable Code](../../code-quality/readable-code.md) (names for humans include AT users) · [Code Review](../verification/code-review.md) (UI CL review dimensions) · [Security](../security/security-review.md) (don't break a11y with hostile UX) · [Specification](../verification/specification-by-example.md) (acceptance examples should include AT-critical flows when relevant).

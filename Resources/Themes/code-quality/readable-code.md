@@ -1,6 +1,6 @@
-# 03 — Readable Code: Naming, Functions, Comments
+# Readable Code: Naming, Functions, Comments
 
-> **Tier 2 · Construction.** The craft of code a stranger can maintain in six months — and the two most famous disagreements in the canon, resolved by judgment instead of dogma. **Skill:** [`skills/code-quality.md`](../../skills/code-quality.md) · agent `mithril-code-quality`.
+> **Code quality.** The craft of code a stranger can maintain in six months — and the two most famous disagreements in the canon, resolved by judgment instead of dogma. **Skill:** [`skills/code-quality.md`](../../../skills/code-quality.md) · agent `mithril-code-quality`.
 
 ## The idea in one paragraph
 
@@ -25,14 +25,14 @@ Code is read far more often than it is written, so readability is not polish —
 
 ## The sources
 
-- ★ [**Clean Code** — Martin](../Books/Canon/01-Clean-Code.md) — chs. 2–5, 7, 12, 17: the naming/functions/comments/formatting/error-handling core and the smell list.
-- ★ [**A Philosophy of Software Design** — Ousterhout](../Books/Canon/06-A-Philosophy-of-Software-Design.md) — chs. 9–10, 12–15, 18: the counterweight, and the comments-first method.
-- [**Code Complete** — McConnell](../Books/Canon/02-Code-Complete.md) — chs. 5–7 construction; ch. 31 layout; ch. 25 code-tuning (performance claims need measurement).
-- [**The Art of Readable Code** — Boswell & Foucher](../Books/Language-Specific/23-The-Art-of-Readable-Code.md) — surface-level clarity: names, loops, conditionals.
-- [**The Pragmatic Programmer** — Hunt & Thomas](../Books/Canon/03-The-Pragmatic-Programmer.md) — DRY (knowledge, not text), fail fast, Design by Contract.
-- [**Beck's Design Rules** — Fowler](../Articles/Martin-Fowler/05-Becks-Design-Rules.md) — the four rules and their priority order.
-- [**Making Wrong Code Look Wrong** — Spolsky](../Articles/Joel-Spolsky/05-Making-Wrong-Code-Look-Wrong.md) — a special case of a name: the fact that makes a line wrong has to be on the line. The skill asks for the kind in the name when the type will not separate it. A prefix scheme stays unencoded. The exception argument stays unencoded.
-- [**FP Basics series** — Martin](../Articles/Robert-Martin/05-FP-Basics-series.md) + [Clean Architecture ch. 6](../Books/Clean-Architecture-Trilogy/08-Clean-Architecture.md) — immutability and side-effect isolation as readability tools.
+- ★ [**Clean Code** — Martin](../../Books/Canon/01-Clean-Code.md) — chs. 2–5, 7, 12, 17: the naming/functions/comments/formatting/error-handling core and the smell list.
+- ★ [**A Philosophy of Software Design** — Ousterhout](../../Books/Canon/06-A-Philosophy-of-Software-Design.md) — chs. 9–10, 12–15, 18: the counterweight, and the comments-first method.
+- [**Code Complete** — McConnell](../../Books/Canon/02-Code-Complete.md) — chs. 5–7 construction; ch. 31 layout; ch. 25 code-tuning (performance claims need measurement).
+- [**The Art of Readable Code** — Boswell & Foucher](../../Books/Language-Specific/23-The-Art-of-Readable-Code.md) — surface-level clarity: names, loops, conditionals.
+- [**The Pragmatic Programmer** — Hunt & Thomas](../../Books/Canon/03-The-Pragmatic-Programmer.md) — DRY (knowledge, not text), fail fast, Design by Contract.
+- [**Beck's Design Rules** — Fowler](../../Articles/Martin-Fowler/05-Becks-Design-Rules.md) — the four rules and their priority order.
+- [**Making Wrong Code Look Wrong** — Spolsky](../../Articles/Joel-Spolsky/05-Making-Wrong-Code-Look-Wrong.md) — a special case of a name: the fact that makes a line wrong has to be on the line. The skill asks for the kind in the name when the type will not separate it. A prefix scheme stays unencoded. The exception argument stays unencoded.
+- [**FP Basics series** — Martin](../../Articles/Robert-Martin/05-FP-Basics-series.md) + [Clean Architecture ch. 6](../../Books/Clean-Architecture-Trilogy/08-Clean-Architecture.md) — immutability and side-effect isolation as readability tools.
 
 ## What the skill encodes (operational checklist)
 
@@ -47,4 +47,4 @@ Code is read far more often than it is written, so readability is not polish —
 
 ## Connects to
 
-[01 — Complexity & Deep Modules](01-Complexity-and-Deep-Modules.md) (readability attacks obscurity; depth attacks dependencies) · [04 — Smells, Refactoring & Legacy Rescue](04-Smells-Refactoring-and-Legacy-Rescue.md) (the smells catalog names what this theme's judgment detects) · [09 — Test Quality](09-Test-Quality.md) (tests are code; the same readability bar applies) · [13 — Gates & Metrics](13-Gates-and-Metrics.md) (the measurable slice — length, complexity, lint — is enforced there).
+[Complexity & Deep Modules](complexity-and-deep-modules.md) (readability attacks obscurity; depth attacks dependencies) · [Smells, Refactoring & Legacy Rescue](smells-refactoring-and-legacy.md) (the smells catalog names what this theme's judgment detects) · [Test Quality](../other/verification/test-quality.md) (tests are code; the same readability bar applies) · [Gates & Metrics](../other/verification/gates-and-metrics.md) (the measurable slice — length, complexity, lint — is enforced there).

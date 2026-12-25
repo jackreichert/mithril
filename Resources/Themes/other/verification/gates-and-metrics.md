@@ -1,6 +1,6 @@
-# 13 — Gates & Metrics: Measure, Don't Opine
+# Gates & Metrics: Measure, Don't Opine
 
-> **Tier 4 · Verification.** The objective floor beneath the reading agents: what a tool can measure, a threshold can enforce, and a human should therefore never argue about — plus the failure mode of every metric that becomes a target. **Skill:** [`skills/gates.md`](../../skills/gates.md) · agent `mithril-gates` (enforcement: [`hooks/pre-commit`](../../hooks/), thresholds: [`CONSTITUTION.md`](../../CONSTITUTION.md)).
+> **Other · Verification.** The objective floor beneath the reading agents: what a tool can measure, a threshold can enforce, and a human should therefore never argue about — plus the failure mode of every metric that becomes a target. **Skill:** [`skills/gates.md`](../../../../skills/gates.md) · agent `mithril-gates` (enforcement: [`hooks/pre-commit`](../../../../hooks), thresholds: [`CONSTITUTION.md`](../../../../CONSTITUTION.md)).
 
 ## The idea in one paragraph
 
@@ -30,12 +30,12 @@ The framework's division of labor is deliberate: **agents opine, gates measure**
 
 ## The sources
 
-- ★ [**Continuous Delivery** — Humble & Farley](../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — the pipeline as enforcement; commit-stage gates.
-- [**Software Engineering at Google** — Winters et al.](../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — ch. 11 coverage culture; ch. 20 static analysis that developers don't ignore.
-- [**GOOS** — Freeman & Pryce](../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — ch. 19: test quality beyond coverage.
-- [**Unit Testing** — Khorikov](../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md) — ch. 1: the coverage-as-target trap.
-- [**A Philosophy of Software Design** — Ousterhout](../Books/Canon/06-A-Philosophy-of-Software-Design.md) + [**Clean Code** — Martin](../Books/Canon/01-Clean-Code.md) — what the complexity/length numbers are proxies *for*.
-- **CRAP** — Savoia & Evans (2007); citation in [`Originals/Citations/Articles.md`](../Originals/Citations/Articles.md).
+- ★ [**Continuous Delivery** — Humble & Farley](../../../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — the pipeline as enforcement; commit-stage gates.
+- [**Software Engineering at Google** — Winters et al.](../../../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — ch. 11 coverage culture; ch. 20 static analysis that developers don't ignore.
+- [**GOOS** — Freeman & Pryce](../../../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — ch. 19: test quality beyond coverage.
+- [**Unit Testing** — Khorikov](../../../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md) — ch. 1: the coverage-as-target trap.
+- [**A Philosophy of Software Design** — Ousterhout](../../../Books/Canon/06-A-Philosophy-of-Software-Design.md) + [**Clean Code** — Martin](../../../Books/Canon/01-Clean-Code.md) — what the complexity/length numbers are proxies *for*.
+- **CRAP** — Savoia & Evans (2007); citation in [`Originals/Citations/Articles.md`](../../../Originals/Citations/Articles.md).
 
 ## What the skill encodes (operational checklist)
 
@@ -50,4 +50,4 @@ The framework's division of labor is deliberate: **agents opine, gates measure**
 
 ## Connects to
 
-[09 — Test Quality](09-Test-Quality.md) (the pillars these numbers approximate) · [11 — Code Review](11-Code-Review.md) (gates free the human ladder's lower rungs) · [14 — Delivery](14-Delivery.md) (the pipeline stages where each gate runs) · [03 — Readable Code](03-Readable-Code.md) (the judgment the length/complexity proxies must not replace).
+[Test Quality](test-quality.md) (the pillars these numbers approximate) · [Code Review](code-review.md) (gates free the human ladder's lower rungs) · [Delivery](../../systems-design/delivery.md) (the pipeline stages where each gate runs) · [Readable Code](../../code-quality/readable-code.md) (the judgment the length/complexity proxies must not replace).

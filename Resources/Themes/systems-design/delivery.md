@@ -1,6 +1,6 @@
-# 14 — Delivery: Making Releases Boring
+# Delivery: Making Releases Boring
 
-> **Tier 5 · Systems in production.** The path from commit to production as an engineered system: one pipeline, trunk-based flow, environment-borne config, flags with expiry dates, migrations that never require downtime — and the four numbers that prove it's working. **Skill:** [`skills/delivery.md`](../../skills/delivery.md) · agent `mithril-delivery`.
+> **Systems design.** The path from commit to production as an engineered system: one pipeline, trunk-based flow, environment-borne config, flags with expiry dates, migrations that never require downtime — and the four numbers that prove it's working. **Skill:** [`skills/delivery.md`](../../../skills/delivery.md) · agent `mithril-delivery`.
 
 ## The idea in one paragraph
 
@@ -30,13 +30,13 @@ The core insight of *Continuous Delivery* is that releases hurt in proportion to
 
 ## The sources
 
-- ★ [**Continuous Delivery** — Humble & Farley](../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — the pipeline, build discipline, data migrations, dependencies.
-- ★ [**Accelerate** — Forsgren, Humble & Kim](../Books/Engineering-Culture-Process/25-Accelerate.md) — the DORA evidence and capability model.
-- [**Trunk Based Development** — Fowler/Hammant](../Articles/Martin-Fowler/11-Trunk-Based-Development.md) — branch-lifetime discipline. (Feature-flag taxonomy: Hodgson's *Feature Toggles* on martinfowler.com, cited in the master list.)
-- [**The Twelve-Factor App**](../Standards/03-The-Twelve-Factor-App.md) — config, parity, processes, logs.
-- [**Software Engineering at Google**](../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — chs. 16, 22–24: version control, large-scale changes, CI/CD at scale.
-- [**Release It!** — Nygard](../Books/Domain-Systems-Design/13-Release-It.md) — ch. 13: designing for deployment.
-- [**GOOS** — Freeman & Pryce](../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — ch. 4: the walking skeleton.
+- ★ [**Continuous Delivery** — Humble & Farley](../../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — the pipeline, build discipline, data migrations, dependencies.
+- ★ [**Accelerate** — Forsgren, Humble & Kim](../../Books/Engineering-Culture-Process/25-Accelerate.md) — the DORA evidence and capability model.
+- [**Trunk Based Development** — Fowler/Hammant](../../Articles/Martin-Fowler/11-Trunk-Based-Development.md) — branch-lifetime discipline. (Feature-flag taxonomy: Hodgson's *Feature Toggles* on martinfowler.com, cited in the master list.)
+- [**The Twelve-Factor App**](../../Standards/03-The-Twelve-Factor-App.md) — config, parity, processes, logs.
+- [**Software Engineering at Google**](../../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — chs. 16, 22–24: version control, large-scale changes, CI/CD at scale.
+- [**Release It!** — Nygard](../../Books/Domain-Systems-Design/13-Release-It.md) — ch. 13: designing for deployment.
+- [**GOOS** — Freeman & Pryce](../../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — ch. 4: the walking skeleton.
 
 ## What the skill encodes (operational checklist)
 
@@ -53,4 +53,4 @@ The core insight of *Continuous Delivery* is that releases hurt in proportion to
 
 ## Connects to
 
-[13 — Gates & Metrics](13-Gates-and-Metrics.md) (the commit stage is where the gates live) · [10 — Specification by Example](10-Specification-by-Example.md) (the acceptance stage) · [04 — Smells, Refactoring & Legacy Rescue](04-Smells-Refactoring-and-Legacy-Rescue.md) (Branch by Abstraction keeps trunk-based honest) · [12 — Security](12-Security-Review.md) (the pipeline as supply-chain attack surface) · [16 — Persistence](16-Persistence.md) (expand–contract meets the data layer's transaction realities) · [18 — Performance & Operability](18-Performance-and-Operability.md) (USE, golden signals, SLOs).
+[Gates & Metrics](../other/verification/gates-and-metrics.md) (the commit stage is where the gates live) · [Specification by Example](../other/verification/specification-by-example.md) (the acceptance stage) · [Smells, Refactoring & Legacy Rescue](../code-quality/smells-refactoring-and-legacy.md) (Branch by Abstraction keeps trunk-based honest) · [Security](../other/security/security-review.md) (the pipeline as supply-chain attack surface) · [Persistence](persistence.md) (expand–contract meets the data layer's transaction realities) · [Performance & Operability](performance-and-operability.md) (USE, golden signals, SLOs).

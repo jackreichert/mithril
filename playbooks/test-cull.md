@@ -2,7 +2,7 @@
 
 For a small model. Run the commands exactly as written, in order. You never delete, edit, rename, or skip a test. The owner approves every deletion.
 
-Why this exists: a suite is code you maintain forever, and a test that cannot fail, breaks on safe refactors, flakes, or runs slow costs more than it protects (`Resources/Themes/09-Test-Quality.md`). Mutation is the direct measure of whether a suite can fail (`Resources/Themes/13-Gates-and-Metrics.md`). The change-coupling and duplicate-line signals are this repo's own heuristics, not sourced rules, so treat them as hints.
+Why this exists: a suite is code you maintain forever, and a test that cannot fail, breaks on safe refactors, flakes, or runs slow costs more than it protects (`Resources/Themes/other/verification/test-quality.md`). Mutation is the direct measure of whether a suite can fail (`Resources/Themes/other/verification/gates-and-metrics.md`). The change-coupling and duplicate-line signals are this repo's own heuristics, not sourced rules, so treat them as hints.
 
 The script runs the target repo's tests only in a temp copy, then checks that no file in the repo changed (ignored files included). It prints a WARNING if one did; trust that line.
 

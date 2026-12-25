@@ -52,8 +52,8 @@ A practical catalog for **published API** design — primarily HTTP/JSON and res
 
 ## Cross-refs
 
-- Theme [05 — Architecture](../../Themes/05-Architecture-Dependencies-and-Boundaries.md) (boundaries)
-- Theme [14 — Delivery](../../Themes/14-Delivery.md) (expand-contract)
-- Theme [15 — Distributed](../../Themes/15-Distributed-Systems.md) (idempotency, partial failure)
-- Theme [18 — Performance](../../Themes/18-Performance-and-Operability.md) (pagination cost)
+- Theme [Architecture](../../Themes/systems-design/architecture-boundaries-and-resilience.md) (boundaries)
+- Theme [Delivery](../../Themes/systems-design/delivery.md) (expand-contract)
+- Theme [Distributed](../../Themes/systems-design/distributed-systems.md) (idempotency, partial failure)
+- Theme [Performance](../../Themes/systems-design/performance-and-operability.md) (pagination cost)
 - Architecture skill: Hyrum's Law section; distributed skill: API backward compatibility

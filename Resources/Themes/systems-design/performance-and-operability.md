@@ -1,6 +1,6 @@
-# 18 — Performance & Operability
+# Performance & Operability
 
-> **Tier 5 · Systems in production.** Measure before you change: USE-method resource hygiene, latency percentiles, query cost models, SLOs/error budgets, and the telemetry that makes failure visible. **Primary skills:** [`skills/code-quality.md`](../../skills/code-quality.md) (performance) · [`skills/observability.md`](../../skills/observability.md) · agents `mithril-code-quality`, `mithril-observability`. Supporting: [`skills/persistence.md`](../../skills/persistence.md), [`skills/delivery.md`](../../skills/delivery.md), [`skills/code-quality.md`](../../skills/code-quality.md). Flow tracing (source→sink cost) is owned by `mithril-flow`.
+> **Systems design.** Measure before you change: USE-method resource hygiene, latency percentiles, query cost models, SLOs/error budgets, and the telemetry that makes failure visible. **Primary skills:** [`skills/code-quality.md`](../../../skills/code-quality.md) (performance) · [`skills/observability.md`](../../../skills/observability.md) · agents `mithril-code-quality`, `mithril-observability`. Supporting: [`skills/persistence.md`](../../../skills/persistence.md), [`skills/delivery.md`](../../../skills/delivery.md), [`skills/code-quality.md`](../../../skills/code-quality.md). Flow tracing (source→sink cost) is owned by `mithril-flow`.
 
 ## The idea in one paragraph
 
@@ -30,16 +30,16 @@ Performance work fails when it is fashion rather than measurement. *Systems Perf
 
 ## The sources
 
-- ★ [**Systems Performance** — Gregg](../Books/Performance-Reliability/32-Systems-Performance.md) — USE method, latency analysis, profiling discipline.
-- ★ [**Site Reliability Engineering** — Beyer et al.](../Books/Performance-Reliability/33-Site-Reliability-Engineering.md) — SLOs, error budgets, golden signals.
-- ★ [**SQL Performance Explained** — Winand](../Books/Performance-Reliability/30-SQL-Performance-Explained.md) — indexes and query shape.
-- [**Database Internals** — Petrov](../Books/Performance-Reliability/31-Database-Internals.md) — storage engines under the ORM.
-- [**Designing Data-Intensive Applications** — Kleppmann](../Books/Domain-Systems-Design/12-Designing-Data-Intensive-Applications.md) — percentiles, load, data systems.
-- [**Release It!** — Nygard](../Books/Domain-Systems-Design/13-Release-It.md) — stability under load; pool antipatterns.
-- [**Observability Engineering** (summary)](../Books/Performance-Reliability/42-Observability-Engineering.md) — high-cardinality events, debugging production.
-- [**PEAA** — Fowler](../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — Lazy Load / N+1 pathology.
-- [**Debugging** — Agans](../Books/Performance-Reliability/48-Debugging.md) — the nine rules for a search, including the exit rule that a quiet symptom is not a fix.
-- [**How Complex Systems Fail** — Cook](../Papers/08-How-Complex-Systems-Fail.md) — eighteen observations. Root cause is the wrong question.
+- ★ [**Systems Performance** — Gregg](../../Books/Performance-Reliability/32-Systems-Performance.md) — USE method, latency analysis, profiling discipline.
+- ★ [**Site Reliability Engineering** — Beyer et al.](../../Books/Performance-Reliability/33-Site-Reliability-Engineering.md) — SLOs, error budgets, golden signals.
+- ★ [**SQL Performance Explained** — Winand](../../Books/Performance-Reliability/30-SQL-Performance-Explained.md) — indexes and query shape.
+- [**Database Internals** — Petrov](../../Books/Performance-Reliability/31-Database-Internals.md) — storage engines under the ORM.
+- [**Designing Data-Intensive Applications** — Kleppmann](../../Books/Domain-Systems-Design/12-Designing-Data-Intensive-Applications.md) — percentiles, load, data systems.
+- [**Release It!** — Nygard](../../Books/Domain-Systems-Design/13-Release-It.md) — stability under load; pool antipatterns.
+- [**Observability Engineering** (summary)](../../Books/Performance-Reliability/42-Observability-Engineering.md) — high-cardinality events, debugging production.
+- [**PEAA** — Fowler](../../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — Lazy Load / N+1 pathology.
+- [**Debugging** — Agans](../../Books/Performance-Reliability/48-Debugging.md) — the nine rules for a search, including the exit rule that a quiet symptom is not a fix.
+- [**How Complex Systems Fail** — Cook](../../Papers/08-How-Complex-Systems-Fail.md) — eighteen observations. Root cause is the wrong question.
 
 ## What the skills encode (operational checklist)
 
@@ -54,4 +54,4 @@ Performance work fails when it is fashion rather than measurement. *Systems Perf
 
 ## Connects to
 
-[01 — Complexity](01-Complexity-and-Deep-Modules.md) (accidental complexity is often unmeasured work) · [03 — Readable Code](03-Readable-Code.md) (clarity before micro-opt) · [14 — Delivery](14-Delivery.md) (SLOs, golden signals, DORA) · [15 — Distributed](15-Distributed-Systems.md) (partial failure, timeouts under load) · [16 — Persistence](16-Persistence.md) (query cost, N+1) · [17 — Concurrency](17-Concurrency.md) (pool saturation, blocked threads) · [12 — Security](12-Security-Review.md) (DoS as a performance + security boundary).
+[Complexity](../code-quality/complexity-and-deep-modules.md) (accidental complexity is often unmeasured work) · [Readable Code](../code-quality/readable-code.md) (clarity before micro-opt) · [Delivery](delivery.md) (SLOs, golden signals, DORA) · [Distributed](distributed-systems.md) (partial failure, timeouts under load) · [Persistence](persistence.md) (query cost, N+1) · [Concurrency](../code-quality/concurrency.md) (pool saturation, blocked threads) · [Security](../other/security/security-review.md) (DoS as a performance + security boundary).

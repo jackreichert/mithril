@@ -1,6 +1,6 @@
-# 17 — Concurrency: Shared Memory, Honestly
+# Concurrency: Shared Memory, Honestly
 
-> **Tier 5 · Systems in production.** The in-process counterpart to Theme 15: what happens when threads, coroutines, and event loops share memory — the bugs that only exist under interleaving and never appear in a single-threaded test. **Skill:** [`skills/concurrency.md`](../../skills/concurrency.md) · agent `mithril-concurrency`.
+> **Code quality.** The in-process counterpart to Theme 15: what happens when threads, coroutines, and event loops share memory — the bugs that only exist under interleaving and never appear in a single-threaded test. **Skill:** [`skills/concurrency.md`](../../../skills/concurrency.md) · agent `mithril-concurrency`.
 
 ## The idea in one paragraph
 
@@ -30,12 +30,12 @@ Concurrency bugs are Theme 01's warning made kinetic: *Out of the Tar Pit* named
 
 ## The sources
 
-- ★ [**Java Concurrency in Practice** — Goetz et al.](../Books/Concurrency/29-Java-Concurrency-in-Practice.md) — the anchoring text: hazards, memory model, safe publication, the strategy ladder.
-- [**Effective Java** — Bloch](../Books/Language-Specific/22-Effective-Java.md) — ch. 11 (items 78–84): the modern mechanics; immutability (item 17) as concurrency strategy.
-- [**Out of the Tar Pit** — Moseley & Marks](../Papers/03-Out-of-the-Tar-Pit.md) and [**SICP** — Abelson & Sussman](../Books/Language-Specific/24-SICP.md) — ch. 3: why shared assignment is the root cost.
-- [**Release It!** — Nygard](../Books/Domain-Systems-Design/13-Release-It.md) — Blocked Threads / pool antipatterns; liveness in production.
-- [**Designing Data-Intensive Applications** — Kleppmann](../Books/Domain-Systems-Design/12-Designing-Data-Intensive-Applications.md) — ch. 7: the same races against the database.
-- [**Clean Code** — Martin](../Books/Canon/01-Clean-Code.md) — ch. 13: keep concurrency-related code small and separate. [**FP Basics** — Martin](../Articles/Robert-Martin/05-FP-Basics-series.md) — "no assignment → no race conditions."
+- ★ [**Java Concurrency in Practice** — Goetz et al.](../../Books/Concurrency/29-Java-Concurrency-in-Practice.md) — the anchoring text: hazards, memory model, safe publication, the strategy ladder.
+- [**Effective Java** — Bloch](../../Books/Language-Specific/22-Effective-Java.md) — ch. 11 (items 78–84): the modern mechanics; immutability (item 17) as concurrency strategy.
+- [**Out of the Tar Pit** — Moseley & Marks](../../Papers/03-Out-of-the-Tar-Pit.md) and [**SICP** — Abelson & Sussman](../../Books/Language-Specific/24-SICP.md) — ch. 3: why shared assignment is the root cost.
+- [**Release It!** — Nygard](../../Books/Domain-Systems-Design/13-Release-It.md) — Blocked Threads / pool antipatterns; liveness in production.
+- [**Designing Data-Intensive Applications** — Kleppmann](../../Books/Domain-Systems-Design/12-Designing-Data-Intensive-Applications.md) — ch. 7: the same races against the database.
+- [**Clean Code** — Martin](../../Books/Canon/01-Clean-Code.md) — ch. 13: keep concurrency-related code small and separate. [**FP Basics** — Martin](../../Articles/Robert-Martin/05-FP-Basics-series.md) — "no assignment → no race conditions."
 
 ## What the skill encodes (operational checklist)
 
@@ -51,4 +51,4 @@ Concurrency bugs are Theme 01's warning made kinetic: *Out of the Tar Pit* named
 
 ## Connects to
 
-[01 — Complexity & Deep Modules](01-Complexity-and-Deep-Modules.md) (state as the root multiplier — this is its worst case) · [15 — Distributed Systems](15-Distributed-Systems.md) (the cross-process counterpart; same shapes, no shared memory) · [16 — Persistence](16-Persistence.md) (the same races replayed against the database) · [03 — Readable Code](03-Readable-Code.md) (immutability and side-effect isolation are concurrency tools first).
+[Complexity & Deep Modules](complexity-and-deep-modules.md) (state as the root multiplier — this is its worst case) · [Distributed Systems](../systems-design/distributed-systems.md) (the cross-process counterpart; same shapes, no shared memory) · [Persistence](../systems-design/persistence.md) (the same races replayed against the database) · [Readable Code](readable-code.md) (immutability and side-effect isolation are concurrency tools first).

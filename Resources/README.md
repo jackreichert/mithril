@@ -28,7 +28,7 @@ Resources/
 │   └── Anthropic/                     # anthropic.com/engineering (agent and evaluator design)
 ├── Standards/                         # OWASP, 12-Factor, NASA Power of 10, style guides, supply chain, WCAG, privacy, memory safety
 ├── Papers/                            # Parnas, Waldo, Moseley/Marks, Brooks, Bacchelli/Bird, Saltzer/Schroeder, Thompson, Cook, QuickCheck, EWD 447, Simon, Lamport, FLP, Gilbert & Lynch, Garlan & Shaw, Fielding & Taylor, Kruchten, Sadowski et al.
-├── Themes/                            # 20 cross-source concept guides (Tier 1→5 curriculum) — the synthesis layer
+├── Themes/                            # 20 concept guides: code-quality/, systems-design/, other/
 └── Originals/
     ├── README.md                      # Canonical URLs for open-licensed sources
     └── Citations/                     # URLs / ISBNs / DOIs for copyrighted material
@@ -36,7 +36,7 @@ Resources/
 
 ## How to use
 
-- **Learning on-ramp**: start with [`Themes/`](Themes/README.md) — 20 concept guides that synthesize the summaries across sources (with the tensions named), each ending in the checklist its skill encodes. Read the theme, then drill into the summaries it cites.
+- **Learning on-ramp**: start with [`Themes/`](Themes/README.md) — 20 concept guides, grouped as code quality, systems design, and other topics, that synthesize the summaries across sources (with the tensions named), each ending in the checklist its skill encodes. Read the theme, then drill into the summaries it cites.
 - **Skill synthesis**: cross-reference summaries against `/mithril` agent prompts.
 - **Onboarding**: jump into a single resource without reading the whole book.
 - **Concept lookup**: see [`../CS-Best-Practices-Resources.md`](../CS-Best-Practices-Resources.md) for which resource owns which idea.

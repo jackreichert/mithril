@@ -21,4 +21,4 @@ Parnas's criterion is about which design decision a module hides, so that a like
 ## Pairs with
 
 - [Parnas 1972](01-On-the-Criteria-to-Be-Used-in-Decomposing-Systems-into-Modules.md) — change-locality, not interaction strength.
-- Theme [01 — Complexity](../Themes/01-Complexity-and-Deep-Modules.md).
+- Theme [Complexity](../Themes/code-quality/complexity-and-deep-modules.md).

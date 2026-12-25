@@ -49,4 +49,4 @@ The essay draws on medicine and other hazardous industries. It does not name SLO
 - [Site Reliability Engineering](../Books/Performance-Reliability/33-Site-Reliability-Engineering.md) — blameless postmortems, the practice this essay justifies.
 - [Debugging](../Books/Performance-Reliability/48-Debugging.md) — the method for a single reproducible defect.
 - [Release It!](../Books/Domain-Systems-Design/13-Release-It.md) — containment when the combination starts.
-- Theme [18 — Performance and operability](../Themes/18-Performance-and-Operability.md).
+- Theme [Performance and operability](../Themes/systems-design/performance-and-operability.md).
