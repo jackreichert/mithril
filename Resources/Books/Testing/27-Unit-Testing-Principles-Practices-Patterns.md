@@ -8,163 +8,56 @@ focus: Classical vs. London school, Four Pillars, test doubles, integration test
 
 # Unit Testing: Principles, Practices, and Patterns — Vladimir Khorikov (2020)
 
-The best intermediate-to-advanced treatment of *what makes a test valuable*. Where Beck and Osherove show you how to write tests, Khorikov derives *why* specific practices work from first principles. All examples are C# but every concept applies universally. Reviewers consistently rank it alongside Refactoring and Clean Code.
+This note follows the 2020 Manning book (local PDF, 305 pages). The examples are C#. The argument does not start from a framework. Khorikov's preface is a project whose unit tests spent their effort wiring expectations, only to check a few lines in a controller. He treats that disproportion as a signal, then builds the rest of the book from a goal: tests should enable growth of the software, not accumulate coverage. Part labels in the printed contents slip near the end. There are eleven chapters.
 
 ## Part 1 — The Bigger Picture
 
 ### Ch 1 — The Goal of Unit Testing
 
-Tests exist to enable **sustainable software growth** — the safety net that lets you refactor and add features without fear of regressions. Coverage is a *negative* indicator only: low coverage signals under-testing; high coverage does not signal quality. Mandating 100% coverage creates perverse incentives (assertion-free tests, trivial code tests). A good test suite: runs on every change, targets the most important production code, provides maximum value with minimum maintenance cost.
+The goal is sustainable growth of the project. A test is good when it helps you change the code later, and bad when its maintenance cost eats the confidence it was supposed to buy. Coverage is the metric teams reach for, and he walks through line coverage and branch coverage to show what they actually count: code that executed, not code that was checked. A test with no assertion raises coverage. A coverage number cannot see paths inside libraries you call, and it cannot tell a trivial getter from a pricing rule. Chasing a target percentage therefore creates tests that exist to move the number. A suite that earns its keep is wired into the normal development cycle, spends its attention on the important parts of the code, and returns as much regression protection as it can for the upkeep it demands. The mistake is a coverage gate that the team satisfies with assertion-free tests. A student should be able to say what growth the suite is for, and why a high percentage is not evidence that the suite is valuable.
 
 ### Ch 2 — What Is a Unit Test?
 
-The definitional chapter. There is no industry consensus on "unit," so Khorikov maps the space via the two major schools:
-
-| Dimension | Classical School (Detroit/Chicago) | London School (Mockist) |
-|---|---|---|
-| Unit of isolation | A unit of **behavior** (can span many classes) | A unit of **code** (single class or function) |
-| What gets isolated | Tests from each other via shared mutable state | The class under test from all collaborators |
-| Test doubles used for | Shared, out-of-process dependencies only | All mutable dependencies, including internal classes |
-| Verification style | State-based | Behavior-based (method calls) |
-| Failure diagnosis | Failures may ripple through related tests | Failures isolated precisely to the broken class |
-
-Khorikov favors the **Classical school**. His critique of the London school: mocking internal collaborators means tests verify inter-class communication — an implementation detail, not a business requirement. This makes tests brittle under refactoring.
+By the end of the chapter a unit test is a check of one unit of behavior, done quickly, and done in isolation from other tests. The fight is about what isolation means. The London school isolates the class under test from its collaborators and replaces them with test doubles. The classical, or Detroit, school isolates tests from each other, mainly by not sharing mutable state, and will let one test exercise a graph of your own classes. Shared dependencies are the ones tests can step on. Private dependencies stay inside one test. Out-of-process dependencies, such as a database or a payment gateway, cross a process boundary. An integration test brings at least one of those into the run. London-style tests point at the broken class more precisely. They also couple the test to conversations between your own objects, which are not the behavior a client asked for. Khorikov sides with the classical school for that reason. The mistake is to hear "unit" as "one class" and mock every neighbor. A student should be able to classify a dependency as shared, private, or out-of-process, and say which school their test just joined.
 
 ### Ch 3 — The Anatomy of a Unit Test
 
-**AAA structure:** Arrange (set up SUT and dependencies) → Act (call exactly one method) → Assert (verify observable outcomes). Tests should be named after the **business behavior**, not the implementation method: `Delivery_with_past_date_is_invalid` not `Test_Delivery_IsValid_ReturnsFalse`. Parameterized tests are appropriate for edge cases of the same behavior — not as a substitute for clear naming.
+The shape he wants is arrange, act, assert, with the act as short as the behavior. A long act is often several behaviors hiding in one method. Names should describe the business fact, the scenario a person would recognize, not the method and the boolean it returns. Parameterized tests are for several facts about the same behavior. They are a poor way to staple unrelated cases together under one name. High coupling between tests, through leftover static state or a shared fixture that one test mutates, recreates the isolation failure from chapter 2 even when every collaborator is in memory. He also worries about tests that only a colleague can read, because a failing name that does not state the fact wastes the run. The mistake is a test named after an implementation method, or a single method that arranges, acts twice, and asserts a pile of unrelated fields. A student should be able to rewrite a test's name as a behavior, keep one act, and spot shared mutable setup that lets tests order each other.
 
----
+## Part 2 — Making Your Tests Work for You
 
-## Part 2 — Making Your Tests Work For You
+### Ch 4 — The Four Pillars of a Good Unit Test
 
-### Ch 4 — The Four Pillars of a Good Unit Test ⭐
-
-The conceptual core of the book. Every test scores 0–1 on each pillar. Value = product of all four. **A zero on any single pillar kills the test's value entirely.**
-
-**Pillar 1 — Protection Against Regressions**
-How effectively does the test catch bugs? Measured by: amount of code exercised × code complexity × domain significance. Tests of trivial getters score near zero.
-
-**Pillar 2 — Resistance to Refactoring**
-Does the test fail when code is refactored without changing observable behavior? **The most critical pillar.** False positives (tests that fail on valid refactoring) erode developer trust and eventually get ignored. Tests that check implementation details (internal method calls, private state) fail here. Tests that verify observable behavior (return values, state of out-of-process dependencies) pass.
-
-**Pillar 3 — Fast Feedback**
-Unit tests must run in milliseconds. Slow tests discourage frequent execution.
-
-**Pillar 4 — Maintainability**
-Two components: (a) readability — how easy to understand the test? and (b) execution cost — does the test require standing up external systems?
-
-**The inherent tension:** Pillars 1–3 conflict at their extremes. The resolution: mock only **unmanaged external dependencies**, never internal collaborators.
-
-**Test type mapping:**
-- End-to-end: High on Pillars 1 and 2, low on 3 and 4
-- Unit tests: Optimal balance across all four
-- London-school over-mocking: High on 3 and 4, catastrophically low on Pillar 2
+Every test gets a rough score from zero to one on four attributes, and the value estimate is the product. A zero on any attribute wipes the test out. Protection against regressions asks how much meaningful behavior the test would catch if it broke: how much code runs, how complex that code is, and how much the domain cares. Resistance to refactoring asks whether a behavior-preserving change turns the test red. Those false positives train people to ignore failures. Fast feedback asks whether the suite is still run on every change. Maintainability covers whether a person can read the test and whether running it requires standing up external systems. The first three fight each other. End-to-end tests score high on protection and resistance and low on speed and upkeep. Heavily mocked tests score high on speed and then collapse on resistance. Resistance is the one he will not trade away, because a suite that cries wolf stops being a suite. The mistake is to optimize for speed by asserting internal calls and then wonder why refactoring is impossible. A student should be able to score a test on all four pillars and kill it if any score is zero.
 
 ### Ch 5 — Mocks and Test Fragility
 
-**Stubs vs. mocks (Khorikov's formulation):**
-- **Stubs:** Simulate incoming interactions (return canned data). Do not assert on stubs — doing so is over-specification.
-- **Mocks:** Verify outgoing interactions (calls to external systems). Only mock observable side effects to *unmanaged* dependencies.
-
-**Observable behavior vs. implementation details:**
-Observable behavior = directly tied to a client goal + produces an externally visible side effect in an out-of-process dependency. Whether a controller sends an email is observable behavior. Which internal domain methods it calls to make that decision is an implementation detail.
-
-**Hexagonal architecture insight:** Mocks are appropriate only at the outer hexagon boundary (your system ↔ unmanaged external systems). Mocking within the inner hexagon (between your own classes) is the source of test fragility.
+The crowd of double names collapses into two. A stub stands in for an incoming answer. A mock stands in for an outgoing call you intend to verify. Spies are mocks that record. Asserting on a stub over-specifies how the answer was obtained. The deeper cut is observable behavior versus implementation detail. Observable behavior is what a client needs and what shows up as a side effect in a dependency outside the process. Which private method ran is a detail. Hexagonal structure makes the same cut: the outer boundary, where the system meets something it does not own, is where a mock can be honest. Mocks between your own classes freeze the inside of the hexagon. Fragility is that freeze. A refactor that preserves the client's result still breaks the test, the pillar from chapter 4 goes to zero, and the test becomes noise. The mistake is a mock on a domain collaborator because the interaction "might matter." A student should be able to label a double as stub or mock and justify a mock only by pointing at an effect a client, or another system, can see.
 
 ### Ch 6 — Styles of Unit Testing
 
-Three styles, ranked best to worst:
+Three styles follow from what the test chooses to look at. Output-based tests call something that returns a result and compare that result. They need no doubles and no leftover state, so they score well on every pillar, and they push the design toward functions of values. State-based tests perform an action and inspect the resulting state. That fits objects that change, and it becomes over-specification as soon as the inspected state is not something a client would notice. Communication-based tests verify calls on mocks. They are the right tool for a side effect that leaves the process, and the wrong default for everything else. The design that lets the best style dominate is a functional core of decisions surrounded by a mutable shell that performs I/O. In a domain-driven layout, the domain model takes output-based tests, the application service is checked with integration tests, and infrastructure is where unmanaged dependencies get mocked. The mistake is to verify a web of internal calls when the decision could have been a pure function. A student should be able to restyle a test from communication-based to output-based by moving the decision out of the shell.
 
-1. **Output-Based Testing (Functional Style):** Call a pure function, compare the return value. No side effects. Scores highest on all four pillars. Requires a functional architecture.
+### Ch 7 — Refactoring toward Valuable Unit Tests
 
-2. **State-Based Testing:** Mutate an object, verify its final state. Common in OOP. Risk of over-specification if you verify internal rather than observable state.
-
-3. **Communication-Based Testing:** Verify that the SUT called mocks with specific arguments. Use only for externally observable communications with unmanaged dependencies (e.g., "was an email sent to the third-party SMTP?"). Scores lowest when overused.
-
-**Functional Core / Mutable Shell pattern:**
-- **Functional Core:** Pure functions, immutable arguments, returns decisions, no external calls — test with output-based tests.
-- **Mutable Shell:** Acts on the Core's decisions, manages all I/O and state mutation — test with integration tests.
-
-**DDD layer alignment:**
-- Domain Layer → output-based unit tests
-- Application Service Layer → integration tests
-- Infrastructure Layer → mock only unmanaged dependencies
-
-### Ch 7 — Refactoring Toward Valuable Unit Tests
-
-**Code classification (two axes):**
-
-| | Few Collaborators | Many Collaborators |
-|---|---|---|
-| **High Complexity** | Domain models → unit test | Overcomplicated code → refactor |
-| **Low Complexity** | Trivial code → skip | Controllers → integration test |
-
-**Humble Object Pattern:** Split difficult-to-test code by separating orchestration logic from testable business logic. Move hard-to-test dependencies to a "humble" wrapper.
-
-**Domain Events:** Register business-significant actions in the domain; controllers dispatch them to external handlers. Keeps domain logic pure and testable.
-
----
+Code falls on two axes: how complex it is, and how many collaborators it has. Complex code with few collaborators is the domain model and wants unit tests. Simple code with many collaborators is a controller and wants an integration test. Simple code with few collaborators is often not worth a test. Complex code with many collaborators is the overcomplicated case, and the move is to split it rather than to mock harder. The humble object pattern is that split: the hard-to-test wrapper does almost no thinking, and the thinking sits where a unit test can reach it. Conditional logic in controllers is the usual lump. A CanExecute-style query lets the controller ask a decision and then execute it, so the branch is testable without the database. Domain events record what happened in the model so the controller does not re-derive the story in order to notify outsiders. The mistake is a unit test that builds twelve mocks to cover an if-statement in a controller. A student should be able to place a class on the grid and say whether the next edit is a test, a deletion, or a split.
 
 ## Part 3 — Integration Testing
 
 ### Ch 8 — Why Integration Testing?
 
-**Integration test definition:** Any test involving at least one out-of-process dependency. Higher on Pillars 1 and 2 than unit tests, lower on 3 and 4.
-
-**Dependency typology:**
-- **Managed Dependencies:** Out-of-process dependencies your application owns exclusively (your private database). Test against real instances — **do not mock**. Verify final state.
-- **Unmanaged Dependencies:** Out-of-process dependencies shared with external consumers (message buses, third-party APIs, SMTP). Must be mocked — external consumers depend on specific interaction contracts.
-
-**Integration test strategy:** Two tests per business scenario: (1) happy-path exercising all real collaborators, and (2) one or two edge-case tests for failure paths not coverable at unit level.
+An integration test uses at least one out-of-process dependency. It buys more regression protection and more resistance to refactoring than a unit test, and it pays in speed and maintenance. Out-of-process dependencies are not all the same. A managed dependency is one your application owns, such as its own database. Talk to it for real and assert the final state. An unmanaged dependency is one other applications also see, such as an SMTP server or a message bus. That communication is observable behavior, so replace it with a mock and keep the pattern stable for backward compatibility. A table used as a message bus is unmanaged even though it lives in your database. Interfaces earn their place at the out-of-process boundary, where they stop a third-party API from leaking inward. Logging is tested when it is part of the observable behavior, not when it is a debug print, and the volume should stay small enough that the test is not a transcript of the implementation. The mistake is to mock the database you own, or to assert every log line. A student should be able to label each out-of-process dependency managed or unmanaged and pick real or mock accordingly.
 
 ### Ch 9 — Mocking Best Practices
 
-Mocks should represent unmanaged dependencies at the system boundary rather than internal or application-managed collaborators. The chapter recommends mocking types the application owns so third-party interfaces do not leak into tests. It also favors verification at the outermost observable edge and handwritten spies when they make intent clearer.
-
-- Mock only **unmanaged** dependencies, never managed ones
-- Mocks appear in integration tests only, never in unit tests
-- **Mock the types you own** — create an anti-corruption layer over third-party interfaces
-- Test at the edge — assert against the most external observable point, exercising all intermediate layers
-- Prefer **handwritten spies** over framework mocks for readability and avoiding over-specification
+Mocks pay off only at the edge where the system talks to an unmanaged dependency. Verifying that conversation as close to the edge as you can exercises the translation layers in between. Replacing a framework mock with a handwritten spy often makes the expected call obvious and removes assertion machinery the reader does not need. He rejects the slogan of one mock per test. That slogan assumes a unit is a class. If one behavior notifies two unmanaged dependencies, both notifications are part of the outcome. Asserting an exact call count still over-specifies when the count is not the contract. Mock only types you own. A thin wrapper you wrote, over the vendor client, is the thing the test should see, so a vendor upgrade does not rewrite the test and the vendor's vocabulary does not become your domain's. The mistake is a mock of a third-party interface in the middle of a unit test, or a spy so detailed that it recreates the production call log. A student should be able to move a verification out to the edge, swap a framework mock for a spy, and name the type they own that sits in front of the vendor.
 
 ### Ch 10 — Testing the Database
 
-Use a real database (Docker). Preferred isolation strategy: **cleanup between tests** — delete data added during each test afterward. Avoids limitations of:
-- Transaction rollback (not universally supported, hides rollback bugs)
-- In-memory databases (diverge from production semantics)
-- Per-test DB recreation (too slow)
-
-Each test creates its own data. Shared baseline data creates test coupling.
-
----
+The database is a managed dependency, so integration tests should use a real one. The schema belongs in source control, and reference data is part of that schema rather than a blob each developer recreates. Every developer needs a separate instance so tests do not collide through shared rows. State-based delivery compares a model database to production and generates a script. Migration-based delivery treats the change history as the source of truth. Rolling a test back hides bugs in the commit path, so he prefers deleting the rows the test created and running those tests sequentially when cleanup would race. In-memory engines such as SQLite are not the database you ship. They give a false integration test that cannot fail the way production fails. Repositories and event dispatchers should not get mock-heavy tests of their own. Cover them inside the integration test that already runs the real path. The mistake is a shared developer database, an in-memory substitute, or a repository test that mocks the database it exists to reach. A student should be able to set up one test against a real schema, clean only that test's data, and refuse a direct repository unit test.
 
 ## Part 4 — Unit Testing Anti-patterns
 
 ### Ch 11 — Unit Testing Anti-patterns
 
-1. **Testing Private Methods:** Private methods don't need direct testing. If a private method is complex enough to warrant a test, it signals a design problem — extract it to a new class.
-
-2. **Exposing Private State:** Adding public getters/setters solely to enable assertions. Tests should only verify observable behavior, not internal state.
-
-3. **Leaking Domain Knowledge to Tests:** Replicating business logic in test expectations (e.g., computing expected values using the same algorithm as production). Use hardcoded expected values.
-
-4. **Code Pollution:** Adding `if (isTesting) { ... }` branches to production code.
-
-5. **Mocking Concrete Classes:** Mocking a class you own couples tests to implementation. If you need a test double, create an interface expressing the role.
-
-6. **Working With Time:** Never call the system clock directly. Three injection patterns: (a) Argument Injection — preferred for domain methods (pass as parameter), (b) Injected Service — via DI, (c) Ambient Context — global function, last resort.
-
----
-
-## Core ideas
-
-- **The fundamental goal** is sustainable software growth, not test count or coverage percentage.
-- **Classical > London school** because mocking internals couples tests to implementation details, destroying Pillar 2.
-- **Output-based testing** is the gold standard — push logic into pure functions.
-- **Mock only unmanaged external dependencies** — never internal collaborators, never managed dependencies.
-- **Integration tests use real managed dependencies** (real database, real queues you own).
-
-## Why it belongs alongside the existing canon
-
-Beck (TDD by Example) teaches the *discipline*. Freeman & Pryce (GOOS) teach the *outside-in design approach*. Osherove (Art of Unit Testing) teaches *maintainability*. Khorikov answers the foundational question all three skip: *what makes a test valuable and how do you measure it?* The Four Pillars framework and the Classical/London analysis are the conceptual backbone behind the `/mithril test-quality` agent's scoring rubric.
+Private methods are not a test target. A test aimed at one couples you to a hidden step, and a private method that is complex enough to need its own test is a class trying to get out. Assert-only getters are the same leak. Expected values should be written out. Recomputing them with a copy of the domain rule means the test and the code fail together and the bug stays green. Code pollution is a branch in production that exists only because a test is running. Mocking a concrete class you own ties the test to constructors and methods that were not a contract. Time is the dependency people smuggle in as a call to the clock. Pass the instant into the domain method when you can. An injected clock service is the next best. An ambient context, a global "current time" that tests overwrite, is the last resort because it is shared mutable state. The mistake is using one of these shortcuts to dodge a design change. A student should be able to delete a private-method test, replace a computed expected value with a literal, and name which of the three clock techniques a given method should use.

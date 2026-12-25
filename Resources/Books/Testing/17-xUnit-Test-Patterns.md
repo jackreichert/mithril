@@ -8,120 +8,118 @@ focus: Test smell catalog, pattern library
 
 # xUnit Test Patterns — Gerard Meszaros (2007)
 
-The encyclopedia of test smells and test patterns. ~900 pages, structured as: narrative chapters → smell catalog → pattern catalog → mini-patterns. The reference for "why is this test painful?"
+This note follows the 2007 Addison-Wesley book (local PDF, 948 pages). It is a pattern language for developer tests written with the xUnit family, plus the smells that tell you which pattern you need. Part I is the narrative. Part II is the smell catalog. Part III is the pattern catalog. Appendices on refactorings, terminology, family members, tools, and cross-indexes are not chapters. Meszaros's preface is a consultant watching teams abandon automated tests because the suite became harder to live with than the bugs. The book is the repair manual for that outcome. He tells developers to skim the reference chapters for the map, then come back to a pattern when a smell shows up. Managers, he says, should at least read the goals chapter and the strategy patterns.
 
-## Part I — The Narrative
-
-A series of teaching chapters that introduce vocabulary and motivation:
+## Part I — The Narratives
 
 ### Ch 1 — A Brief Tour
-The chapter introduces the xUnit framework family, including JUnit, NUnit, and PyUnit. These frameworks share a common architecture for defining, running, and reporting tests. The tour also explains what automated developer testing means in day-to-day software work.
 
-### Ch 2 — Test Smells Overview
-Test smells are recurring symptoms that indicate trouble in test code or its surrounding process. Code Smells appear in test source, while Behavior Smells appear during test execution. Project Smells describe problems in the test suite or development organization as a whole.
+The tour exists because the catalog is useless until a reader can see a test as part of a development process. Meszaros walks through what automated developer testing is doing on a real change: a safety net that makes a risky edit feel possible, not a separate phase after the code is done. Customer tests describe behavior someone outside the team can recognize. Unit tests describe behavior a developer needs in order to change a small part without a long debug. Design for testability is the price of the second kind. If the code offers no control point and no observation point, no framework will save the test. Organization is part of the tour because a test nobody can find is not documentation. The mistake is to treat the tour as a tool installation guide and skip to the catalog, or to assume every automated check is a unit test. A student should be able to say what a customer test is for, what a unit test is for, and why testability is a design question rather than a runner question.
+
+### Ch 2 — Test Smells
+
+A smell is a symptom you can recognize before you understand the disease. Test smells come in three layers. Code smells sit in the test source and make it hard to read or easy to get wrong. Behavior smells show up when the suite runs: it flickers, it breaks for the wrong reason, it demands a person. Project smells are what the team experiences over weeks: bugs in the tests, developers who stop writing them, a maintenance bill, production defects the suite did not catch. The point of naming them is not shame. Each smell points at causes and at patterns that remove the cause. The mistake is to "fix" a red test by deleting it, or to memorize names without asking which cause you actually have. A student should be able to sort a complaint into code, behavior, or project, and to treat the name as a pointer into the catalog rather than as the diagnosis itself.
 
 ### Ch 3 — Goals of Test Automation
-Automated tests can serve as *executable specifications* that state expected behavior in runnable form. They act as a *bug filter* and enable change by detecting regressions quickly. Well-written tests also become documentation that shows future readers how the system is intended to behave.
+
+Tests are automated because manual checking does not scale to the number of times the code will change, and because late bugs are more expensive than early ones. The goals are stricter than "we have tests." The suite should help the team improve quality, which includes acting as a bug repellent and as a specification of the behavior that must keep working. It should help a reader understand the system under test, so the tests are documentation that executes. It should reduce risk, and it must not introduce risk of its own through false confidence. It should be easy to run, or it will not be run. It should be easy to write and to keep writing as the system evolves around it. A suite that fights every product change has failed the last goal even if it is green today. The mistake is to automate for a count of tests and ignore understandability and maintenance. A student should be able to judge a suite against those goals and name which goal a painful test is violating.
 
 ### Ch 4 — Philosophy of Test Automation
-The chapter compares **test-first** programming with writing tests after production code. Each approach affects design feedback, defect discovery, and the role tests play during development. The economic decision weighs ongoing test-maintenance cost against the greater cost of catching defects later.
+
+Tools do not settle arguments that are really about purpose. Meszaros lines up the disagreements he sees on teams. Write the test first or after the code. Call them tests or examples. Grow one test at a time or specify the whole behavior at once. Drive from the outside in or from the inside out. Verify state or verify behavior. Design the fixture before the tests or let each test build what it needs. When two people hold different answers, their suites will look like different species, and each will call the other sloppy. He states his own defaults so the later patterns are readable as choices, not as laws of nature. The mistake is a religious argument about mockist versus classicist that never names the decision actually in dispute. A student should be able to pick a side on each of these questions for a given code base and say what test shape that side implies.
 
 ### Ch 5 — Principles of Test Automation
-- Write tests first.
-- Test concerns separately.
-- Communicate intent.
-- Keep tests independent.
-- Use the front door first.
-- Verify one condition per test.
-- Minimize untestable code.
-- Avoid test code duplication.
-- Tests should be self-checking, repeatable, robust, sufficient, fast, maintainable, traceable.
+
+The principles are the rules he is willing to apply across the philosophical splits. Write tests first when you can, because the test then defines the behavior instead of rubber-stamping it. Verify one condition per test so a failure names the condition. Test concerns separately so a persistence failure is not confused with a calculation failure. Communicate intent: a reader should see what is being proved. Keep tests independent so order is not part of the specification. Isolate the system under test enough that the failure is about that system. Use the front door first. Go in through the public interface before you reach for a private hook. Minimize untestable code and minimize overlap that costs more than it protects. Keep test logic out of production code. Spend effort on the test that matches the risk of the behavior. The mistake is to quote one principle, usually "one assertion," to justify a suite that hides intent or reaches through a back door by habit. A student should be able to apply front-door-first and one-condition-per-test to a single example and say when overlap is waste.
 
 ### Ch 6 — Test Automation Strategy
-A test automation strategy determines how tests are grouped and how their fixtures are managed. Per-test-class organization and fixture-sharing choices have different isolation and maintenance costs. Teams should select patterns that fit their system and constraints rather than apply one structure everywhere.
 
-### Ch 7 — XUnit Basics
-An xUnit test follows four recognizable phases. Setup creates the fixture, exercise invokes the behavior, verify checks the outcome, and teardown restores the environment. Keeping these phases clear makes a test easier to read and diagnose.
+Strategy is which tests to automate, with which tools, and with which fixture, before anyone argues about a single assertion helper. Per-functionality tests defend a behavior. Cross-functional tests defend qualities such as speed. The xUnit sweet spot is developer tests that are small, repeatable, and close to the code. Recorded UI scripts and customer-level tools sit elsewhere. A fixture is the state the test starts from. The major strategies are a transient fresh fixture built and destroyed with the test, a persistent fresh fixture that must be cleaned because the store outlives the process, and a shared fixture reused across tests for speed. Testability comes from control points and observation points. You can try to add them after the fact, which he calls test-last at your peril, design them up front, or let tests drive them into existence. Divide and test when a system is too large to check in one breath. The mistake is one fixture strategy for the whole company, or a UI recording used where a unit test would isolate the bug. A student should be able to choose a fixture strategy for a given dependency and name the control point the test still lacks.
 
-### Ch 8 — Transient Fresh Fixtures
-A transient fresh fixture gives every test a newly created test environment. Each test builds the state it needs and destroys that state afterward. This isolation prevents order dependence and stops one test's changes from leaking into another.
+### Ch 7 — xUnit Basics
 
-### Ch 9 — Persistent Fresh Fixtures
-Persistent fresh fixtures provide isolated state for tests that use a database or another durable store. Each test receives known records even though the underlying technology preserves data beyond a process call. Careful setup and cleanup prevent persistent state from coupling otherwise independent tests.
+The family shares a shape even when the language does not. A test is defined as a method or a class the runner can find. A fixture is the objects that method needs. Suites group tests. The runner executes them and sorts results into failures and errors. Under the covers the useful model is a command: a testcase object knows how to run itself, and a suite object runs many commands into one result. That is why discovery, enumeration, and selection can vary by framework without changing what a test is. He also shows that the same ideas can be bent into a procedural language that has no classes, so "object" is not the point. The mistake is to memorize one vendor's attributes and think you understand the family. A student should be able to map a test they already write onto fixture, command, suite, and result, and say what the runner must do that the test method does not.
+
+### Ch 8 — Transient Fixture Management
+
+A fresh fixture is built for one test and not reused. A transient fresh fixture lives only in memory, so the language can usually throw it away. The design problem is how the test builds it without becoming unreadable. In-line setup puts the construction in the test, which is obvious and noisy. Delegated setup moves construction into helpers the test calls by name. Implicit setup runs before the test in a hook the reader can miss. Hybrids use a hook for the boring part and in-line code for the fact that matters. Teardown of a purely transient fixture is often "do nothing" if nothing escaped the process. The mistake is an implicit hook that hides the one value the assertion depends on, or a helper so generic that every test looks the same. A student should be able to build a fresh in-memory fixture three ways and say which way keeps the relevant value on the page.
+
+### Ch 9 — Persistent Fixture Management
+
+A fixture is persistent when it outlives the test process: rows, files, messages in a broker. Freshness is then a promise you must keep by cleanup, because the next test will see your leftovers. Persistent fresh fixtures cause their own failures: slow setup, leftover rows, tests that pass only when they run alone. Teardown has to be reliable even when the test fails halfway. Sometimes the better design avoids teardown by using distinct data or a store you can drop. Slow tests get their own discussion because a persistent store is the usual reason a suite stops being run. Shared fixtures are a different bargain. Many tests use one expensive setup. You then need a way to find that fixture and a way to decide who builds it. The mistake is a shared database that nobody resets, defended as "more realistic." A student should be able to explain why a fresh persistent fixture still needs teardown, and what new failures a shared fixture adds.
 
 ### Ch 10 — Result Verification
-Result verification determines whether exercising the system produced the expected outcome. State verification inspects observable values, while behavior verification checks significant interactions. Custom assertions can express domain meaning and provide clearer failure diagnostics.
+
+A test that does not check its own result is not automated. The first choice is what to verify. State verification looks at the observable outcome. Behavior verification looks at the calls the system made. Built-in assertions handle equality and simple predicates. A delta assertion checks the change from a known baseline when the absolute state is large. Behavior can be checked procedurally, by asking a spy what happened, or by specifying the expected calls up front. Duplication in the verify phase is reduced with expected objects, custom assertions, and outcome-describing methods, and with parameterized tests when the logic is the same and the data changes. Conditional test logic, `if` and loops inside the test, hides which condition failed. He would rather eliminate those branches, work backward from the outcome, and park reusable checks in utility methods whose home is obvious. The mistake is a test that prints a report for a human, or a loop that asserts "something matched." A student should be able to make a test self-checking, pick state or behavior verification, and remove an `if` from the assertion.
 
 ### Ch 11 — Using Test Doubles
-Test doubles replace dependencies that are inconvenient or inappropriate to use in a focused test. The five principal flavors are dummy, stub, spy, mock, and fake, and each serves a different purpose. This taxonomy provides the precise terminology now widely used to discuss isolated tests.
+
+Some inputs never come from the test method. They arrive from a collaborator the system calls. Those are indirect inputs. Some outputs are not return values. They are calls the system makes. Those are indirect outputs. Doubles exist so the test can control the first and observe the second. A stub feeds indirect inputs. A spy or a mock records indirect outputs. A fake replaces a heavy collaborator with a lighter working version. A dummy is passed but never used. Installing the double is its own problem: the production code must accept it. Configuration is the canned answer or the expectation. Other uses are easy to overdo. Endoscopic testing reaches inside to see interactions that are not the behavior. Need-driven development grows the design from the mocks outward. Doubles also speed fixture setup and execution when the real collaborator is a database or a network. The mistake is to mock a direct output you could have asserted as state, or to install a double with no seam and call the hooks a design. A student should be able to point at an indirect input and an indirect output in one scenario and name the double each one needs.
 
 ### Ch 12 — Organizing Our Tests
-Tests can be organized around production classes, features, or shared fixture needs. Each structure makes some relationships easy to see while hiding others. The appropriate choice depends on how the team searches for behavior and maintains the suite.
+
+Discovery only works if a reader can predict where a behavior lives. Right-sizing the test method comes first: one condition, a name that says what is different. The class around that method can follow the production class, the feature, or the fixture. Each choice makes a different search easy and a different search hard. Suites then decide what "run the related tests" means, including how to run just one test while debugging. Reuse sits in utility methods, in a superclass, or in a helper object, and the wrong home recreates the obscure-test problem. Files and packages should match how the team already navigates production code. Built-in self-tests and a clear dependency direction keep the suite from becoming a second product with its own cycles. The mistake is a single giant test class per package, or a hierarchy of superclasses that exists only to share a fixture the tests do not all want. A student should be able to choose class-per-feature or class-per-fixture for a real module and say what they gave up.
 
 ### Ch 13 — Testing with Databases
-Database tests need controlled schemas and data so that results remain repeatable. Database sandboxes separate test activity from development and production records. Transaction rollbacks and explicit schema management are two techniques for restoring a known state.
+
+Databases are where fixture strategy stops being optional. You test with a database when the behavior is the persistence, the query, or a stored procedure, not when a domain rule merely happens to be called from a repository. The issues are shared state, slow setup, schema drift, and developers stepping on each other's rows. Testing without the database, through a seam, is the right default for domain logic. Testing the database means a stored-procedure test or a data-access test with a sandbox so one developer cannot corrupt another's run. Round-trips and truncation and rollback show up later as patterns. Here the point is the decision. The mistake is to point every unit test at a shared development database, or to mock the database in the one test whose job is to prove the query. A student should be able to split a feature into the part that should not touch a database and the part that must, and say how developers stay independent.
 
 ### Ch 14 — A Roadmap to Effective Test Automation
-The final narrative chapter explains how to introduce the catalog's practices to a team. Adoption should address the most costly test problems first instead of attempting every pattern at once. This incremental roadmap improves automation without paralyzing ongoing delivery.
 
-## Part II — The Test Smells Catalog ⭐
+The roadmap is an adoption order, not a summary of every pattern. Automation is difficult at first because the code is not testable and the team tries to recreate the entire manual script as one test. He wants the suite grown in slices. Exercise the happy path. Verify the direct outputs of that path. Add the alternative paths. Then verify indirect outputs, the calls and side effects that are not the return value. Only after the checks are meaningful should the team optimize execution and maintenance: speed, duplication, fixtures. Starting with the optimization, or with a recorded end-to-end script of every screen, produces a suite that is expensive before it is trustworthy. The mistake is to boil the ocean in the first sprint and then declare test automation a failure. A student should be able to place a new project on this sequence and say which step they are allowed to skip only after the previous one is real.
 
-**Code Smells (in test source)**
-- Obscure Test
-- Conditional Test Logic
-- Hard-to-Test Code
-- Test Code Duplication
-- Test Logic in Production
+## Part II — The Test Smells
 
-**Behavior Smells (at test runtime)**
-- Assertion Roulette (which assertion failed?)
-- Erratic Test (Flaky)
-- Fragile Test (breaks on unrelated changes)
-- Frequent Debugging (hard to diagnose)
-- Manual Intervention (not automated end-to-end)
-- Slow Tests
+### Ch 15 — Code Smells
 
-**Project Smells (suite as a whole)**
-- Buggy Tests
-- Developers Not Writing Tests
-- High Test Maintenance Cost
-- Production Bugs (despite tests)
+These smells are visible in the source. An obscure test does not say what it proves. Eager tests stuff several behaviors into one method. A mystery guest hides the fixture in a file or a database the test never names. A general fixture builds a world when the test needed a handful of fields. Irrelevant information leaves every column visible. Hard-coded data hides the relationship between input and expected output. Conditional test logic puts `if`s, loops, and production-like calculations inside the test, so a failure no longer points at one condition. Causes include flexible tests that try to cover many cases, complex teardown, and multiple conditions crammed together. Hard-to-test code is the production smell that makes the test ugly: tight coupling, asynchronous work, or a constructor that reaches the network. Test-code duplication, from cut-and-paste or from everyone reinventing a helper, means a fixture change becomes a hunt. Test logic in production is the opposite leak. The mistake is to add another conditional to make an obscure test pass on two cases. A student should be able to rename the smell in front of them and name the pattern that would delete the branch or the hidden fixture.
 
-Each smell has: causes, related smells, and *which patterns to apply* to fix it.
+### Ch 16 — Behavior Smells
 
-## Part III — The Patterns Catalog ⭐
+Assertion roulette is a failure that does not say which check failed, usually because several asserts share no message and the test is eager. An erratic test does not give the same answer twice. Interacting tests and lonely tests pass or fail depending on their neighbors. Resource leakage and resource optimism depend on leftovers or on a resource that is usually there. A test-run war fails when two people share an environment. A nondeterministic test depends on time, threads, or unordered queries. A fragile test fails when behavior the test did not mean to pin has changed. Interface sensitivity breaks on a refactor of structure. Sensitive equality breaks on formatting and unused fields. Frequent debugging means the failure did not localize the fault, so the test is not doing its job. Manual intervention covers fixture setup, result checking, or event injection that a person still performs. Slow tests, from a general fixture, a slow component, asynchronous waits, or simply too many tests, train the team not to run them. The mistake is to rerun an erratic test until it passes. A student should be able to tell roulette from fragility from nondeterminism, because the repairs are different.
 
-Hundreds of patterns, grouped:
+### Ch 17 — Project Smells
 
-### Test Strategy Patterns
-Test Automation Manifesto, Recorded Test, Scripted Test, Data-Driven Test, Test Automation Framework.
+These smells are the suite as a social object. Buggy tests are tests that fail when the product is fine, or pass when it is not, until nobody trusts the bar. Developers not writing tests is the next stage. The causes he names are lack of time, hard-to-test code, and a strategy that makes the next test expensive. High test maintenance cost is the bill for obscure, fragile, and duplicated tests. It shows up as a team that will not touch a module because the tests will break. Production bugs are the smell that the suite missed something that reached a user. Causes include tests run too rarely, tests lost in a corner of the tree, missing unit tests, untested code, untested requirements, and neverfail tests that cannot go red. The mistake is to answer production bugs with more end-to-end scripts while the unit-level holes and the neverfail tests stay. A student should be able to trace a production miss to a project smell and then to a behavior or code smell underneath it, instead of only adding a manual checklist.
 
-### XUnit Basics Patterns
-Test Method, Four-Phase Test, Assertion Method, Testcase Class.
+## Part III — The Patterns
 
-### Fixture Setup Patterns
-Fresh Fixture, Shared Fixture, In-line Setup, Delegated Setup, Implicit Setup, Lazy Setup, Suite Fixture, Setup Decorator, Chained Tests.
+### Ch 18 — Test Strategy Patterns
 
-### Result Verification Patterns
-State Verification, Behavior Verification, Custom Assertion, Delta Assertion, Guard Assertion, Unfinished Test Assertion.
+A recorded test captures a human session and replays it. It is fast to create and brittle when the interface moves, so it is a poor home for business rules. A scripted test is written by a person and can say what it means. A data-driven test keeps one script and many rows of inputs and expected outputs, which is how you cover a table of cases without copying the procedure. A minimal fixture builds only the objects this test needs. A fresh fixture gives each test its own starting state so tests do not interact. A shared fixture pays for an expensive setup once and then risks interaction, test-run wars, and fragile fixtures. Back-door manipulation sets state through the database or a private API when the front door cannot build the scenario. A layer test checks one layer through its own interface and replaces the neighbors, so a failure is about that layer. The mistake is a shared fixture chosen for speed with no story for cleanup, or a recorded test used as the specification of a calculation. A student should be able to pick fresh versus shared, and front door versus back door, for one persistent feature.
 
-### Fixture Teardown Patterns
-Garbage-Collected Teardown, In-line Teardown, Implicit Teardown, Automated Teardown.
+### Ch 19 — xUnit Basics Patterns
 
-### Test Double Patterns
-Test Stub, Test Spy, Mock Object, Fake Object, Configurable Test Double, Hard-Coded Test Double, Test-Specific Subclass.
+These are the pieces every family member implements under different names. A test method is one condition with a name that reports the condition when it fails. A four-phase test makes the method readable as setup, exercise, verify, teardown, even if teardown is empty. An assertion method is the self-check. An assertion message is how roulette is avoided when more than one check is honest. A testcase class groups methods that share a fixture or a story. The test runner finds and runs them. A testcase object is the command that runs one method, usually a fresh instance so tests do not share fields. A test suite object collects commands and runs them into one result. Test discovery finds candidate methods. Test enumeration lists them for a person or a suite. Test selection runs a subset without editing code. The mistake is a test method that does all four phases in a way no one can see, or a suite that shares one mutable instance across methods. A student should be able to mark the four phases in an existing test and say which object the runner actually invokes.
 
-### Test Organization Patterns
-Test Method, Testcase Class per Class / per Feature / per Fixture, Test Helper, Test Utility Method.
+### Ch 20 — Fixture Setup Patterns
 
-### Database Patterns
-Database Sandbox, Stored Procedure Test, Table Truncation Teardown, Transaction Rollback Teardown.
+Setup is where obscure tests are born. In-line setup keeps construction in the test. It communicates and it duplicates. Delegated setup calls a helper so the test reads as a story, at the cost of an extra hop. A creation method is that helper with a name that says which variant it builds, so callers do not pass a dozen flags. Implicit setup runs in the framework hook before every method. It removes noise and hides anything the test actually depends on. Suite fixture setup builds once per suite, a deliberate shared fixture with a known lifetime. A setup decorator wraps a suite to add fixture behavior without editing every test. Chained tests are the anti-pattern in which one test's outcome is the next test's fixture. They run fast and they turn order into a dependency. The mistake is chained tests defended as efficiency, or implicit setup that contains the only interesting value. A student should be able to move a repeated in-line block into a named creation method and say what would be lost if it moved into the hook instead.
 
-### Design-for-Testability Patterns
-Dependency Injection, Dependency Lookup, Humble Object, Test Hook.
+### Ch 21 — Result Verification Patterns
 
-### Value Patterns
-Literal Value, Derived Value, Generated Value, Distinct Generated Value, Dummy Object.
+Verification is the phase that makes the test self-checking. State verification asserts observable results after the exercise. Behavior verification asserts that important calls happened, and it becomes overspecification when the calls are not the behavior. A custom assertion speaks the domain, so the test says "balance is overdue" rather than a string of field comparisons, and the failure message can say the same thing. A delta assertion checks how a large structure changed from a snapshot, which is how you avoid asserting the whole database. A guard assertion fails early when a precondition the test assumed is already false, so the later failure is not misread. An unfinished-test assertion fails on purpose when a test is still a sketch, so a green bar cannot hide a method that does not check anything. The mistake is a behavior verification of every internal call, or a custom assertion that catches exceptions and turns them into a vague false. A student should be able to choose state or behavior for one outcome, and to add a guard or a delta when the naive equality check is lying or drowning.
 
-## Why it's deeply integrated into `/mithril test-quality`
-The smell catalog is essentially the rubric for the test-quality agent. The pattern names give precise prescriptions for fixes.
+### Ch 22 — Fixture Teardown Patterns
+
+Teardown is what keeps a persistent fixture fresh. Garbage-collected teardown is the transient case: nothing left the process, so doing nothing is correct. It is a bug if a file or a connection was opened. Automated teardown registers what was created and deletes it even when the test fails, which is the reliable default for rows and files. In-line teardown cleans up at the bottom of the test. It is visible and it is skipped when an earlier assertion throws, unless the framework guarantees a finally-style hook. Implicit teardown hides the cleanup in the framework hook, which is easy to forget and easy to get wrong for only some tests. The mistake is in-line cleanup after the asserts with no hook to run it on failure, or automated teardown so generic that it deletes another test's fixture. A student should be able to match the teardown style to the fixture style from chapter 18 and say which styles still run after a failed assertion.
+
+### Ch 23 — Test Double Patterns
+
+A test double is any stand-in for a collaborator. A test stub supplies indirect inputs and should not be the thing you assert. A test spy records indirect outputs so the test can assert afterward, which keeps the assertion in the test method. A mock object checks the expected calls itself, often before the test finishes, which localizes the failure and can overspecify sequence. A fake object is a working but simpler implementation, such as an in-memory store, and it can drift from the real collaborator's behavior. A configurable double is told its answers and expectations by the test, so one class serves many cases. A hard-coded double is written for one test, which is obvious and multiplies types. It is the seam of last resort when you cannot inject a collaborator, and it couples the test to protected surface area. The mistake is to call all of these mocks, then assert on a stub or trust a fake that does not match production. A student should be able to pick stub, spy, mock, or fake for one dependency and say how the double gets installed.
+
+### Ch 24 — Test Organization Patterns
+
+Organization is how a failure becomes a place in the tree. A named test suite is a curated set, the slow tests or the tests for one feature, so selection is intentional. A test utility method is reusable verification or setup with a name, living where the tests that need it can see it. A parameterized test runs one method over many data rows so the behavior is not copied. A testcase class per class mirrors the production type and gets noisy when one class has many behaviors. A testcase class per feature groups the story and may cut across types. A testcase class per fixture groups methods that share setup, which keeps implicit setup honest. A testcase superclass holds shared helpers and becomes a junk drawer if every test inherits it. A test helper is an object, not a superclass, which avoids deep hierarchies. The mistake is one superclass that every test extends, or a parameterized test whose rows are unrelated behaviors. A student should be able to re-home a set of tests under feature, class, or fixture and say which suite name a slow subset should have.
+
+### Ch 25 — Database Patterns
+
+These patterns are the concrete answers to chapter 13. A database sandbox gives each developer, or each suite, a store nobody else writes, which is how you stop test-run wars. A stored-procedure test exercises the procedure through a public call with a known starting schema, not by clicking the application. Table-truncation teardown empties the tables the tests use, which is simple and destructive if it points at the wrong database, and it does not prove that transactions commit. Transaction-rollback teardown wraps the test in a transaction and rolls it back, which is fast and leaves the schema, and it hides bugs that only appear on commit. It also fails when the code under test commits itself. The mistake is rollback used as a religion on code that commits, or truncation pointed at a shared server. A student should be able to choose sandbox plus one teardown style and say which production bug that style cannot see.
+
+### Ch 26 — Design-for-Testability Patterns
+
+Hard-to-test code is a smell with a small set of structural repairs. Dependency injection passes the collaborator in, usually through the constructor, so the test supplies a double without a global. Dependency lookup asks a registry for the collaborator. The test can replace the registry, and production code still hides the wiring, at the cost of a service locator that every reader must know about. A humble object splits a hard-to-test adapter, often a user interface or a message handler, into a thin shell and a testable decision. The shell is too simple to need much testing. The decision is tested without the framework. A test hook is a method or flag left in production so the test can peek or poke. It solves today's test and it is test logic in production, so it is the pattern he wants you to outgrow. The mistake is a hook added because injection would touch too many constructors, left in place for the next five years. A student should be able to replace a hook with injection or with a humble object and say what became testable.
+
+### Ch 27 — Value Patterns
+
+The values inside a test are part of its meaning. A literal value is written in the test so the reader sees the number and the expected result together. It becomes noise when the same literal is copied everywhere and nobody knows which copies must match. A derived value is computed from other values in the test, which shows the relationship and becomes a second implementation of production logic if the derivation is the rule under test. A generated value is built by the fixture, often uniquely, so two tests do not collide in a shared store. It solves data sensitivity and hides the actual input unless the failure prints it. A dummy object is a stand-in that is never used, passed only to fill a parameter. If the test starts depending on the dummy's contents, it was not a dummy. The mistake is a generated value where a literal would have shown the bug, or a derived expected result that calls the same code the test is checking. A student should be able to choose literal, derived, generated, or dummy for each slot in a test and defend the choice by what the reader must see.
