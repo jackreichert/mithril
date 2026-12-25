@@ -8,110 +8,84 @@ focus: Layering, ORMs, concurrency, session state
 
 # Patterns of Enterprise Application Architecture — Martin Fowler (2002)
 
-A pattern catalog for typical enterprise web/database applications. Predates the microservices era but the patterns underpin every ORM, web framework, and middleware in active use.
+Fowler catalogs the designs that keep showing up in business systems with a user interface, a complicated set of rules, and a relational database. The first part is how to choose. The second part is the pattern write-ups those choices refer to. The names are still the names inside object-relational mappers and web frameworks, which is why the catalog is worth learning as meanings rather than as a list.
 
-## Part I — The Narrative (overview chapters)
+## Part I — The Narrative
 
 ### Ch 1 — Layering
-Enterprise applications commonly separate three layers: Presentation, Domain Logic, and Data Source. These layers represent distinct *responsibilities*, not merely packages or folders. Clear layering isolates changes, clarifies deployment choices, and makes the system easier to comprehend.
+
+Enterprise code rots when a screen, a business rule, and a SQL string live in the same function, because a change to any one of them risks the other two. Layering separates responsibilities, not folders for their own sake. Fowler's three principal layers are presentation, domain, and data source. Presentation is the user's interaction. Domain is the work the business is paying for. Data source is how that work is stored or fetched from other systems. You can split a layer further, and many systems do, but those three are the ones that change for different reasons. Where a layer runs is a separate choice. A rich client may hold presentation and domain on the desktop and talk to a data source on a server. A web system often holds domain and data source together on the server and keeps the browser thin. The failure mode is a layer diagram that does not match the dependencies: the domain importing the web framework, or the data source implementing business rules because that was the convenient place for a trigger. The practical consequence is to decide which code is allowed to call which, and to enforce that in the build, before arguing about packages.
 
 ### Ch 2 — Organizing Domain Logic
-The structure of domain logic should match the complexity of the business rules it represents. The chapter compares three core patterns for that logic and also explains how a Service Layer defines the application's boundary. Choosing deliberately prevents a simple design from becoming tangled as behavior grows:
-- **Transaction Script** — straight-line procedure per use case. Easy until logic grows.
-- **Domain Model** — object graph where behavior lives on the entities. Powerful, requires ORM.
-- **Table Module** — one class per DB table; instances are rowsets. Common in .NET.
-- **Service Layer** wraps domain logic for the application boundary.
+
+Domain logic can be arranged in three main ways, and the right one depends on how complex the rules are. A transaction script handles one request as a procedure: load data, apply the rule, write data. It is easy to follow and becomes a tangle of duplicated conditionals once many requests share rules. A domain model puts the behavior on objects that mirror the business, so the same rule lives once, and it needs a way to map those objects to tables. A table module sits between them: one class per table, operating on a whole record set at a time, which matched the tools of many desktop and early .NET systems and is awkward when the rules are not shaped like the schema. A service layer is not a fourth competitor. It is a boundary over whichever of the three you chose, exposing application operations to the presentation layer and owning the transaction. The mix-up is to call a package of transaction scripts a domain model because the classes are nouns, or to adopt a domain model for a handful of straight-line updates and then drown in mapping. Pick the simplest organization that can hold the rules without copying them. Grow a domain model when the conditionals start to know about each other.
 
 ### Ch 3 — Mapping to Relational Databases
-Object-relational mapping connects an in-memory object model to relational database tables. **Active Record** lets an object own persistence for its row, while **Data Mapper** keeps persistence in a separate mapper. The chapter also explains recurring concerns such as N+1 queries, identity maps, lazy loading, and inheritance mapping.
+
+Objects and relational tables solve different problems, and pretending they are the same shape is where enterprise applications spend their complexity. The architectural choice is how much of the mapping the domain can see. A gateway or an active record lets the persistence mechanism sit close to the data. A data mapper keeps SQL out of the domain objects entirely, which is what you want once the domain model is rich, and it is more machinery when the model is simple. The behavioral problems are the ones that produce bugs rather than just verbose code. Identity has to survive a round trip so two copies of the same row are not two objects. Reading a graph of objects can fire a query per row if you are careless, which is the N+1 problem. Lazy loading defers a query until the field is touched, and then surprises you by querying inside a loop or after the connection is closed. Structural mapping is the shape problem: foreign keys, association tables for many-to-many, embedded values, and inheritance that can be one table, a table per class, or a table per concrete type. Metadata-driven mapping uses a description of that shape so you are not hand-writing every load and save. Match the mapping style to the domain organization, and treat identity, loading, and inheritance as decisions you can name when a screen gets slow.
 
 ### Ch 4 — Web Presentation
-Web presentation patterns divide request handling, navigation, and rendering into explicit responsibilities. **Model-View-Controller**, **Page Controller** versus **Front Controller**, and **Template View** versus **Transform View** offer different ways to make those responsibilities visible. **Application Controller** centralizes control over screen flow when navigation becomes too complex for individual pages.
+
+A web request has to be turned into a call on the domain and then into HTML, and those steps get tangled if one class does all of them. Model-view-controller splits the model of the work from the view that renders it and the controller that handles input. On the server, the controller choice is between a page controller, one object per page or action, and a front controller, one object that receives every request and dispatches. Page controllers stay simple while the site is a set of forms. A front controller earns its keep when every request needs the same authentication, routing, or transaction setup. The view choice is a template view, HTML with embedded markers, versus a transform view that turns a data structure into a page with a transformer such as XSLT. A two-step view renders a logical screen and then turns that into the final look, so a site-wide redesign does not rewrite every page. An application controller holds the flow of screens when the next page depends on the state of the process rather than on a link hardcoded in the last page. The mix-up is MVC as a slogan that still leaves SQL in the view. The practical consequence is a controller that calls the service layer, a view that only renders, and an explicit flow once wizards stop being a chain of redirects.
 
 ### Ch 5 — Concurrency
-Enterprise applications must coordinate concurrent work without confusing a business transaction with a database transaction. Optimistic locking detects conflicting updates, while pessimistic locking prevents them by reserving access in advance. Isolation levels and ACID properties govern short database transactions, but long-running business transactions require additional application-level strategies.
+
+Many users edit the same data at once, and a business transaction is not the same thing as a database transaction. A database transaction should be short. A user who opens a screen, reads a number, thinks, and submits is holding a business transaction that may last minutes, and holding a database lock that long will stall everyone else. Optimistic concurrency lets both users read, and it fails the later save if the row changed, usually by comparing a version. Pessimistic concurrency locks the row, or a token that stands for it, so the second user cannot start. Isolation levels describe what a short database transaction is allowed to see of other transactions; they do not by themselves solve the long think time. Lost updates are the classic failure of "read, modify, write" with no check. Deadlocks are the classic failure of locking in different orders. The patterns for offline concurrency, expanded in the catalog, move the optimistic or pessimistic decision up to the business transaction. The mix-up is turning the isolation level up and assuming the edit screen is now safe. The practical consequence is to decide, per use case, whether a conflict is rare enough to detect at save time or severe enough to prevent up front, and to keep database transactions short either way.
 
 ### Ch 6 — Session State
-Session state can live in one of three places: the client, the application server, or a database. **Client Session State**, **Server Session State**, and **Database Session State** make different trade-offs in scalability, security, and complexity. The appropriate choice depends on how long the state must survive, how safely it can be trusted, and whether requests may reach different server processes.
+
+An interaction that spans requests has state, and something has to remember it between them. Stateless servers are easier to scale and to fail over, so the question is where the state goes, not whether it exists. Client session state keeps it in the browser or in a hidden field. The server can forget the user between requests, and the client can tamper with anything you stored there, so it has to be data you are willing to show and willing to validate again. Server session state keeps it in memory or in a local session store. That makes the next request easy and binds the user to one server, or forces you to replicate sessions, and it vanishes if you are careless about timeouts. Database session state stores the conversation in the database. Any server can pick it up, the cost is a read and a write on the critical path, and you must clean up abandoned sessions. The mix-up is "we are stateless because we use REST" while a server-side session still holds the cart. The practical consequence is to put only what you must remember into session state, choose the place whose failure and security story you can live with, and not use the session as a private database.
 
 ### Ch 7 — Distribution Strategies
-Do not distribute objects unless the system genuinely requires a process or network boundary, as Waldo's "A Note on Distributed Computing" also cautions. Remote calls have different latency and failure behavior from local method calls, so fine-grained object interfaces become brittle when exposed over a network. **Remote Facade** provides a coarse-grained boundary, while **Data Transfer Object** packages data for efficient transfer across it.
+
+Distributing objects across a network was sold as a natural extension of method calls. It is not. A remote call is slower, it fails in ways a local call does not, and a chatty interface that was fine in-process becomes unusable. Fowler's first law in this chapter is the design rule: do not distribute your objects. When you need more capacity, prefer to run several copies of the whole process and keep the calls inside a process local. Distribute when a process boundary is genuinely required: a separate system you do not control, a security boundary, or a resource that must live on another machine. At that boundary, make the interface coarse. A remote facade offers a few operations that do a whole use case, instead of letting the remote client walk the object graph. A data transfer object carries the data for that operation in one payload, so you do not pay a remote call per field. The mix-up, which Waldo and colleagues had already warned about, is transparency: an interface that looks local and is actually remote. The practical consequence is to draw the process boundary first, keep objects together inside it, and only then design the few calls that are allowed to cross.
 
 ### Ch 8 — Putting It All Together
-Patterns should be selected as a coherent architecture rather than as isolated recipes. The main decision factors are the complexity of the domain logic, scaling needs, and the team's skill and experience. A simpler pattern is preferable when it satisfies those forces because every additional layer or mapping mechanism carries a cost.
 
-## Part II — The Pattern Catalog (~40 patterns)
+The patterns are not a shopping list. They form a few coherent stacks, and the choice is driven by the shape of the domain logic, by how you need to scale, and by what the team can operate. Start with the domain. Transaction scripts want a simple data source, often a gateway, and a page controller is enough for the screens. A rich domain model wants a data mapper, a unit of work, identity maps, and usually a service layer so the controllers stay thin. The data source decision follows that, rather than preceding it because a vendor demo used an active record. Technology-specific advice in the chapter maps those stacks onto the frameworks of the time; the durable part is the match, not the product name. Other layering schemes exist, and they are fine when they still separate presentation, domain, and data source. The failure mode is the most sophisticated stack by default: a domain model and a distributed facade for rules that are a dozen scripts. The practical consequence is to write down the domain complexity honestly and pick the simplest row of patterns that supports it.
 
-### Domain Logic Patterns
-- Transaction Script
-- Domain Model
-- Table Module
-- Service Layer
+## Part II — The Pattern Catalog
 
-### Data Source Architectural Patterns
-- Table Data Gateway (one class per table, rowset interface)
-- Row Data Gateway (one object per row)
-- Active Record
-- Data Mapper
+### Ch 9 — Domain Logic Patterns
 
-### Object-Relational Behavioral Patterns
-- Unit of Work
-- Identity Map
-- Lazy Load (Lazy Initialization, Virtual Proxy, Value Holder, Ghost)
+Transaction script implements one user action as one procedure, from input to commit. It is the right pattern while each action is readable on its own, and it fails when the second and third actions copy the first action's rules and then diverge. Domain model moves those rules onto an object model of the business, so a change to a policy happens in one place and the objects can be tested without a screen. The cost is the mapping to the database and a team that can live with indirection. Table module gives each database table a class whose methods act on a record set, which fits platforms that already hand you rows and fits poorly when behavior depends on a graph the tables do not show. Service layer sits in front of any of these and defines the application's operations: one method per use case, owning the transaction and the security check, calling scripts or domain objects to do the work. The mix-up is a service layer that contains the rules and a domain model that contains only getters. Then you have transaction scripts with extra classes. Keep the policy in the domain organization you chose, and keep the service layer as the boundary presentation calls.
 
-### Object-Relational Structural Patterns
-- Identity Field
-- Foreign Key Mapping
-- Association Table Mapping
-- Dependent Mapping
-- Embedded Value
-- Serialized LOB
-- Single Table Inheritance
-- Class Table Inheritance
-- Concrete Table Inheritance
-- Inheritance Mappers
+### Ch 10 — Data Source Architectural Patterns
 
-### Object-Relational Metadata Mapping Patterns
-- Metadata Mapping
-- Query Object
-- Repository
+These patterns answer how domain code reaches the database. A table data gateway is one object per table, with methods that run SQL and return record sets or simple structures, and no domain behavior. A row data gateway is one object per row, still a thin holder of data and accessors, so the domain logic lives somewhere else and uses the gateway as a row. Active record is a step further: the domain object itself knows how to insert, update, and delete the row it represents. That is convenient when the object and the row are almost the same shape, and it couples the domain to the schema as soon as inheritance, graphs, or testability get serious. Data mapper is the opposite coupling. A separate mapper reads and writes domain objects, and the domain object does not know it is stored. Mappers are more work and the only comfortable partner for a rich domain model. The failure mode is an active record that has grown mapping rules for three tables and a handful of callbacks nobody can test without a database. If the domain object and the row have started to live different lives, move the persistence to a mapper.
 
-### Web Presentation Patterns
-- Model View Controller
-- Page Controller
-- Front Controller
-- Template View
-- Transform View
-- Two Step View
-- Application Controller
+### Ch 11 — Object-Relational Behavioral Patterns
 
-### Distribution Patterns
-- Remote Facade
-- Data Transfer Object
+Unit of work keeps a list of the objects a business transaction has created, changed, or deleted, and writes them in one flush. Without it, every setter hits the database, or some changes are forgotten. Callers can register objects explicitly, or the objects can register themselves. Identity map remembers the objects already loaded in this session, keyed by identity, so asking for the same row twice returns the same object and edits are not split across two copies. It is also the natural place to stop a load loop from issuing another query. Lazy load avoids reading a large graph up front. Lazy initialization loads on first access inside the object. A virtual proxy stands in for the real object. A value holder wraps the field. A ghost holds the identity and loads the rest when touched. All four can fire queries at surprising times, especially once a template touches every field, and all four are wrong for data you know you will need immediately. The mix-up is using an identity map as a cache across sessions, or a unit of work as a long-lived lock. Both patterns live inside one request or one business transaction. The practical consequence is that a session loads a given entity once, tracks what it changed, and does not query for a child until something reads it.
 
-### Offline Concurrency Patterns
-- Optimistic Offline Lock
-- Pessimistic Offline Lock
-- Coarse-Grained Lock
-- Implicit Lock
+### Ch 12 — Object-Relational Structural Patterns
 
-### Session State Patterns
-- Client Session State
-- Server Session State
-- Database Session State
+Structural patterns say how object shape becomes tables. An identity field stores the database key on the object so updates hit the right row; a database sequence and an application-generated key fail at different times, so the choice matters. Foreign key mapping stores a one-to-many or many-to-one link as a column on the dependent table. Association table mapping stores many-to-many as a link table of two keys. Dependent mapping is for objects with no life outside a parent: the parent's mapper saves and deletes them. An embedded value flattens a small value object, such as money or a date range, into the owner's columns. A serialized LOB stores a graph as a blob when you must keep it and will not query inside it. Inheritance is the choice students treat as settled. Single table inheritance puts every subclass column in one table with a discriminator: simple reads, sparse columns. Class table inheritance gives each class its own table: a normalized schema and a join on every load. Concrete table inheritance gives each concrete class a full table, superclass columns included: no join, and a superclass field change touches every table. Inheritance mappers let a superclass mapper and a subclass mapper share code under any of the three. Choose by which change should be cheap: adding a field, loading a row, or keeping tables narrow.
 
-### Base Patterns
-- Gateway
-- Mapper
-- Layer Supertype
-- Separated Interface
-- Registry
-- Value Object
-- Money
-- Special Case
-- Plugin
-- Service Stub
-- Record Set
+### Ch 13 — Object-Relational Metadata Mapping Patterns
 
-## Why it still matters
-Every modern ORM (Hibernate, ActiveRecord, Entity Framework, SQLAlchemy, TypeORM, Prisma) implements these patterns. Knowing them by name is how you debug ORM-related performance issues.
+Hand-written mappers repeat the same load, save, and column logic for every class. Metadata mapping describes the relationship between fields and columns once, in code or in a file, and a generic mapper uses that description. That is the heart of a modern object-relational mapper. The cost is an extra layer to debug when the generated SQL is wrong. A query object lets you build a database query out of objects instead of concatenating SQL, so criteria can be composed and the same query structure can run against different back ends. It is easy to let a query object become a second, worse query language. A repository, in this book's sense, hides the query machinery behind collection-like access for the domain: the client asks for the employees who match a specification, and the repository turns that into the query. It depends on the metadata and the query object underneath and should not leak either. The mix-up with the gateway patterns is subtle. A repository is a domain-facing collection. A gateway is a database-facing door. If domain code is assembling SQL criteria by hand, the metadata mapping has leaked and the repository is only a name.
+
+### Ch 14 — Web Presentation Patterns
+
+Model-view-controller separates input handling, domain interaction, and rendering so each can change. A page controller implements that for one page or action: it reads the request, calls the domain, and picks a view. A front controller handles the common part of every request in one place and delegates the rest to commands, which removes duplication and adds a level of indirection that small sites do not need. A template view is a page of markup with slots for data, easy for a designer and dangerous when logic creeps into the template. A transform view converts a representation of the model into markup by applying a transformer, which keeps the view purely declarative and moves complexity into the transformation. A two-step view does the transformation twice: first into a logical screen structure, then into the concrete HTML, so two brands or two device types can share the first step. An application controller decides which screen comes next given the current state and the user's action, instead of letting each page hardcode its successor. That is the difference between a website and a process. The failure mode is a front controller plus an application controller plus a transform view for a site that is a dozen independent forms. Use the page controller and the template until the duplication or the flow is the actual problem.
+
+### Ch 15 — Distribution Patterns
+
+Two patterns carry the distribution chapter. A remote facade is a coarse-grained object at the process boundary. A client calls one method to complete a use case, and the facade turns that into many fine-grained calls on local domain objects. It exists to reduce round trips and to give remote clients a stable surface that does not mirror every domain refactor. It should not contain business rules; if it does, those rules are unreachable to local callers and will be copied. A data transfer object is the bag of data that crosses the boundary. It is serializable, it has no behavior worth protecting, and it is allowed to look different from the domain object because the domain object must not leak across the wire. Assemblers build the DTO from the domain and build commands back. The mix-up is using the domain entity as the DTO because it was convenient to serialize. Then every new field and every lazy association becomes part of the remote contract, and a client can no longer be deployed independently of the model. Keep the facade boring and the DTO explicit.
+
+### Ch 16 — Offline Concurrency Patterns
+
+These patterns cover the time between loading a screen and submitting it, which is too long for a database lock. Optimistic offline lock records a version or a timestamp when the data is read and checks it when the data is written, aborting the save if someone else committed first. It fits conflicts that are rare and detectable, and it forces the user interface to explain a failed save. Pessimistic offline lock takes a lock, often a row in a lock table keyed by the record, when the user starts editing, and releases it on save or cancel. It fits conflicts that are costly or common, and it needs timeouts so a user who closes the laptop does not hold the lock all weekend. Coarse-grained lock widens the lock from one row to a group, typically an aggregate root, so you do not lock each line of an order separately and deadlock. Implicit lock pushes the locking into the framework or the mapper so application code cannot forget it, which is only safe once the policy really is uniform. The mix-up is an optimistic check on one table while a related table is written blindly, so the version says "fine" and the graph is not. Lock at the same granularity as the business change, and decide explicitly which conflicts you detect and which you prevent.
+
+### Ch 17 — Session State Patterns
+
+Client session state stores the conversation on the client, usually in the page or a cookie-like field. It scales because any server can handle the next post, and it requires encryption or signing if a user can benefit from editing it. It also makes the request bigger and fails when the state is large or must be revoked immediately. Server session state stores the conversation in the server process or a server-local store, keyed by a session id the client holds. Access is fast, invalidation is easy, and a load balancer must stick the user to that server or the session must be replicated. A crash of the sticky server forgets the conversation. Database session state stores the same conversation in a shared database so any server can continue it. Failover is straightforward, every request pays for a read and a write, and abandoned rows have to be deleted or the table becomes the capacity problem. The mix-up is storing server session state and then adding a second application node without a plan, which looks like a random logout bug. Pick one home for the conversation, know which failure loses it, and keep the payload to the minimum the next request cannot recompute.
+
+### Ch 18 — Base Patterns
+
+These small patterns are the glue inside the larger ones. A gateway wraps an awkward external API behind the interface your code wishes it had. A mapper converts between two object models that should not know about each other. A layer supertype holds what every object in a layer shares, such as identity and a version. A separated interface lives with the caller, and the implementation lives in the package you want to replace, which is how the domain avoids depending on infrastructure. A registry is a well-known lookup for a session-scoped service, and it becomes a hidden global if you use it for everything. A value object is equal by its fields and usually immutable, so copies are interchangeable. Money is that idea with currency and rounding that binary floats get wrong. Special case replaces a missing object with one that already behaves like "nothing," so callers stop checking null. A plugin loads an implementation from configuration at startup, which is how you swap a gateway without editing callers. A service stub returns canned test answers so a remote dependency is not required. A record set is an in-memory table, the shape table modules and many UI tools already use when a full domain object is unnecessary. A registry plus a base class is not the architecture. Domain organization and the data-source choice still decide the shape.
+
+## Why it matters
+
+Every object-relational mapper and a large share of web frameworks are these patterns with different class names. When a screen is slow, a save overwrites someone else's edit, or a remote call fans out into dozens of requests, the fix is usually a pattern you can name: an identity map, a lazy load in the wrong place, an optimistic lock at the wrong granularity, a facade that is too fine. The catalog is how you choose that fix on purpose instead of adding another query.
