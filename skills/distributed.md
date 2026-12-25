@@ -11,7 +11,7 @@ Waldo category: **Latency**, **Memory** (reference/serialization), **Partial Fai
 
 ## Rules
 
-1. **Remote calls:** finite timeout on every call; retries bounded, with backoff and jitter, on retry-safe operations only.
+1. **Remote calls:** finite timeout on every call; retries bounded, with backoff and jitter, on retry-safe operations only. A call whose correctness needs application state kept from an earlier request on that connection, or whose target is an implementation identifier rather than a named resource, is a connector failure (`FT-00`), separate from a missing timeout.
 2. **Idempotency:** exactly-once delivery doesn't exist: every retried/redelivered mutation needs an idempotency key or natural idempotence and a dedup window; consumers tolerate duplicates/reordering. In a batch, skip and count a malformed record (Invalid Message Channel), never raise it. A checkpoint/watermark advances only past records applied or dead-lettered, after validation that could abort the batch; each consumer owns its key (`EIP-ch`, `DDIA-11`, `RI-stab`).
 3. **Save-and-publish:** a DB write then a separate event publish loses or duplicates events: use an outbox or CDC. Multi-service writes need compensating sagas, not assumed global ACID.
 4. **Ordering and time:** A producer finishing orders its enqueues, not the consumer's effects (`EIP-ch`, `DDIA-9`); order cross-machine events by sequence numbers or version vectors, never wall clock; monotonic clocks for local timeouts.

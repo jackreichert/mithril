@@ -9,6 +9,7 @@ Usability asks whether a person can complete the intended task without avoidable
 ## The arc
 
 - **Design for actual behavior** (*Don't Make Me Think*, chs. 1–2) — people scan, satisfice, and muddle through; optimize for recognition and recovery instead of idealized careful reading.
+- **The model under the heuristic** (*Design of Everyday Things*, revised 2013) — a signifier is the perceivable cue, and an affordance is the possible action. The 1988 book used "affordance" for the cue, and the revision corrects that. The gulf of execution and the gulf of evaluation are the two ways the interface fails. A slip is the right goal carried out wrong. A mistake is the wrong goal. Krug remains the web heuristic and the test loop.
 - **Make structure visible** (chs. 3–7) — selective hierarchy, conventional controls, concise copy, persistent orientation, and confident choices reduce cognitive effort.
 - **Respect the whole interaction** (chs. 10–12) — mobile constraints, errors, support, privacy, and accessibility all affect the user's reservoir of trust.
 - **Observe instead of debating** (*Don't Make Me Think*, chs. 8–9) — opinion cannot establish what representative users understand; realistic task observation can expose breakdowns.
@@ -36,6 +37,7 @@ Usability asks whether a person can complete the intended task without avoidable
 
 - [**Don't Make Me Think, Revisited** — Krug](../Books/Usability/45-Dont-Make-Me-Think-Revisited.md) — scanning behavior, visual hierarchy, navigation, concise content, mobile usability, goodwill, accessibility, and inexpensive testing.
 - [**Rocket Surgery Made Easy** — Krug](../Books/Usability/46-Rocket-Surgery-Made-Easy.md) — lightweight recruiting, task design, facilitation, observation, debriefing, prioritization, and iterative follow-through.
+- [**The Design of Everyday Things** — Norman, revised 2013](../Books/Usability/49-The-Design-of-Everyday-Things.md) — signifiers, gulfs of execution and evaluation, mapping, feedback, constraints, conceptual models, and slips versus mistakes.
 - [**WCAG 2.2**](../Standards/09-WCAG.md) — the accessibility floor that usability review complements rather than replaces.
 - [**Specification by Example**](../Books/Testing/28-Specification-by-Example.md) — concrete goals and observable outcomes that help turn product intent into realistic research tasks.
 

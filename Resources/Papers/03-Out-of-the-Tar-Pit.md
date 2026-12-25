@@ -13,11 +13,9 @@ A long-form essay (~60 pages) on managing software complexity. Diagnoses the *ca
 ## Part I — Diagnosis
 
 ### Essential vs. accidental complexity (Brooks)
-Following Brooks's *No Silver Bullet*:
-- **Essential** complexity: inherent in the problem.
-- **Accidental** complexity: introduced by our tools and approaches.
+The essay follows Brooks and then narrows him. Essential complexity is complexity inherent in the users' problem, as the users understand it. Accidental complexity is the rest of what the system contains. Section 7.2.3 names **required accidental complexity**: accidental complexity that the meeting with the world will not let you delete. The move for that residue is to avoid what can be avoided and to separate what cannot. The essay's footnote distances that "separate" from aspect-oriented separation of concerns, so it is also distinct from [EWD 447](10-On-the-Role-of-Scientific-Thought.md).
 
-Moseley & Marks's claim: most complexity is accidental, and we can radically reduce it.
+The closing argument names three parts: essential state, essential logic, and accidental state and control. Feeders are a further component. They turn input into relational assignments. They are not the accidental layer.
 
 ### The two main culprits
 1. **State** — variables and assignment make programs hard to reason about. Each piece of mutable state multiplies the state space.
@@ -30,7 +28,7 @@ Moseley & Marks's claim: most complexity is accidental, and we can radically red
 
 ### Existing approaches and their limits
 - **OO** — encapsulates state but doesn't reduce it. Inheritance adds complexity.
-- **FP** — eliminates state but doesn't address shared data.
+- **FP** — referential transparency removes one testing weakness. The modularity tradeoff in section 5.2.4 is separate: state lets a component gain state without every caller changing; a functional framework, for the same addition, adjusts every invoking component so the extra information is carried through. Section 5.2.5 says monads reintroduce a marked stateful sublanguage and have not by themselves produced widespread adoption. Shared data is not the weakness the essay names.
 - **Logic programming** — declarative but limited in scope.
 - **Pure relational** — declarative for data but not programs.
 
@@ -43,17 +41,15 @@ A proposed architecture:
 - **Logic** expressed as pure functions of relational data.
 - **Performance hints** (indices, caches) separated from the logic, declared metadata.
 
-### Architecture in three layers
+### Architecture
 1. **Essential state** (relational; persistent).
 2. **Essential logic** (pure functions over the state).
-3. **Accidental** layer: feeders/observers (I/O, performance, integration with the messy outside world).
+3. **Accidental state and control**, derived rather than kept as a second source of truth.
+
+Feeders and observers sit beside that cut. Folding them into layer 3 misreads the essay.
 
 ### Why this matters even if you don't build FRP
-The diagnosis holds even when the solution doesn't fit. Recognize:
-- State you don't need.
-- Control you don't need.
-- Volume you don't need.
-And remove them.
+The diagnosis holds even when the solution doesn't fit. Remove state, control, and the volume that follows them when they are not required. Required accidental complexity is separated, not deleted.
 
 ## Influence
 
@@ -63,6 +59,7 @@ And remove them.
 - **APOSD's deep modules** — variation on "minimize accidental complexity."
 
 ## Pairs with
-- **No Silver Bullet** (Brooks) — the essential/accidental distinction.
+- [No Silver Bullet](04-No-Silver-Bullet.md) — essence as the conceptual construct. This essay narrows it to the users' problem.
+- [EWD 447](10-On-the-Role-of-Scientific-Thought.md) — a different use of "separate."
 - **Designing Data-Intensive Applications** — modern systems-level view of state management.
 - Rich Hickey's "Simple Made Easy" talk — same instincts in talk form.

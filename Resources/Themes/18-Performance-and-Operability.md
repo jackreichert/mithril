@@ -15,6 +15,8 @@ Performance work fails when it is fashion rather than measurement. *Systems Perf
 - **SLOs and error budgets** (SRE ch.3–4) — pick a few meaningful SLIs, set objectives, spend the budget on velocity, freeze risk when exhausted. Reliability is a feature with a cost, not an absolute.
 - **Golden signals + observability** (SRE ch.6; Observability Engineering practice) — latency, traffic, errors, saturation on every user-facing path; structured logs and traces with enough cardinality to debug *this* request, without logging PII.
 - **Flow-level cost** (mithril-flow) — N+1 across a call chain, resource lifecycle (open without close), and partial-failure retry storms show up only when you walk entry→sink, not when you lint one file.
+- **Hunt the defect with a method** (Agans) — make it fail, quit thinking and look, change one thing at a time, keep a trail, and do not call a vanished symptom a fix. The nine rules do not classify the bug. They keep the search honest.
+- **Do not crown a root cause** (Cook) — a system accident is a combination, the system was already running degraded, and hindsight makes the path look obvious. People are producing and defending at the same time. A postmortem that ends at one local cause has not used the essay.
 
 ## Key concepts & frameworks
 
@@ -36,6 +38,8 @@ Performance work fails when it is fashion rather than measurement. *Systems Perf
 - [**Release It!** — Nygard](../Books/Domain-Systems-Design/13-Release-It.md) — stability under load; pool antipatterns.
 - [**Observability Engineering** (summary)](../Books/Performance-Reliability/42-Observability-Engineering.md) — high-cardinality events, debugging production.
 - [**PEAA** — Fowler](../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — Lazy Load / N+1 pathology.
+- [**Debugging** — Agans](../Books/Performance-Reliability/48-Debugging.md) — the nine rules for a search, including the exit rule that a quiet symptom is not a fix.
+- [**How Complex Systems Fail** — Cook](../Papers/08-How-Complex-Systems-Fail.md) — eighteen observations. Root cause is the wrong question.
 
 ## What the skills encode (operational checklist)
 

@@ -21,6 +21,18 @@ Index of standards cited by the framework. For per-page URLs of the open-license
 
 The Power of 10 paper is short and the *rules themselves* are stated in many derivatives (NASA tech reports, JPL coding standards). Treat the IEEE Computer publication as the canonical citation; most online PDFs are course copies, which are gray-area redistribution.
 
+## Public guidance cited by the 2026-12 notes
+
+These are linked, not mirrored. Confirm the current text at the canonical URL before treating a version as final. None of these rows is legal advice.
+
+| Document | What this library uses it for | Canonical URL |
+|----------|--------------------------------|---------------|
+| NIST Privacy Framework 1.0 (January 2020) | Map behind the privacy floor (Identify-P, Govern-P, Control-P, Communicate-P, Protect-P) | <https://www.nist.gov/privacy-framework> |
+| GDPR, Regulation (EU) 2016/679, Article 5 | Purpose limitation, data minimisation, storage limitation, named as principles. Scope is a legal question | <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679> |
+| C++ Core Guidelines (Stroustrup & Sutter, eds.) | Type, bounds, and lifetime profiles when code stays in C++ | <https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines> |
+| CISA, *The Case for Memory Safe Roadmaps* (6 December 2023), with NSA, FBI, and the cybersecurity authorities of Australia, Canada, the United Kingdom, and New Zealand | Why new code prefers a memory-safe language, and why a roadmap should say how existing unsafe code will shrink | <https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps> |
+| SPDX License List | Identifiers for the license field on an SBOM (`MIT`, `Apache-2.0`, `GPL-3.0-only`, and the rest of the list) | <https://spdx.org/licenses/> |
+
 ## Versioning notes
 
 - **OWASP Top 10**: 2021 is current; 2017 still cited in some tooling. Refresh ~every 4 years.

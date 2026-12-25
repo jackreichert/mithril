@@ -76,6 +76,21 @@ Source repository: <https://github.com/google/eng-practices> (CC BY 3.0)
 | Airbnb JavaScript Style Guide | <https://github.com/airbnb/javascript> | MIT |
 | PEP 8 — Style Guide for Python Code | <https://peps.python.org/pep-0008/> | Public domain (CC0-equivalent) |
 
+## Public pages linked from the 2026-12 notes
+
+These are canonical URLs for the new standards notes and for Cook's essay. They are not claimed here as redistributable. US government publications, a regulation, a living guidelines site, a license list, and an author-posted essay do not share one license. Link them. Do not copy them into this repo.
+
+| Resource | Canonical URL |
+|----------|---------------|
+| NIST Privacy Framework | <https://www.nist.gov/privacy-framework> |
+| GDPR Article 5 (Regulation (EU) 2016/679) | <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679> |
+| C++ Core Guidelines | <https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines> |
+| CISA, *The Case for Memory Safe Roadmaps* (6 December 2023) | <https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps> |
+| SPDX License List | <https://spdx.org/licenses/> |
+| Cook, *How Complex Systems Fail* (author-posted essay; no journal DOI) | <https://how.complexsystems.fail/> |
+
+Saltzer & Schroeder, Thompson, and the 2000 QuickCheck paper are copyrighted journal or conference papers. Their DOIs are in [`Citations/Papers.md`](Citations/Papers.md). The same file links the transcriptions and author PDFs used for EWD 447, Simon 1962, Lamport 1978, Fischer/Lynch/Paterson 1985, and Gilbert and Lynch 2002, and the copies used for Garlan and Shaw 1994, Fielding and Taylor 2000, Kruchten 1995, and the Sadowski et al. 2018 author version. Those links are not a license to copy the texts into this repo. Gilbert and Lynch's volume, pages, and DOI are not recorded there. The Fielding and Taylor PDF does not print a journal, a volume, or a DOI.
+
 ## Why we don't mirror
 
 A web page being publicly readable is **not** the same as being licensed for redistribution, and even when redistribution is permitted (as with all of the above), mirrored copies go stale. OWASP Top 10 has both 2017 and 2021 editions; ASVS has 4.x and a draft 5.x; 12factor.net occasionally edits in place. Linking to canonical URLs keeps citations honest.

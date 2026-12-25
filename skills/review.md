@@ -9,7 +9,7 @@ Review precisely: minimize false positives; require net improvement, not perfect
 
 ## Review Contract Precondition
 
-Establish intended behavior from the request, ticket, confirmed examples, reproduction, API contract, or behavior-named tests; for preservation work, state the unchanged invariants. **Never infer intended behavior from the implementation under review.** If requirements are missing or contradictory, state the assumed contract, tag dependent findings, list the questions; don't stop.
+Establish intended behavior from the request, ticket, confirmed examples, reproduction, API contract, or behavior-named tests; for preservation work, state the unchanged invariants. **Never infer intended behavior from the implementation under review.** If requirements are missing or contradictory, state the assumed contract, tag dependent findings, list the questions; don't stop. If that contract says the design was settled outside this diff, a blocking design finding needs the diff to contradict the contract (`SAD-18`). Design still leads the priority order.
 
 ## Modes
 
