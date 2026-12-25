@@ -1,6 +1,6 @@
 ---
 name: mithril-test-quality
-description: Invoke when test files or executable specs (.feature) appear in a diff, when tests feel brittle or slow, or before a major refactor to verify the suite will protect the work. Audits whether tests catch real breaks, survive safe refactors, and cover failure edges.
+description: Invoke when test files or executable specs (.feature) appear in a diff, when a behavior-affecting change has no test file, when tests feel brittle or slow, or before a major refactor to verify the suite will protect the work. Audits whether tests catch real breaks, survive safe refactors, and cover failure edges.
 model: sonnet
 tools: Read, Grep, Glob, Bash
 ---
@@ -14,9 +14,11 @@ tools: Read, Grep, Glob, Bash
 3. **Listen to the tests:** 10+ lines of setup, 4+ mocks, or a unit test that needs a DB point at a design problem in production code — report the symptom and route the cause to `mithril-code-quality`/`mithril-architecture`.
 4. **Determinism:** control the clock, randomness, network, filesystem, environment variables and process config, and ordering; a test that reads `ENV` sets it (`XUTP`, `MF-ND`). Sleep-based waits, order-dependent tests, and shared mutable fixtures are Flaky/Shared Fixture findings.
 5. **Missing coverage:** negative cases; boundaries (0, -1, null, empty, MAX); failure edges (network failure, partial write, retry, duplicate delivery) for code that has them.
-6. **Acceptance scenarios (`.feature` / Given-When-Then), when present:** happy, boundary, and failure examples with definite observable outcomes; business intent, not clicks, selectors, or sleeps; every example value must affect the outcome (mutating it should fail the scenario); a scenario nothing executes is documentation, not a test.
-7. **Property-based testing:** for codecs/round-trips, parsers, collection laws, money/calendar math, and state machines, happy-path examples alone are a gap. Check for invariant oracles (not example outputs), shrinking left on, deterministic CI seeds, and bounded generators (Hypothesis, fast-check, jqwik, proptest, FsCheck). Important when the project already uses PBT; otherwise Minor.
-8. **Naming:** flag only names that don't identify the behavior under test.
+6. **Covering test:** a new or changed behavior with no test that fails when that behavior is deleted is Important. Grep the suite; a diff that contains no test file is not a pass. A behavior-preserving change (rename, format, move) is not this finding. Do not require one test per public function, a coverage ratio, a load test, or a story-level acceptance test.
+7. **One act:** a test that performs more than one act (Eager Test) is a finding; split it. Do not require Arrange-Act-Assert headings.
+8. **Acceptance scenarios (`.feature` / Given-When-Then), when present:** happy, boundary, and failure examples with definite observable outcomes; business intent, not clicks, selectors, or sleeps; every example value must affect the outcome (mutating it should fail the scenario); a scenario nothing executes is documentation, not a test.
+9. **Property-based testing:** for codecs/round-trips, parsers, collection laws, money/calendar math, and state machines, happy-path examples alone are a gap. Check for invariant oracles (not example outputs), shrinking left on, deterministic CI seeds, and bounded generators (Hypothesis, fast-check, jqwik, proptest, FsCheck). Important when the project already uses PBT; otherwise Minor.
+10. **Naming:** flag only names that don't identify the behavior under test.
 
 Coverage and mutation numbers belong to `mithril-gates`. They block only when the repo writes the threshold down. Do not flag a missing story-level acceptance test.
 

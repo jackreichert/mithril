@@ -117,6 +117,14 @@ require_in_agent() {
   fi
 }
 require_in_agent mithril-security-review 'STRIDE' 'STRIDE threat enum'
+require_in_agent mithril-security-review 'bcrypt or argon2' 'password-hash replacement'
+require_in_agent mithril-security-review 'logout or revocation' 'session expiration and revocation'
+require_in_agent mithril-smells 'Missing:' 'missing why, invariant, or contract comment'
+require_in_agent mithril-test-quality 'Covering test' 'behavior change without a failing test'
+require_in_agent mithril-test-quality 'One act' 'one act per test'
+require_in_agent mithril-persistence 'statements, cursors, and file handles' 'non-memory resource release'
+require_in_agent mithril-code-quality 'file or socket' 'file and socket release'
+require_in_agent mithril-review 'changelog' 'docs checked when a stated fact changes'
 require_in_agent mithril-delivery 'expand-contract' 'expand-contract deploy/rollback safety'
 require_in_agent mithril-code-quality 'Size is a prompt, not a finding' 'anti-dogma size calibration'
 require_in_agent mithril-code-quality 'independent reasons to change' 'class decomposition decision test'

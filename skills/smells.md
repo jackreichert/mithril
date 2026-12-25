@@ -20,10 +20,11 @@ Mysterious Name, Duplicated Code, Long Function and Large Class are also judged 
 
 ## Comments
 
-Source: Refactoring ch. 3 "Comments" and Clean Code ch. 4 / ch. 17 C1–C5 (`Resources/Books/Canon/05-Refactoring.md`, `01-Clean-Code.md`). Judge only comments the diff adds or sits beside.
+Source: Refactoring ch. 3 "Comments" and Clean Code ch. 4 / ch. 17 C1–C5 (`Resources/Books/Canon/05-Refactoring.md`, `01-Clean-Code.md`). Judge comments the diff adds or sits beside, and a why, invariant, or contract that a decision in the diff needed and did not write.
 - **Stale:** the diff changed the code and left a comment that no longer matches it (renamed parameter, changed behavior, removed branch, wrong value, closed TODO or ticket). Consequence: the next reader trusts it and is misled. Name the line it contradicts.
 - **Bloated:** restates the code, narrates history ("changed X to Y", "previously"; that belongs in the commit message), a block where a better name or Extract Function would do, or commented-out code (version control has it). Consequence: one more thing to keep in sync that will drift.
-- Keep and never flag: why-comments, contracts, warnings, non-obvious constraints. A comment merely untouched and unrelated to the diff is not a finding.
+- **Missing:** the diff adds a decision the code cannot say — a why, an invariant, or a non-obvious contract — and writes no comment. Consequence: the next reader invents the reason. Name the fact the code cannot carry. Minor. Do not require a comment on every public symbol.
+- Keep, and do not flag as stale or bloated: a why, a contract, a warning, or a non-obvious constraint that is still true. A comment untouched and unrelated to the diff is not a finding.
 
 ## Lint (report-only)
 
