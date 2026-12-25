@@ -9,4 +9,7 @@ instructions/
 
 # Deep-mode review reports (written by `/mithril deep` — per-run, not source)
 .mithril/
+
+# Local PDFs of copyrighted sources. Never commit.
+Resources/Originals/local/
 .vscode/

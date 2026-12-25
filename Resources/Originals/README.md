@@ -1,6 +1,8 @@
 # Originals — Where to Find Source Material
 
-Canonical URLs for the source material this framework cites. Nothing is mirrored locally — the originals are authoritative and live on the open web.
+Canonical URLs for the source material this framework cites. Nothing is mirrored in git. The originals are authoritative and live on the open web.
+
+Private copies, if you keep them, go in [`local/`](local/). That directory is gitignored. It is not part of this repo and it is not a license to redistribute.
 
 For copyrighted material (books, blog posts, papers) see [`Citations/`](Citations/) for ISBNs, DOIs, and purchase links.
 
