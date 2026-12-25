@@ -67,11 +67,12 @@ After a solution is planned and *before* implementation begins:
 - **Functions do one thing.** Extract a nested block only when its name hides a real abstraction. Line count is not a reason to split.
 - **Arguments.** A boolean that selects behavior is two functions. Do not treat argument count as a finding.
 - **DRY, but not prematurely.** Before adding a function, check whether the logic already exists or belongs in a shared module — don't bury general-purpose code where the next person will re-implement it. Two copies that will diverge are a smell; two that coincidentally match are not (Rule of Three).
-- **Comments explain *why*, not *what*.** Capture invariants, trade-offs, and constraints code can't express. Delete comments that paraphrase the code.
+- **Comments explain *why*, not *what*.** A decision the code cannot say gets a why, an invariant, or a contract comment. Delete comments that paraphrase the code. Do not add a comment on every public symbol.
 - **Concurrency: eliminate sharing before guarding it.** Prefer immutability and confinement (no shared mutable state → no locks). Where state must be shared across threads, every access is explicitly **atomic** (no check-then-act/read-modify-write races), **visible** (`volatile`/atomic/safe publication — no relying on a plain field crossing threads), and **deadlock-free** (consistent lock ordering, no blocking or alien calls under a lock, bounded waits). Never block the event loop; every `await`/`future` has a timeout and a cancellation path. In-process sharing ≠ cross-process (Article III) — they have different fixes. Apply the same hazards under non-JVM models (Go channels/goroutines, Rust ownership, JS event-loop + workers) — the memory model changes, the three hazards do not.
 - **Fail fast, fail loud.** Raise specific, meaningful exceptions early; never silently swallow them. Follow the repo's error style. Do not introduce a `Result` type the repo does not already use. Log at the appropriate level (debug/info/warn/error).
 - **Performance: measure, then change.** Correct big-O for realistic `n`; right data structure; no N+1 or needless nested loops. Profile against a measured bottleneck before micro-optimizing; never trade away Articles I.1–5 for speed you haven't measured.
 - **Apply Beck's four rules of simple design, in order:** passes all tests → no duplication → expresses intent → fewest classes/methods.
+- **Documented facts stay true.** When a change alters a fact stated in the API docs, the README, or the changelog, update that statement.
 - **Two hats** *(Fowler, Refactoring ch.2)*: never add behavior and refactor in the same step — wear one hat at a time, and never refactor while a test is red. Keep refactoring commits separate from feature commits. Prefer small structure tidyings in their own PR when coupling cost warrants it (*Tidy First?*).
 
 ## Article III — Design & Architecture
@@ -87,7 +88,7 @@ After a solution is planned and *before* implementation begins:
 - **Domain integrity.** Make illegal states unrepresentable at the boundary (types, validated constructors, sum types). Where DDD aggregates apply: small aggregates, true invariants inside the boundary, other aggregates by identity only, one transaction = one aggregate (*Implementing DDD* / Vernon).
 - **Public contracts are sticky (Hyrum's Law).** Every observable behavior of a published API will be relied upon. Prefer additive, expand-contract evolution; version or deprecate before breaking; don't treat docstring intent as the real contract.
 - **Across a process boundary, think distributed** (Waldo): assume latency, partial failure, concurrency, and no shared memory. Make remote operations idempotent; never silently swallow a remote failure. Prefer information-hiding service boundaries; avoid the distributed monolith (shared DB, lockstep deploys).
-- **Persistence stays at the edge.** No N+1 queries; explicit columns over `SELECT *`; indexes matched to `WHERE`/`ORDER BY`; explicit transaction boundaries; ORM mappings don't leak into the domain.
+- **Persistence stays at the edge.** No N+1 queries; explicit columns over `SELECT *`; indexes matched to `WHERE`/`ORDER BY`; explicit transaction boundaries; ORM mappings don't leak into the domain. Release connections, statements, cursors, and file handles on every path, including errors.
 
 ## Article IV — Tests (write them *with*, or *before*, the code)
 *Deep reference: [`skills/test-quality.md`](skills/test-quality.md), [`skills/review.md`](skills/review.md)*
@@ -97,9 +98,9 @@ After a solution is planned and *before* implementation begins:
 - **TDD where it pays:** for non-trivial logic, follow Uncle Bob's **Three Laws** — (1) no production code except to make a failing test pass; (2) no more test than is sufficient to fail; (3) no more production code than is sufficient to pass. That is the Red → Green → Refactor cycle. Tests written after the fact tend to test implementation, not behavior.
 - **Test behavior, not internals.** A safe refactor must leave the suite green; a behavior change must turn it red. Mock only externals (I/O, clock, network, randomness) — never your own code.
 - **F.I.R.S.T.** — Fast, Isolated, Repeatable, Self-validating, Timely. A unit test >100ms is hiding real I/O.
-- **AAA structure, one logical assertion, intention-revealing names** (`method_scenario_expectedBehavior`).
+- **One act per test.** Split a test that acts twice. AAA headings only when that is the repo's shape. One logical assertion. Intention-revealing names (`method_scenario_expectedBehavior`).
 - **Property-based tests, only where the repo already uses them.** Do not flag a missing property test in a suite that has none.
-- **The Beyoncé Rule:** if the team relies on a behavior, it has a test that fails when the behavior breaks. "Tested manually once" does not count.
+- **The Beyoncé Rule:** a new or changed behavior has a test that fails when the behavior breaks, including when this diff adds no test file. A rename, format, or move does not. "Tested manually once" does not count. Do not require one test per public function or a story-level acceptance test.
 - **Coverage is a floor (~80% on core logic), not a ceiling.** Mutation score is the real oracle of test strength — see Article VII.
 
 ## Article V — Security & Secrets
@@ -107,7 +108,8 @@ After a solution is planned and *before* implementation begins:
 
 - **Validate external input** at the boundary. Treat every input as hostile until proven otherwise.
 - **Never commit secrets.** No keys, passwords, or connection strings in code — env vars or a secret manager only. Never read or echo `.env*` files.
-- **Least privilege everywhere.** Strong password hashing (Argon2id/bcrypt). Pin and audit dependencies; review lockfile diffs.
+- **Least privilege everywhere.** Strong password hashing (Argon2id/bcrypt). A weaker store is named with that replacement. Pin and audit dependencies; review lockfile diffs.
+- **Sessions end.** A session or token expires, and logout or revocation makes it stop working. Do not invent a duration.
 - **Fail closed on auth, secrets, and authorization.** Deny on uncertainty. Fail open only for an explicit availability property. Do not write a STRIDE or four-question threat model as part of shipping. Patient-data rules live outside this file.
 
 ## Article VI — Delivery

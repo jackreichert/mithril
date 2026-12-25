@@ -14,7 +14,7 @@ Does this code use the database correctly, efficiently, and safely under concurr
 3. **N+1:** no lazy traversal or per-item query inside a loop, including per-page on paginated lists. Eager-load or batch (join, `IN`, bulk API) at query construction.
 4. **Query cost:** parameterize all input; indexes match `WHERE`/`JOIN`/`ORDER BY`; flag a predicate that cannot use an index (a function or cast on the indexed column). Do not tell the reviewer to run `EXPLAIN ANALYZE`. Bound results with `LIMIT`; name columns, no production `SELECT *` (`SQLPE-5`); use keyset over large `OFFSET`; bulk writes over per-row loops. Flag user-controlled unbounded results.
 5. **Migrations:** reversible or with a stated rollback; expand-contract (drop or rename only after all readers have moved); backfill or default before `NOT NULL`; concurrent/online index creation on large tables; chunked backfills; staged FK validation. Anything incompatible with the previous release running alongside is Critical.
-6. **Resources:** connections released on every path (`with`/`try-with-resources`/`defer`/`finally`); pool size deliberate and within DB max ÷ instances; checkout timeout set; no connection held across network calls.
+6. **Resources:** connections, statements, cursors, and file handles released on every path (`with`/`try-with-resources`/`defer`/`finally`); pool size deliberate and within DB max ÷ instances; checkout timeout set; no connection held across network calls. A file or socket opened outside this data-access code is `mithril-code-quality`.
 
 ## Confidence and Severity
 
