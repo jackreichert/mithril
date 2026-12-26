@@ -4,15 +4,15 @@
 
 ## The idea in one paragraph
 
-Accessibility is not a coat of paint after design: it is **whether the interface is perceivable, operable, understandable, and robust** (POUR — WCAG). The durable rule is *prefer platform semantics* — real buttons, links, labels, and headings — over reinventing widgets with `div` and ARIA. When custom widgets are necessary, WAI-ARIA Authoring Practices define the keyboard and state contracts. Color alone never carries meaning; focus must be visible; names/roles/values must match what users see. In this library, a11y sits with verification (like review and security): it is a gate on *shipping UI*, not a substitute for domain design or usability testing. Cross-link Theme 20 for task clarity and user observation, and Theme 12 when "security" controls (CAPTCHA, timeout) break operable access.
+Accessibility is whether a person can perceive, operate, and understand the interface, and whether assistive technology can use it. That is POUR, from WCAG, and it is not a coat of paint after the design. Prefer a real button, link, label, or heading over a `div` plus ARIA, unless a custom widget is necessary. Then the WAI-ARIA Authoring Practices set the keyboard and state contract. Color alone never carries meaning, focus has to be visible, and the name, role, and value have to match what the user sees. In this library it is a gate on shipping UI, not a substitute for domain design or a usability test. The Usability guide covers task clarity and watching users. The Security guide covers a CAPTCHA or a timeout that blocks operation.
 
 ## The arc
 
-- **POUR** — Perceivable (text alternatives, contrast, not color-only); Operable (keyboard, focus, targets, motion); Understandable (labels, errors, language); Robust (name/role/value, valid semantics).
-- **HTML first, ARIA second** — ARIA fixes gaps; misuse creates *worse* AT experiences than plain HTML.
-- **Forms and dialogs** — the highest bug density: labels, error association, focus trap/restore.
-- **Automation + judgment** — axe/linters catch many issues; complex widgets need human APG review.
-- **Product bar** — WCAG 2.2 AA is the default product target unless the org states otherwise.
+- **POUR.** Perceivable means a text alternative, enough contrast, and meaning that is not color alone. Operable means a keyboard path, visible focus, usable targets, and respect for motion. Understandable means labels, errors, and language. Robust means a name, a role, a value, and markup that assistive technology can trust.
+- **HTML first, ARIA second.** ARIA fills a gap that plain HTML does not cover. Misused ARIA gives assistive technology a worse experience than the native element.
+- **Forms and dialogs.** These are where the bugs cluster. Check the label, the link from an error to its field, and focus that is moved in, held, and then restored.
+- **Automation plus judgment.** Axe and linters catch many failures. A complex widget still needs a person to check it against the Authoring Practices.
+- **Product bar.** WCAG 2.2 AA is the default product target. Use a different bar only when the organization states one.
 
 ## Key concepts
 
@@ -24,7 +24,7 @@ Accessibility is not a coat of paint after design: it is **whether the interface
 
 ## Sources
 
-- WCAG 2.2 (W3C) — [`Resources/Standards/09-WCAG.md`](../../../Standards/09-WCAG.md)
+- WCAG 2.2 (W3C): [`Resources/Standards/09-WCAG.md`](../../../Standards/09-WCAG.md)
 - WAI-ARIA Authoring Practices (APG)
 - HTML semantics (buttons, links, forms, landmarks)
 - Inclusive design practice (GOV.UK / Inclusive Components patterns)
