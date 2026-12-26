@@ -6,119 +6,72 @@ category: Canon
 focus: Smell catalog, refactoring mechanics, when/how to change code
 ---
 
-# Refactoring (2nd ed.) — Martin Fowler (2018)
+# Refactoring — Martin Fowler
 
-The 2018 edition swaps Java for JavaScript and tightens the catalog. 68 named refactorings, 24 code smells, all with mechanics + small examples + before/after.
+The local PDF is the 1999 Java edition, with Kent Beck, John Brant, William Opdyke, and Don Roberts. These chapter notes follow that printing. The 2018 edition reorganizes the catalog and is not what this file was checked against.
 
 ## Per-chapter summary
 
-### Ch 1 — Refactoring: A First Example
-Worked example: a video-store invoice. Extract Function, Replace Temp with Query, Move Function, Replace Conditional with Polymorphism. Demonstrates the "small steps + tests after each" rhythm.
+### Ch 1 — Refactoring, a First Example
+
+Fowler starts from a working program, a statement of charges for a video rental, instead of from a definition. The statement method is long, it mixes formatting with pricing rules, and a new kind of price or a new report would mean editing the same block again. He does not redesign it on paper. He adds tests that lock the amounts and the frequent-renter points the program already produces, then moves in small steps, running those tests after each one. Extract Method pulls out the price calculation and the points. A temporary that held a running total becomes a query when the value is easier to recompute than to pass around. The conditional on the price code, which grew a branch per movie type, becomes polymorphism: each price type answers for its own charge. Moving the method next to the data it needs is what makes that last step possible. The lesson to explain is the rhythm, not the video store. Behavior stays observable by the tests. Structure changes underneath. If you cannot say which test would fail when a step is wrong, you are not ready to take the step. The finished design is easier to extend because the rule for a price lives in one type.
 
 ### Ch 2 — Principles in Refactoring
-**Definition**: change to internal structure that doesn't alter external behavior. **Two hats**: adding feature OR refactoring — never both at once. **When to refactor**: rule of three, preparatory, comprehension, litter-pickup, planned. **Code review** as refactoring opportunity. Refactoring vs. performance tuning (refactor first, profile, then tune).
+
+Refactoring is both a noun and a verb. A refactoring is one change to internal structure that makes the software easier to understand and cheaper to modify without changing observable behavior. To refactor is to apply a series of those changes. Performance work can also preserve observable results and still is not refactoring, because its purpose is speed, and it often makes the code harder to read. Beck's two hats keep the work honest. While you add function, you do not restructure. While you restructure, you do not add function, and you add a test only when you discover you were missing one. Know which hat is on. The rule of three, from Don Roberts, is to duplicate once, wince the second time, and refactor the third. Do it when a feature is awkward, when a bug is hard to see, and during review. Do not schedule a refactoring fortnight, and do not refactor code that does not basically work. A rewrite is the alternative when you cannot stabilize it. Databases and published interfaces are the hard edges: a schema change means a migration, and a published name is not yours alone to rename. Refactoring can slow a program and, more importantly, makes it tunable. Write the clear version, then tune with a measurement.
 
 ### Ch 3 — Bad Smells in Code
-The 24-smell catalog. Each smell has suggested refactorings. Highlights:
-The catalog gives developers names for symptoms that suggest a design may be difficult to understand or change, without treating any smell as automatic proof of a defect.
-- **Bloaters**: Mysterious Name, Duplicated Code, Long Function, Long Parameter List, Global Data, Mutable Data
-- **Object-Orientation Abusers**: Switch Statements, Repeated Switches, Loops, Refused Bequest
-- **Change Preventers**: Divergent Change, Shotgun Surgery, Parallel Inheritance Hierarchies
-- **Dispensables**: Lazy Element, Speculative Generality, Temporary Field, Comments
-- **Couplers**: Feature Envy, Insider Trading, Message Chains, Middle Man
-- Other: Large Class, Alternative Classes with Different Interfaces, Data Class, Data Clumps, Primitive Obsession
 
-**Smell → suggested refactoring (ch. 3, 2nd ed.; Beck co-wrote the chapter).** The 24 smells in the 2nd edition are: Mysterious Name, Duplicated Code, Long Function, Long Parameter List, Global Data, Mutable Data, Divergent Change, Shotgun Surgery, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Loops, Lazy Element, Speculative Generality, Temporary Field, Message Chains, Middle Man, Insider Trading, Large Class, Alternative Classes with Different Interfaces, Data Class, Refused Bequest, Comments. (Switch Statements and Parallel Inheritance Hierarchies above are 1st-edition entries; Switch Statements became Repeated Switches.) Each smell is paired with the moves the chapter suggests:
-- Mysterious Name → Change Function Declaration, Rename Variable, Rename Field. Duplicated Code → Extract Function, Slide Statements, Pull Up Method. Long Function → Extract Function, Replace Temp with Query, Introduce Parameter Object, Preserve Whole Object, Replace Function with Command, Decompose Conditional, Split Loop.
-- Long Parameter List → Replace Parameter with Query, Preserve Whole Object, Introduce Parameter Object, Remove Flag Argument, Combine Functions into Class. Global Data → Encapsulate Variable. Mutable Data → Encapsulate Variable, Split Variable, Separate Query from Modifier, Remove Setting Method, Replace Derived Variable with Query, Change Reference to Value.
-- Divergent Change → Split Phase, Move Function, Extract Function, Extract Class. Shotgun Surgery → Move Function, Move Field, Combine Functions into Class, Split Phase, Inline Function. Feature Envy → Move Function (with Extract Function). Data Clumps → Extract Class, Introduce Parameter Object, Preserve Whole Object. Primitive Obsession → Replace Primitive with Object, Replace Type Code with Subclasses, Replace Conditional with Polymorphism.
-- Repeated Switches → Replace Conditional with Polymorphism. Loops → Replace Loop with Pipeline. Lazy Element → Inline Function, Inline Class, Collapse Hierarchy. Speculative Generality → Collapse Hierarchy, Inline Function, Inline Class, Change Function Declaration, Remove Dead Code. Temporary Field → Extract Class, Move Function, Introduce Special Case.
-- Message Chains → Hide Delegate, Extract Function, Move Function. Middle Man → Remove Middle Man, Inline Function, Replace Superclass with Delegate, Replace Subclass with Delegate. Insider Trading → Move Function, Move Field, Hide Delegate, Replace Subclass with Delegate, Replace Superclass with Delegate. Large Class → Extract Class, Extract Superclass, Replace Type Code with Subclasses.
-- Alternative Classes with Different Interfaces → Change Function Declaration, Move Function, Extract Superclass. Data Class → Encapsulate Record, Remove Setting Method, Move Function, Extract Function, Split Phase. Refused Bequest → Push Down Method, Push Down Field, Replace Subclass with Delegate, Replace Superclass with Delegate. Comments → Extract Function, Change Function Declaration, Introduce Assertion.
-
-Sources: the book, ch. 3 (the per-smell pairings); every move name above was checked against the live catalog at <https://refactoring.com/catalog/> (68 entries, fetched 2026-10-02); the definition and the "hint, not proof" framing are from <https://martinfowler.com/bliki/CodeSmell.html>. Consumed by `skills/smells.md`.
+Beck and Fowler refuse a numeric cutoff for "too long" or "too many fields." A smell is a structure they have learned to distrust, a hint to look at a refactoring, not a proof of a defect. Duplicated Code comes first, in one class or across classes. Long Method usually wants a named extract, and a comment is often the clue that a chunk wants that name. Large Class means too many fields or too much code. Long Parameter List, Divergent Change, and Shotgun Surgery are change smells: a method knows too much, a class changes for many reasons, or one reason edits many classes. Feature Envy uses another object's data. Data Clumps travel together and want to be an object. Primitive Obsession leaves a domain idea as a string or an int. Switch Statements and Parallel Inheritance Hierarchies scatter one type decision. Lazy Class, Speculative Generality, and Temporary Field are leftovers of a design that guessed ahead. Message Chains and Middle Man are too much navigation or too much forwarding. Inappropriate Intimacy, Alternative Classes with Different Interfaces, Incomplete Library Class, Data Class, and Refused Bequest are boundary and hierarchy problems. Comments often mark code that should be named instead. Name the smell, then check whether the suggested move fits. It will not always fit.
 
 ### Ch 4 — Building Tests
-Self-testing code is the prerequisite for refactoring. Test a small unit, write tests that fail, run frequently. Testing makes refactoring safe; refactoring makes testing tractable. Mocha/Chai examples.
 
-### Ch 5 — Introducing the Catalog
-Each refactoring entry has: name, motivation, mechanics (numbered steps), example. Mechanics emphasize small steps with tests between.
-This common structure makes each technique repeatable and lets readers choose a change by understanding both why it helps and how to perform it safely.
+Refactoring without tests is hope. The precondition is self-testing code: a suite you can run in a short time that fails when observable behavior changes. Fowler uses the JUnit style of the period. A test class holds cases. Each case sets up a fixture, calls the code, and checks a result with an assertion. The valuable tests are the ones that can fail for a real reason, not a copy of the implementation's private steps. You add a test when you add behavior, and you add one when a bug escapes, so that bug cannot return quietly. Run the tests often enough that a failure still points at the last small edit. Tests make a step checkable. Refactoring makes testing practical, because smaller methods can be built without the whole application. The exam distinction is a test that locks behavior a caller sees versus a test that breaks on every legal rename. The first is the safety net this book requires. The second is a reason people start fearing the suite and stop refactoring. Write the smallest check that would have caught the mistake you are afraid of, and keep the suite fast enough to run while the change is still in your head.
 
-### Ch 6 — A First Set of Refactorings
-The starter kit:
-This chapter introduces the small transformations that form the working vocabulary for the rest of the catalog. The techniques clarify expressions, functions, variables, and phases without changing externally visible behavior. Because larger refactorings are composed from these moves, learning their mechanics establishes the book's test-after-each-step rhythm.
-- Extract Function / Inline Function
-- Extract Variable / Inline Variable
-- Change Function Declaration
-- Encapsulate Variable
-- Rename Variable
-- Introduce Parameter Object
-- Combine Functions into Class / Module
-- Split Phase
+### Ch 5 — Toward a Catalog of Refactorings
 
-### Ch 7 — Encapsulation
-This chapter focuses on controlling how data and collaborators are exposed to the rest of a program. Its refactorings replace raw representations with interfaces that can protect invariants and hide implementation decisions. The chapter also balances added indirection against cases where a delegate or extracted class no longer earns its place.
-- Encapsulate Record / Collection
-- Replace Primitive with Object
-- Replace Temp with Query
-- Extract Class / Inline Class
-- Hide Delegate / Remove Middle Man
-- Substitute Algorithm
+The catalog is the rest of the book's working half, and this short chapter teaches how to read an entry rather than a new technique. Each refactoring has a name you can say in a review, a one-sentence summary, a motivation that says when the move helps and when it does not, and mechanics: small numbered steps. An example shows the code before and after. The mechanics are ordered so that the program still compiles and the tests still pass between steps, as far as the language allows. That is the difference from "restructure this class" as a single instruction. You can stop in the middle. Finding every reference matters before you move or rename anything. A missed caller is how a behavior-preserving edit stops preserving behavior. Fowler also marks maturity. Some moves were common and well understood. Others were rougher notes from his own practice, not laws. The way to use an entry is to read the motivation first. If the problem it names is not your problem, the steps will not help, even if you can perform them. If it is your problem, follow the steps instead of improvising a bigger jump you cannot test in the middle.
 
-### Ch 8 — Moving Features
-This chapter addresses behavior or data that lives in the wrong place and therefore creates unnecessary coupling. Moving functions, fields, or statements closer to the information they use makes responsibilities easier to see. Its loop and pipeline transformations also separate unrelated work and remove code that no longer contributes to behavior.
-- Move Function / Field
-- Move Statements into / out of Function
-- Slide Statements
-- Split Loop
-- Replace Loop with Pipeline
-- Remove Dead Code
+### Ch 6 — Composing Methods
 
-### Ch 9 — Organizing Data
-This chapter improves the way state is represented and updated inside a program. The refactorings separate variables with multiple meanings, clarify field names, and distinguish computed information from stored state. They also help developers choose deliberately between shared identity through references and independent immutable values.
-- Split Variable
-- Rename Field
-- Replace Derived Variable with Query
-- Change Reference to Value (and vice versa)
+Most of the catalog's everyday work is making methods the right size and giving the pieces names. Long methods are hard because they hold several ideas, and the fix is almost always to compose smaller methods. Extract Method takes a coherent chunk, names it for what it does, and calls it. The difficulty is local variables and assignments that the chunk shares with its surroundings. Inline Method is the reverse, used when a method's body is as clear as its name, or when the indirection is getting in the way. Inline Temp and Replace Temp with Query remove a temporary that only holds an expression, so other methods can use the query instead of receiving the value. Introduce Explaining Variable puts a name on a dense expression when extracting a method would be worse. Split Temporary Variable stops one local from meaning two things at different lines. Remove Assignments to Parameters stops a parameter from being overwritten, which makes the input hard to see. Replace Method with Method Object turns the method into an object so its temporaries become fields you can extract from. Substitute Algorithm replaces the body when a clearer form has the same result. If the name and the body are far apart, compose. If the method is only a forwarding shell, inline.
 
-### Ch 10 — Simplifying Conditional Logic
-This chapter turns difficult branching logic into smaller decisions with explicit intent. Guard clauses, decomposed conditions, polymorphism, and special cases reduce nesting and repeated checks. Assertions then document conditions that the surrounding design expects to remain true.
-- Decompose Conditional
-- Consolidate Conditional Expression
-- Replace Nested Conditional with Guard Clauses
-- Replace Conditional with Polymorphism
-- Introduce Special Case
-- Introduce Assertion
+### Ch 7 — Moving Features Between Objects
 
-### Ch 11 — Refactoring APIs
-This chapter improves function and object interfaces so callers can express intent without knowing unnecessary implementation details. Its techniques separate reads from writes, remove flags and setters, and move information across an API boundary only when that placement reduces coupling. The command, factory, and parameter refactorings show that API shape should follow how behavior is used rather than a fixed object-oriented rule.
-- Separate Query from Modifier
-- Parameterize Function
-- Remove Flag Argument
-- Preserve Whole Object
-- Replace Parameter with Query
-- Replace Query with Parameter
-- Remove Setting Method
-- Replace Constructor with Factory Function
-- Replace Function with Command (and vice versa)
+The fundamental object decision is where a responsibility lives. This chapter moves behavior and data when the first answer was wrong. Move Method and Move Field are the basic transfers, used when a feature uses another object more than its own. You have to update every caller and every reference, which is why the mechanics are fussy. Extract Class splits one class that has two responsibilities into a new collaborator. Inline Class puts a class back when it no longer earns its keep. Hide Delegate inserts a forwarding method so callers do not walk a chain of objects. Remove Middle Man deletes those forwarders when the delegation has become a pile of pass-throughs and the caller should talk to the real object. Those two are inverses, and the judgment is the design, not a rule that delegation is always good. Introduce Foreign Method adds a method you wish a class had, on the client, when you cannot change the original. Introduce Local Extension goes further, with a subclass or a wrapper, when several foreign methods are accumulating. The failure mode is moving a method because it feels tidy and leaving behind a web of new dependencies. Move a feature toward the data it needs, and stop when the caller becomes simpler rather than merely different.
 
-### Ch 12 — Dealing with Inheritance
-This chapter reorganizes inheritance hierarchies whose behavior or data sits at the wrong level. Pull-up, push-down, extraction, and collapse techniques align shared features with the types that actually need them. Delegate-based alternatives provide an escape when subclassing exposes too much of a superclass or creates an inflexible relationship.
-- Pull Up / Push Down Method or Field
-- Pull Up Constructor Body
-- Replace Type Code with Subclasses
-- Remove Subclass
-- Extract Superclass
-- Collapse Hierarchy
-- Replace Subclass with Delegate
-- Replace Superclass with Delegate
+### Ch 8 — Organizing Data
 
-## Why it's foundational
-- Provides a *vocabulary* for refactoring conversations.
-- Mechanics are small and verifiable, which makes refactoring tool-supportable.
-- Online supplement at refactoring.com is continuously updated.
+Data choices leak into behavior, so the refactorings here change representation without changing what a caller observes. Self Encapsulate Field routes even internal reads and writes through accessors, which matters when a subclass must change the field's meaning. Replace Data Value with Object turns a primitive that has grown behavior into a small type. Change Value to Reference, and the reverse, decide whether two equals are one shared identity or two copies. That choice matters as soon as one of them can change. Replace Array with Object names slots. Duplicate Observed Data gives a domain its own copy of a value the interface also holds, and keeps the copies in step. Association moves add or drop a back pointer. Replace Magic Number with Symbolic Constant names a literal. Encapsulate Field and Encapsulate Collection stop callers from mutating storage directly. Do not hand out a live list if the class has an invariant. Replace Type Code with Class, then with Subclasses or with State or Strategy, is a ladder from a bare code to a type that can carry behavior. Replace Subclass with Fields collapses a hierarchy that varies only in data. The distinction to explain is value versus reference, and a type code versus a type that can carry behavior.
 
-## Pairs with
-- **Working Effectively with Legacy Code** for refactoring code that has no tests yet.
-- **xUnit Test Patterns** for refactoring brittle tests.
+### Ch 9 — Simplifying Conditional Expressions
+
+Conditional logic rots by accumulation. Each new case adds a clause, and the original intent disappears. Decompose Conditional extracts the test and both branches into named methods so the conditional reads as a sentence. Consolidate Conditional Expression joins tests that share a result. Consolidate Duplicate Conditional Fragments pulls code that runs on every branch out of the branches. Remove Control Flag replaces a boolean that is only there to skip the rest of a loop or a method with a clearer exit. Replace Nested Conditional with Guard Clauses handles the unusual cases first and leaves the main path flat, which is the right shape when the branches are not equals. Replace Conditional with Polymorphism moves each leg onto a subclass or a state object when the same type code is switching in several methods. Introduce Null Object replaces repeated tests for a missing value with an object that answers the harmless behavior. Introduce Assertion states a condition that the programmer believes must already be true, so a violation fails loudly instead of limping forward. The exam distinction is a guard, which exits, versus a balanced conditional, whose branches are peers. Use polymorphism when the set of cases is a real type in the domain. Use a decomposed conditional when it is only a complicated test.
+
+### Ch 10 — Making Method Calls Simpler
+
+Objects are used through their interfaces, so a clumsy method name or a clumsy parameter list is a design defect even when the body is fine. Rename Method is the cheap move people skip. Add Parameter and Remove Parameter keep the signature honest. Separate Query from Modifier splits a method that both returns a value and changes state. Parameterize Method collapses near-copies that differ by a literal. Replace Parameter with Explicit Methods goes the other way when a flag selects different behavior. Preserve Whole Object passes one object instead of a handful of its fields. Replace Parameter with Method deletes a parameter the receiver can compute. Introduce Parameter Object groups a clump that travels together. Remove Setting Method closes a field that should not change after construction. Hide Method narrows visibility. Replace Constructor with Factory Method names a creation mode. Encapsulate Downcast moves a cast into the method that returns the object. Replace Error Code with Exception, and Replace Exception with Test, pick the policy that matches the failure: an exception when callers should not check a code on every line, a test when the case is expected. Call sites are part of the design. Change the signature so the call reads as the operation the caller wanted.
+
+### Ch 11 — Dealing with Generalization
+
+Inheritance concentrates this chapter. Pull Up Field and Pull Up Method move identical subclass features into the parent. Pull Up Constructor Body does the same for repeated setup. Push Down Method and Push Down Field return a feature only some children use, so the parent stops promising it. Extract Subclass splits off a special case. Extract Superclass pulls a partial overlap into a new parent when neither class should become the child of the other. Extract Interface gives clients a narrow type. Collapse Hierarchy removes a class that adds nothing. Form Template Method makes sibling methods share a skeleton and override the step that differs. Replace Inheritance with Delegation, and the reverse, correct the mechanism. Inheritance says every child instance is a parent instance. Delegation says the object merely uses another. The failure to catch is a subclass that must refuse inherited methods, or a parent that exists only so two methods could be shared. Push the feature to the level where every type that has it truly has it.
+
+### Ch 12 — Big Refactorings
+
+Beck and Fowler separate the small moves from the game those moves are playing. A big refactoring is a direction you cannot finish in one sitting. You still only take the small steps from the earlier chapters, but you keep a target in mind so the steps add up. Tease Apart Inheritance untangles a hierarchy that grew along two reasons at once, such as a class tree that is partly about one variation and partly about another, until a new combination forces an explosion of subclasses. You separate the concerns, often into a hierarchy plus a delegate. Convert Procedural Design to Objects takes a system organized as records plus functions that switch on type codes, and moves the behavior onto objects. Separate Domain from Presentation pulls business rules out of a user interface so each can change without the other. Extract Hierarchy replaces a single class full of type flags with a family of types. None of these come with a short mechanical list you can apply blindly. The risk is a half-migrated structure that makes the next change harder. Keep the system working after every small step, and pick the target because a real change is blocked, not because the picture would be elegant.
+
+### Ch 13 — Refactoring, Reuse, and Reality
+
+Opdyke writes from the experience of taking refactoring into commercial development, not from the catalog. His reality check is that developers already restructure code. They do it informally, and the informal version is how subtle bugs get introduced. The reluctance he catalogs is practical. People fear breaking working software, they lack tests, they are measured on features rather than on structure, and they do not have a vocabulary that lets a manager see the work as something other than delay. A second reality check is that the economics can still favor refactoring when the alternative is a system nobody will safely change. He connects the technique to reuse. A framework or a library is not reused because someone hoped it would be. It becomes reusable when repeated changes have pushed the varying parts into overridable or replaceable spots, which is refactoring aimed at a reuse goal. Technology transfer, getting a team to adopt the practice, needs examples, tools, and a standard of behavior preservation, not only a book. The point for a student is that a refactoring practice fails in a real organization for social and economic reasons even when the mechanics are sound. The technical answer, tests and small steps, is necessary and not sufficient if the schedule treats every structural edit as unpaid risk.
+
+### Ch 14 — Refactoring Tools
+
+Roberts and Brant argue that the lack of tools was the largest barrier to refactoring becoming normal. In a language whose culture already refactors, such as the Smalltalk environment they worked in, people restructure more often because the environment does the mechanical part and leaves the judgment to the programmer. A tool has technical obligations. It must preserve behavior, not merely text. That means it understands scope, references, and the language's rules well enough that a rename does not miss a call or hit the wrong one. It should be fast enough to use mid-edit, and it should undo. Trust and fit are the practical criteria. Programmers will not adopt a tool that is sometimes wrong, even if it is usually helpful, because the cost of checking its work cancels the savings. It also has to live where the code is edited. A separate program you export into will be skipped. The wrap-up is aimed at tool builders as much as at users: manual refactoring does not scale past a point, and automated support is what makes the catalog's small steps the path of least resistance. The distinction from a text search is semantic accuracy. A search can suggest a rename. A refactoring tool has to know which occurrences are the same program element.
+
+### Ch 15 — Putting It All Together
+
+Beck's short close is about practice rather than a new move. You now have the definition, the smells, the tests, and the catalog. None of that helps until refactoring is something you do in the course of adding the next feature, in small steps, with the tests run. He emphasizes rhythm and confidence. You learn the moves by using them, the way the opening example used them, not by memorizing every mechanic. The habit to build is noticing a smell while you are trying to do something else, making the structural change that makes the something else easy, and only then adding the behavior. Over time the catalog fades into judgment and the tests stay. The chapter is deliberately short because the rest of the book was the detail. The exam point is the order of operations on a real change. Understand enough to test, get the behavior pinned, refactor while the hat is the restructuring hat, then add the function. Skipping the middle step is how the next feature makes the design worse. Doing only the middle step, with no feature and no bug, is the scheduled rewrite the earlier chapters told you not to wait for.
+
+## Why it matters
+
+The 1999 book is where refactoring stopped meaning "clean it up somehow" and became a named, test-backed, reversible step. The smells tell you when to look. The mechanics tell you how to move without a long red period. Later editions rename and add moves, so cite this file for the Java-era catalog and the two hats, and check the edition before you cite a move that may have been retitled.
