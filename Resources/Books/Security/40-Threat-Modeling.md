@@ -8,84 +8,105 @@ focus: the four-question framework, STRIDE, data flow diagrams + trust boundarie
 
 # Threat Modeling: Designing for Security — Adam Shostack (2014)
 
-The definitive practitioner's handbook on structured threat modeling, written by the engineer who shipped the discipline inside Microsoft's SDL. Feeds the **mithril-security-review** agent: it supplies the *proactive, design-time* "what can go wrong?" discipline that OWASP's reactive vulnerability checklist lacks. The spine is the **four-question framework** — *What are we working on? What can go wrong? What are we going to do about it? Did we do a good job?* — applied to a model (usually a DFD with trust boundaries) before code exists. Backs Article V (validate input at the boundary, design for an adversary); pairs with the OWASP Top 10 as the generative "find threats early" half of the security loop.
+Local copy: none. This note is from public chapter guides, not a local book.
 
-## Per-chapter summary
+This is the 2014 book, not the later edition aimed at AI systems. Threat modeling is a repeatable way to answer four questions: What are we working on? What can go wrong? What are we going to do about it? Did we do a good job? The usual model is a diagram of how data moves, with trust boundaries drawn where the answer changes. A diagram nobody acts on is not the practice.
 
-### Part I — Getting Started
+## Part I — Getting started
 
 ### Ch 1 — Dive In and Threat Model!
-Learn by doing: draw a data flow diagram, walk STRIDE against each element, file findings as bugs. Introduces the four questions as the through-line and proves you can threat model before reading the theory. Threat modeling is a skill, not a document.
+
+The way to learn is to model something small now. Draw how information moves, walk a structured list of threats against each element, and file what you find as work, not as a vibe. The four questions are the whole loop, and you can run them before you have read the theory. Students wait to feel qualified, or they produce a document whose success criterion is that it exists. The mix-up is between a skill you practice on a real system and a deliverable that satisfies a gate. The consequence of the gate is a diagram archived after the meeting. The consequence of one honest pass is a bug filed against a boundary you can still change. Simple models are allowed to be simple. A model that tries to be complete on the first afternoon does not get finished.
 
 ### Ch 2 — Strategies for Threat Modeling
-Compares the lenses you can model through: asset-centric, attacker-centric, and software-centric — and argues software-centric (model what you're building) is the most reliable default. Covers DFDs, trust boundaries, and structured brainstorming as the scaffolding for finding threats. Choosing an explicit lens keeps the exercise focused and makes gaps in the model easier for the team to recognize.
 
-### Part II — Finding Threats
+People start from attackers ("what would a hacker do?"), from assets ("what are the crown jewels?"), or from the software you are actually building. The book argues for the software-centric default because you can draw it, you can see where it is wrong, and a missing flow is a visible gap. Attacker-centric sessions track the team's favorite villain. Asset-centric sessions stall on arguments about what is valuable. Diagrams, trust boundaries, and a structured brainstorm are the scaffolding, not the point. Students pick a lens implicitly and then cannot tell whether a quiet room means safety or a blind spot. The consequence of an unstated lens is a model that cannot be reviewed, because nobody knows what it was supposed to include.
+
+## Part II — Finding threats
 
 ### Ch 3 — STRIDE
-The workhorse mnemonic — **S**poofing, **T**ampering, **R**epudiation, **I**nformation disclosure, **D**enial of service, **E**levation of privilege — describes violations of authentication, integrity, non-repudiation, confidentiality, availability, and authorization. Apply STRIDE-per-element to every DFD node and data flow to enumerate threats systematically. The mnemonic prompts consistent questions so the team does not depend on one reviewer's memory or intuition.
+
+STRIDE is a mnemonic for the kinds of violation to ask about at each element: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Those line up with authentication, integrity, non-repudiation, confidentiality, availability, and authorization. Applied per element and per flow, it is a way to be systematic when memory and intuition favor the last incident. It is not a severity score and not a proof that you found everything. Students recite the six words and never point them at a specific process, store, or data flow, or they treat a filled STRIDE cell as a vulnerability already demonstrated. The mix-up is between a prompt and a finding. The consequence of the prompt with no element is a generic threat list that could describe any system, which will not change this one.
 
 ### Ch 4 — Attack Trees
-Attack trees begin with an attacker's goal and decompose it into AND/OR sub-goals. Each branch shows an alternative path or a set of steps that must be combined, creating a structured communication artifact for what can go wrong. They are useful for reasoning about a specific threat in depth, but are weaker than STRIDE as a primary enumeration tool.
+
+An attack tree starts from an attacker goal and decomposes it into subgoals that combine with AND or split with OR. It is how you reason about one threat in depth and how you show someone else the paths, including the path that is several "unlikely" steps ANDed together. It is a poor primary way to discover threats you have not already named, because the goal at the root is a goal you thought of. Students use a tree instead of a systematic pass and miss the goals they did not put at the root. The mix-up is between exploring a known bad outcome and enumerating outcomes. The consequence of tree-only modeling is a beautiful decomposition of the attack you feared and no mention of the flow you forgot to draw.
 
 ### Ch 5 — Attack Libraries
-Pre-built catalogs of known attacks (CAPEC, OWASP) used as checklists and prompts. Trade-off: thorough and repeatable, but only as good as the library and prone to anchoring you to known patterns. Best as a supplement to structured enumeration.
+
+A library such as a public attack catalog or a list your organization has accumulated makes the session repeatable and reminds you of attacks nobody in the room has personally seen. It is only as good as what it contains, and it anchors you to known patterns. Use it after a structured pass, or beside one, not as a replacement that you "finish" by checking every box that sounds familiar. Students either distrust lists because they are incomplete or trust them because they are long. The mix-up is between a prompt that jogged a new threat and a checklist that substituted for a model of this system. The consequence of the bare checklist is a review that passes any product the list was not written about, including yours.
 
 ### Ch 6 — Privacy Tools
-Extends threat modeling beyond security to privacy harms using frameworks like Solove's taxonomy, Nissenbaum's contextual integrity, the LINDDUN methodology, and FIPPs. Privacy threats are about information *flows and uses*, not just breaches. A system can protect data from unauthorized access and still harm people by collecting, combining, retaining, or using it in an unexpected way.
 
-### Part III — Managing and Addressing Threats
+A system can keep outsiders from reading a database and still harm people by collecting, combining, retaining, or using information in a way they did not expect and cannot undo. Privacy threat modeling asks about those flows. The chapter points at tools and frames used for that question, including Solove's taxonomy of privacy harms, contextual integrity, LINDDUN, and fair-information principles. Students bolt "privacy" on as a subset of information disclosure. Disclosure is one harm. Use and retention are others, and they exist when the access control works. The consequence of a security-only model is a product that is "secure" and still surprises a person with a use of their data the diagram would have shown if anyone had asked who the flow serves.
+
+## Part III — Managing and addressing threats
 
 ### Ch 7 — Processing and Managing Threats
-Turn the messy list of found threats into tracked work: prioritize, file as bugs, decide when you've found enough, and manage threat modeling across a project's lifecycle. Tables and risk ranking keep the process from stalling. A threat remains unresolved until it has an owner, a chosen response, and a way to verify that response.
+
+A workshop that ends with a long list has not finished. Threats need an owner, a priority, a bug or a decision, and a point at which you stop looking for this round. Tables and a risk ranking are how the list becomes work instead of a transcript. Different projects need different depth. A one-afternoon model of a small feature and a model of a new product are not the same artifact, and pretending they are is how teams either drown or skip. Students either track nothing, so the list dies in the notes, or they refuse to prioritize, so everything is critical and nothing is scheduled. The consequence of an ownerless threat is that it survives into the design by default, which is an acceptance you did not mean to make.
 
 ### Ch 8 — Defensive Tactics and Technologies
-Maps mitigations directly to STRIDE: authentication answers spoofing, integrity controls answer tampering, logging answers repudiation, encryption/ACLs answer disclosure, and so on. Catalogs concrete tactics and design patterns to address each threat class. Defense in depth combines controls so the failure of one safeguard does not immediately expose the protected asset or operation.
+
+Each STRIDE class has families of defense. Authentication answers spoofing. Integrity controls answer tampering. Logging and evidence answer repudiation. Encryption and access control answer disclosure, and they are not substitutes for each other. Availability engineering answers denial of service. Authorization answers elevation of privilege. Defense in depth is several of these with different failure modes, not two copies of the same check. Students collect controls ("we use TLS") without tying a control to the threat it is there to kill. The mix-up is between a technology the stack includes and a mitigation of a specific element on the diagram. The consequence of the untied control is a architecture that looks defended and still has a flow no control covers. Name the element, the threat, and the control together, or the control is not yet a mitigation.
 
 ### Ch 9 — Trade-Offs When Addressing Threats
-The four responses to a threat are **mitigate** (reduce likelihood/impact), **eliminate** (remove the feature or asset), **transfer** (push risk to another party — insurance, a platform, the user), or **accept** (document and move on). Choosing requires weighing cost, usability, and residual risk. Whatever response is selected, the decision and remaining exposure should be explicit rather than silently inherited by users or operators.
+
+You can mitigate a threat, eliminate it by removing the feature or the data, transfer it, or accept it. Transfer includes insurance, a platform that contractually owns a layer, and, dangerously, the user. Acceptance is a decision with a named residual risk, not the silence after a meeting runs out of time. Cost, usability, and what remains if the control fails all belong in the choice. Students use "accepted" as a synonym for "we did not get to it," and they use "transferred" for a risk the other party has not actually agreed to carry. The consequence of a silent acceptance is that customers and operators inherit the exposure. The consequence of a fake transfer is that you find out who owns the risk during the incident.
 
 ### Ch 10 — Validating That Threats Are Addressed
-Close the loop on question four: verify mitigations actually exist in the design and code, test them, and confirm the model still matches what was built. Threat modeling that isn't validated is theater. Revisit both the model and its tests when implementation changes introduce new data flows, components, or trust boundaries.
+
+The fourth question is whether you did a good job. That means the mitigation is in the design and in the code, a test or a review can see it, and the model still matches what was built. A new flow, a new component, or a moved trust boundary invalidates the comfortable feeling from the last meeting. Students treat the model as a historical document that was "done" at design time. The mix-up is between a model of the system you meant and a model of the system you shipped. The consequence of skipping validation is threat modeling as theater: diagrams that would have caught the bug, and a bug that shipped beside them anyway. Walk the diagram against the running system before you call the model current.
 
 ### Ch 11 — Threat Modeling Tools
-Surveys tooling from whiteboards and Visio to the Microsoft SDL Threat Modeling Tool, ThreatModeler, and others. The tool matters less than the discipline; pick one that lowers the friction of drawing models and tracking threats. Avoid allowing a tool's templates or automatic findings to replace the team's understanding of the actual system.
 
-### Part IV — Threat Modeling in Technologies and Tricky Areas
+Whiteboards, general drawing tools, and products built for threat models all reduce the friction of drawing and of tracking threats. None of them supply the judgment. A tool that emits a generic finding from a stencil will be believed past the point where the stencil matches the system. Pick a tool the team will actually open again. Students adopt a tool as the method, or they reject tools and then lose the model because it lived on a whiteboard that was erased. The mix-up is between a place the model lives and a machine that threats come out of. The consequence of the machine is a false sense that the library inside the tool has seen your system. It has seen the shapes you dropped on the page.
+
+## Part IV — Technologies and tricky areas
 
 ### Ch 12 — Requirements Cookbook
-Threats, requirements, and mitigations interlock: a threat implies a requirement, and a requirement implies a control. The chapter provides a cookbook of security and privacy requirements covering compliance and prevent/detect/respond capabilities. This traceability makes each control's purpose visible and gives validation a concrete expected outcome.
+
+A threat implies a requirement, and a requirement implies a control you can look for later. The cookbook is a set of security and privacy requirements you can start from, organized so prevention, detection, and response are all present, and so compliance language does not replace the actual threat. Requirements that cannot be validated recreate the theater problem. Students write "the system shall be secure" or paste a control catalog with no threat attached. The mix-up is between a requirement that names the outcome ("this action is attributable") and a requirement that names a product. The consequence of the untestable sentence is a review with nothing to fail. Traceability is how the fourth question gets an expected result. A usable requirement says who can do what, under which condition, and how you would notice the failure.
 
 ### Ch 13 — Web and Cloud Threats
-Web and cloud systems introduce remote clients, shared infrastructure, and service dependencies that the application team may not control. The chapter applies threat modeling to account and tenant isolation, multi-tenancy boundaries, and delegated platform responsibilities. Teams must identify which controls belong to them and which guarantees they rely on a provider to enforce.
+
+A web system has a remote client you do not control, and a cloud system has a provider whose controls you rely on and cannot draw as if they were your process. Multi-tenant isolation, account boundaries, and the line between your responsibility and the platform's are the modeling problems. Students draw one box called "cloud" and another called "user" and then threat-model only the application process in the middle. The mix-up is between a dependency you operate and a dependency you must state an assumption about. The consequence of the missing assumption is a design that is secure if the neighbor tenant, the metadata service, or the client's environment behaves, and no one wrote down that bet. Write the assumption on the box you do not operate, then ask what happens when that assumption is false.
 
 ### Ch 14 — Accounts and Identity
-Threat models the full account lifecycle — enrollment, authentication, recovery, and the perennially weak link of "forgot password" flows. Identity is where spoofing lives; treat recovery paths as first-class attack surface. An attacker will choose the easiest lifecycle step, so strong login controls cannot compensate for weak enrollment or recovery.
+
+Spoofing lives in the account lifecycle, not only on the login form. Enrollment, authentication, session handling, and recovery are all paths to the same privilege. Attackers pick the weakest step. A strong password check beside a recovery flow that trusts a guessable answer is a strong check on the path nobody will use. Students model "login" and leave "forgot password," support overrides, and account linking off the diagram. The consequence is a threat model of the ceremony and an incident in the side door. Recovery is part of authentication. If you would not accept the recovery factor as a primary login, you have already described the threat. Draw registration, recovery, refresh, and support impersonation as their own flows. Account linking is a second login, not a footnote.
 
 ### Ch 15 — Human Factors and Usability
-People are part of the system and the most-exploited element. Covers ceremonies, modeling human decision-making, warning fatigue, and designing security that humans can actually use correctly — usable security is a threat mitigation, not a nicety. Controls that routinely conflict with a person's goal encourage workarounds and should be redesigned rather than blamed on the user.
+
+People are components. They compare effort, they habituate to warnings, and they route around a control that blocks the job they were hired or asked to do. A security ceremony that is correct on paper and routinely bypassed is a failed mitigation. Model the human decisions, not a stick figure that always complies. Students write "user error" as the threat and training as the fix. The mix-up is between a person who failed a hostile design and a design that failed a person. The consequence of blaming the user is the same bypass, documented as a policy violation, until it is the incident. Usable security is a requirement on the control, not a separate nicety. If the secure path is slower than the bypass, the bypass is the design you shipped.
 
 ### Ch 16 — Threats to Cryptosystems
-Cryptosystems fail in practice through weak primitives, bad randomness, key management failures, and misuse of otherwise correct algorithms. The recurring lesson is not to roll your own cryptography. Threat model the *system* around the cipher, including key generation, storage, rotation, recovery, and the points where plaintext exists.
 
-### Part V — Taking It to the Next Level
+Cryptography fails in systems more often than it fails in the primitive: weak choice of primitive, bad randomness, keys that are guessable or widely copied, plaintext living beside the ciphertext, rotation and recovery nobody drilled. "Do not roll your own cipher" is the memorable rule and the smaller half. You still have to model the system around a good primitive. Students put a padlock icon on a flow and remove it from the threat list. The mix-up is between a mathematical object and the key management, the protocol, and the endpoints that use it. The consequence of the padlock is a design review that stops at the algorithm name while the key sits in the same store as the data.
+
+## Part V — Taking it to the next level
 
 ### Ch 17 — Bringing Threat Modeling to Your Organization
-Adoption is an organizational change problem: who owns it, where it fits in the lifecycle, how to scale it without it becoming a checkbox, and how to measure that it's working. Make the model living, not a one-time artifact. Training, incentives, review practices, and clear ownership must reinforce the method until it becomes part of ordinary engineering work.
+
+Adoption fails when it depends on one enthusiastic person and a meeting nobody else has time for. Someone has to own the practice, it has to sit at a point in the lifecycle where the model can still change the design, and the team needs a way to tell that it is working other than "we had the meeting." Scale by making a small model ordinary, not by demanding a complete model of the company. Students launch a program with a template and a mandate. The mix-up is between compliance with the template and a model that changed a design this month. The consequence of the mandate without time and skill is checkbox diagrams. Training and review habits are part of the method because the method is social.
 
 ### Ch 18 — Experimental Approaches
-The chapter surveys frontier and research methods, including broad threat taxonomies, kill-chain analysis, and alternatives to STRIDE and DFDs. A new method should be evaluated by whether it finds relevant threats more effectively, communicates them more clearly, or reduces the cost of the exercise. Novel terminology alone is not an improvement over a simpler approach that teams can apply consistently.
+
+STRIDE and data-flow diagrams are not the last word. Kill chains, alternative taxonomies, and research methods are worth knowing because a different decomposition surfaces different threats. A new method earns its place if it finds relevant threats the current method missed, communicates them to the people who must act, or costs less for the same findings. Novel vocabulary is not one of those improvements. Students replace a working practice with a more fashionable taxonomy because the old one feels basic. The mix-up is between a lens that changes what you see and a renaming of what you already see. The consequence of the rename is a reset of organizational skill with no gain in the bug list. Keep the four questions as the test of any new method: scope, threats, decisions, and a check that the decisions landed.
 
 ### Ch 19 — Architecting for Success
-An effective threat-modeling practice fits the flow of engineering work and creates boundary objects that different roles can discuss together. Its artifacts must survive long enough to guide implementation, validation, and later changes. Avoid analysis paralysis, asset obsession, and perfectionism because these failure modes consume effort without reducing meaningful risk.
 
-## How it maps to the Constitution
-- **Article V (Security & Secrets)** — the proactive, design-time engine for "treat every input as hostile"; STRIDE-per-element finds the boundaries where validation must happen before code exists.
-- **Article III (Design & Architecture)** — DFDs + trust boundaries make the dependency arrows and module surfaces explicit; threats cluster exactly at boundary crossings (echoes "across a process boundary, think distributed").
-- **Article I (Conflict Precedence)** — Ch 9's mitigate/eliminate/transfer/accept is the security analog of the tie-break order: a recorded, deliberate trade-off, not a silent default.
+Threat modeling has to fit how engineering work actually moves, and its artifacts have to be usable by more than the person who drew them. A model that only a specialist can read will not be validated by the people who change the code. Failure modes of the practice itself are analysis paralysis, obsession with a perfect asset list, and a demand for completeness that prevents shipping a useful model. Students aim the practice at thoroughness and get a late, unread document. The mix-up is between a complete analysis and an analysis that arrived in time to change the system. The consequence of the late document is risk reduction on paper. The boundary object that matters is the one a designer, a developer, and a reviewer can argue about while the design is still cheap to change.
 
-## Critiques worth knowing
-- **STRIDE-and-DFD heavy.** The method shines for software-centric modeling but is verbose; STRIDE-per-element can generate large, repetitive threat lists that demand aggressive prioritization (Ch 7) to stay useful.
-- **2014 vintage.** Predates the modern cloud-native, microservice, and supply-chain threat landscape (no SBOM, IaC, or container specifics); the framework still applies, but the technology chapters feel dated.
-- **Process can become theater.** Without the validation discipline of Ch 10 and the cultural buy-in of Ch 17, teams produce diagrams nobody acts on — the book warns about this, but it remains the dominant failure mode in practice.
-- **Long for a reference.** 19 chapters; most teams adopt the four questions + STRIDE + DFDs and treat the rest as a lookup, which the book's cookbook structure supports.
+## Why it belongs in Mithril
+
+- **Security:** the four questions are the design-time pass that a vulnerability checklist cannot replace.
+- **Architecture:** trust boundaries are where validation and authorization have to be real.
+- **Limits:** the 2014 technology chapters predate a lot of current infrastructure. The questions do not.
+
+## Sources read
+
+- https://www.wiley-vch.de/de/fachgebiete/computer-und-informatik/threat-modeling-978-1-118-80999-0
+- https://www.ecampus.com/threat-modeling-designing-security-1st/bk/9781118809990
+- https://shostack.org/books/threat-modeling-book
+- https://shostack.org/threatmodeling
