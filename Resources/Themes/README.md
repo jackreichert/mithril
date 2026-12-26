@@ -1,10 +1,10 @@
 # Themes — the concept guides
 
-Twenty cross-source concept guides that sit **between the per-source summaries and the skills**. (For the one-file horizontal cut — the recurring meta-patterns, the tension map, and the consensus list the tutor teaches from — see [`THEMES.md`](../../THEMES.md); these guides are its per-theme deep dives.) A summary condenses one book; a theme synthesizes the *idea* across every source that touches it — including where the sources disagree; a skill operationalizes the theme into review judgment; the [Constitution](../../CONSTITUTION.md) compresses it into write-time rules; the gates enforce the measurable slice. Themes are the learning on-ramp: read the theme first, then drill into the summaries it cites, then the originals.
+21 cross-source concept guides that sit **between the per-source summaries and the skills**. (For the one-file horizontal cut — the recurring meta-patterns, the tension map, and the consensus list the tutor teaches from — see [`THEMES.md`](../../THEMES.md); these guides are its per-theme deep dives.) A summary condenses one book; a theme synthesizes the *idea* across every source that touches it — including where the sources disagree; a skill operationalizes the theme into review judgment; the [Constitution](../../CONSTITUTION.md) compresses it into write-time rules; the gates enforce the measurable slice. Themes are the learning on-ramp: read the theme first, then drill into the summaries it cites, then the originals.
 
 Each theme states the idea in one paragraph, walks the arc of how the sources build it, names the real tensions instead of papering over them (this repo's house rule — e.g. Clean Code vs. APOSD on comments), lists its sources from the [master list](../../CS-Best-Practices-Resources.md), and ends with the operational checklist its skill encodes.
 
-The guides are grouped the way the summaries already cluster: **code quality** (the code a person reads and changes), **systems design** (boundaries, data, the network, and running the system), and **other topics** (verification, security, interfaces, practice). The old Tier 1→5 numbers are retired. A sentence inside a guide may still say "Theme 05"; the table below is the map.
+The guides are grouped the way the summaries already cluster: **code quality** (the code a person reads and changes), **systems design** (boundaries, data, the network, and running the system), and **other topics** (verification, security, interfaces, practice). The old Tier 1→5 numbers are retired. The table below is the map.
 
 ## Code quality
 
@@ -32,6 +32,7 @@ How the running system is cut, stored, called, released, and watched. Summaries:
 | [Persistence](systems-design/persistence.md) | `persistence` |
 | [Delivery](systems-design/delivery.md) | `delivery` |
 | [Performance and operability](systems-design/performance-and-operability.md) | `code-quality`, `observability`, `persistence`, `delivery` |
+| [Path review: entry to sink](systems-design/path-review.md) | `flow` |
 
 ## Other topics
 
@@ -57,7 +58,7 @@ Thinking like an attacker, from the standards notes and the design books. Summar
 
 ### Interfaces
 
-What a person can perceive, operate, and understand. Summaries: WCAG 2.2, Don't Make Me Think, Rocket Surgery Made Easy, The Design of Everyday Things (revised).
+What a person can perceive, operate, and understand. Summaries: WCAG 2.2, Don't Make Me Think, Rocket Surgery Made Easy, The Design of Everyday Things (1988/1990 paperback; the later signifier split is not in that note).
 
 | Guide | Skill it grounds |
 |-------|------------------|
@@ -72,14 +73,14 @@ The habits that make the other guides land: estimates, commitments, and the two 
 |-------|------------------|
 | [The professional's discipline](other/practice/professionals-discipline.md) | `process` (retired; the habits live in the Constitution and `review`) |
 
-The cross-cutting `mithril-flow` agent draws on security, distributed systems, persistence, and performance (taint, partial failure, resource and transaction lifecycle, and source-to-sink cost) rather than owning a theme.
+[Path review](systems-design/path-review.md) is the guide for `mithril-flow`. It asks three questions on the path from a changed entry point to its sink. Security, distributed systems, persistence, and performance still own the exploit, the timeout, the transaction, and the cost.
 
 ## How this layer relates to the rest
 
 ```
 CS-Best-Practices-Resources.md      the master inventory (what exists, who owns which idea)
   └── Resources/{Books,Articles,Papers,Standards}/   one summary per source (condense)
-      └── Resources/Themes/                        20 concept guides (synthesize across sources)  ← you are here
+      └── Resources/Themes/                        21 concept guides (synthesize across sources)  ← you are here
             ├── code-quality/
             ├── systems-design/
             └── other/{verification,security,interfaces,practice}/
