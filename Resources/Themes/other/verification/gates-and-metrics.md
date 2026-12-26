@@ -4,38 +4,39 @@
 
 ## The idea in one paragraph
 
-The framework's division of labor is deliberate: **agents opine, gates measure**. Everything a tool can decide — lint cleanliness, cyclomatic complexity, function length, duplication, coverage floors, mutation score — is decided by the tool against an explicit, versioned threshold, for three compounding reasons: machines don't fatigue or play favorites; delegating the mechanical frees human and agent attention for judgment (Theme 11's ladder works *because* style is pre-settled); and a pass/fail floor converts "we should write better code" from aspiration into enforcement, which is the lesson Humble & Farley built into the deployment pipeline — quality checks that don't gate anything are decoration. The metric set is chosen so each measures a distinct failure: complexity per function (Ousterhout's enemy, approximated numerically), length (the Clean Code heuristic, applied as a soft ceiling), duplication (rule two of simple design, detectable mechanically), coverage (a *floor and negative indicator only* — Khorikov's warning that coverage-as-target breeds assertion-free tests is the theme's central caveat), **mutation score** (the only number that measures whether tests can fail — GOOS ch. 19's oracle), and **CRAP** (complexity × undertestedness — the interaction term nothing else catches: a complex function you can't safely change *and* can't trust tests to defend). Goodhart's law governs all of it: every one of these numbers is a proxy, useful exactly until someone optimizes the number instead of the property.
+Some questions a tool can decide, and people still argue about them in review. The named split is simple: agents opine, and gates measure. Lint, complexity, length, duplication, a coverage floor, a mutation score, and CRAP each target a different failure, against a threshold that is written down and versioned. The mix-up is to treat a passing number as the definition of good code. Coverage is the sharp case. Khorikov's chapter 1 says chasing the percentage produces tests with no assertions, so coverage is only a floor and a negative signal. Humble and Farley put the same lesson in the pipeline: a quality check that cannot fail the build is decoration. The cost of worshipping the number is a green gate over a suite that cannot fail, or a length cap that slices a clear function into shallow pieces.
 
 ## The arc (how the ideas build)
 
-- **The pipeline made quality enforceable** (Humble & Farley, *Continuous Delivery*) — the commit stage runs the fast checks on every change and *fails the build* on breach; a check that can't fail anything is advice, and advice loses to deadlines. The gate's location matters: fastest checks earliest (pre-commit hook), expensive ones (mutation) staged later.
-- **Static analysis scales what reviewers shouldn't spend attention on** (*Software Engineering at Google* ch. 20) — Google's Tricorder lesson: mechanical findings belong to tools wired into the workflow, with low false-positive tolerance (noisy gates get ignored, then disabled); human review time is reserved for what tools can't see (design, Theme 11).
-- **What to measure and why each earns its slot** — lint (mechanical consistency, settled once); cyclomatic complexity per function (branch-path count as a complexity proxy — crude but monotonic with cognitive load); function length (soft ceiling honoring Theme 03's depth caveat — length *alone* isn't the sin, so it warns rather than blocks at the margin); duplication (Beck's rule two, tool-detectable); dependency freshness/advisories (Theme 12's SCA floor).
-- **Coverage, demoted honestly** (Khorikov ch. 1; SE@G ch. 11) — low coverage proves under-testing; high coverage proves *nothing* (assert-free tests cover plenty). So: a floor, never a target; a drop in the diff is a signal, a rise is not a virtue. Mandating 100% is how you buy a suite that can't fail.
-- **Mutation is the oracle** (GOOS ch. 19) — seed behavior changes; count how many the suite kills. It's the direct measurement of Theme 09's pillar one (would anything fail?), and the answer to coverage's blind spot. Expensive → scheduled/staged, not per-commit.
-- **CRAP names the compounding risk** (Savoia & Evans) — Change Risk Anti-Patterns: complexity² scaled by untestedness. A simple untested function is fine; a complex tested one is fine; complex *and* untested is where changes go to die. The one metric in the set sourced outside the book canon, kept because it measures the interaction.
-- **Thresholds are policy, so they're versioned** (the Constitution) — numbers live in one reviewable place, apply to *changed* code first (don't brick the repo on legacy debt — Theme 04's boy-scout economics), and change by PR, not by mood. Ratchets beat amnesties: the floor only rises.
-- **The failure mode is worship** (Goodhart, applied) — when the number becomes the goal, the property decays: coverage targets breed assertion-free tests, length caps breed fragmented shallow helpers (Theme 03's tension, weaponized), complexity caps breed method-splitting that relocates branches without removing them. The gate reports; judgment interprets; the reading agents exist precisely because the floor is not the ceiling.
+- **The pipeline made quality enforceable** (Humble and Farley, *Continuous Delivery*): The commit stage runs the fast checks and fails the build on a breach. A check that cannot fail anything is advice, and advice loses to deadlines. This framework puts the fastest checks in the pre-commit hook and stages expensive ones, including mutation, later.
+- **Static analysis scales what reviewers should not spend attention on** (*Software Engineering at Google*, chapter 20): Tricorder's lesson is that a mechanical finding belongs in the workflow, and that a noisy check gets ignored and then turned off. False positives spend attention the team does not have. Human review stays on what a tool cannot see, which is design, the top of the code review guide's ladder.
+- **What to measure, and why each number earns its slot**: Lint settles mechanical consistency, and cyclomatic complexity is a crude branch-path proxy, not Ousterhout's whole account. Length only warns: the readable code guide says length alone is not the defect, and the close of APOSD chapter 9 in the local extract says that past a few dozen lines more splits add interfaces. Duplication is tool-visible but not safely "rule two," because Fowler puts it after revealing intention and Clean Code chapter 12 puts it second. Dependency freshness is the security review guide's supply-chain floor.
+- **Coverage, demoted honestly** (Khorikov chapter 1; *Software Engineering at Google* chapter 11): Low coverage shows under-testing, and high coverage shows nothing, because a test with no assertion still runs the lines. Use a floor, never a target. A drop in the diff is a signal, and a rise is not a virtue. Mandating 100 percent is how you buy a suite that cannot fail.
+- **Mutation is the oracle** (this gate's measurement, not a GOOS chapter): Change behavior on purpose and count how many of those changes the suite kills, which is the test quality guide's first pillar and the question coverage cannot answer. The GOOS note's chapter 19 is failure handling in the auction example, not this oracle. Beck's chapter 17 says statement coverage is only a start and records a Jester run, which is not a scoring manual. The check is expensive, so it is scheduled rather than run on every commit.
+- **CRAP names the compounding risk** (Savoia and Evans): Change Risk Anti-Patterns flags a method that is both complex and undertested, and the formula lives in the citations file rather than in a slogan about "complexity squared." A simple untested function is not the same finding as a complex untested one, and a complex function that is tested is not that finding either. It is the one metric in the set from outside the book canon, kept because it catches the interaction.
+- **Thresholds are policy, so they are versioned** (the Constitution): The numbers live in one reviewable place and change by pull request, not by mood. Apply the floor to changed code first, and report repo-wide breaches as debt, which is the boy-scout practice in Clean Code chapter 1 and the smells, refactoring, and legacy rescue guide. A ratchet beats an amnesty. The floor only rises.
+- **The failure mode is worship** (Goodhart, applied): *Software Engineering at Google* chapter 7 states the warning without Goodhart's name: once the number is the target, people optimize the number. Coverage targets breed assertion-free tests, length caps breed the shallow helpers the readable code guide warns about, and complexity caps breed splits that move branches without removing them. The gate reports and judgment interprets. The reading agents exist because the floor is not the ceiling.
 
 ## Key concepts & frameworks
 
-- **Agents opine, gates measure** — the framework's division of labor.
-- **Commit-stage discipline** (CD) — fast checks gate every change; a non-blocking check is decoration.
-- **The metric set** — lint · cyclomatic complexity · function length · duplication · coverage floor · mutation score · CRAP; each measuring a distinct failure mode.
-- **Coverage as negative indicator** — floor, not target; the perverse-incentive warning.
-- **Mutation score** — the only direct measure of a suite's ability to fail.
-- **CRAP** — complexity × undertestedness; the interaction term.
-- **Versioned thresholds + ratchets** — policy as code, changed-code-first, floor only rises.
-- **Goodhart's law** — every proxy decays under optimization; gates are floors, not definitions of good.
+- **Agents opine, gates measure.** That is the framework's division of labor.
+- **Commit-stage discipline** (*Continuous Delivery*). Fast checks gate every change. A check that cannot fail the build is decoration.
+- **The metric set.** Lint, cyclomatic complexity, function length, duplication, a coverage floor, a mutation score, and CRAP. Each one is aimed at a different failure.
+- **Coverage as a negative indicator.** A floor, not a target, with a warning about the perverse incentive.
+- **Mutation score.** The gate's direct measure of whether the suite can fail when behavior changes. Not GOOS chapter 19.
+- **CRAP.** Complexity together with undertestedness. The interaction term. The formula is in the citations file.
+- **Versioned thresholds and ratchets.** Policy as code, changed code first, and a floor that only rises.
+- **Goodhart's law.** Every proxy decays when people optimize it. Gates are floors, not definitions of good.
 
 ## The sources
 
-- ★ [**Continuous Delivery** — Humble & Farley](../../../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — the pipeline as enforcement; commit-stage gates.
-- [**Software Engineering at Google** — Winters et al.](../../../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — ch. 11 coverage culture; ch. 20 static analysis that developers don't ignore.
-- [**GOOS** — Freeman & Pryce](../../../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — ch. 19: test quality beyond coverage.
-- [**Unit Testing** — Khorikov](../../../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md) — ch. 1: the coverage-as-target trap.
-- [**A Philosophy of Software Design** — Ousterhout](../../../Books/Canon/06-A-Philosophy-of-Software-Design.md) + [**Clean Code** — Martin](../../../Books/Canon/01-Clean-Code.md) — what the complexity/length numbers are proxies *for*.
-- **CRAP** — Savoia & Evans (2007); citation in [`Originals/Citations/Articles.md`](../../../Originals/Citations/Articles.md).
+- ★ [**Continuous Delivery** (Humble & Farley)](../../../Books/Engineering-Culture-Process/19-Continuous-Delivery.md). The pipeline as enforcement, and the commit-stage gate.
+- [**Software Engineering at Google** (Winters et al.)](../../../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md). Chapter 11 on coverage culture. Chapter 20 on static analysis that developers do not ignore. Chapter 7 on metrics that become targets.
+- [**GOOS** (Freeman & Pryce)](../../../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md). Chapter 20: a hard-to-write test is a design problem. Chapter 24: brittleness from saying more than the caller needs. Chapter 19 in this note is failure handling in the example, not mutation.
+- [**Test-Driven Development: By Example** (Beck)](../../../Books/Testing/14-Test-Driven-Development-By-Example.md). Chapter 17 says statement coverage is only a start and records a Jester run. That is not the gate's scoring manual.
+- [**Unit Testing** (Khorikov)](../../../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md). Chapter 1: the coverage-as-target trap.
+- [**A Philosophy of Software Design** (Ousterhout)](../../../Books/Canon/06-A-Philosophy-of-Software-Design.md) and [**Clean Code** (Martin)](../../../Books/Canon/01-Clean-Code.md). What the complexity and length numbers are proxies for. The local APOSD file is a 20-page extract. The length argument cited here is the close of chapter 9, which that extract does contain. It does not contain chapter 19.
+- **CRAP** (Savoia & Evans, 2007). Citation in [`Originals/Citations/Articles.md`](../../../Originals/Citations/Articles.md).
 
 ## What the skill encodes (operational checklist)
 
@@ -43,11 +44,11 @@ The framework's division of labor is deliberate: **agents opine, gates measure**
 - [ ] Thresholds read from the versioned source (Constitution/config), never improvised per run.
 - [ ] Changed code held to the floor first; repo-wide breaches reported as debt inventory, not diff blockers.
 - [ ] Coverage reported as floor-compliance and delta only; never praised as a positive score.
-- [ ] Mutation survivors on critical paths listed by name — each is an untested behavior wearing a covered line.
-- [ ] CRAP-flagged functions get the pairing prescription: reduce complexity or add characterization tests (Theme 04) before change.
-- [ ] Tool absence/failure stated explicitly (same honesty rule as Theme 12) — a gate that didn't run is not a gate that passed.
+- [ ] Mutation survivors on critical paths listed by name. Each is an untested behavior wearing a covered line.
+- [ ] CRAP-flagged functions get the pairing prescription: reduce complexity or add characterization tests (the smells, refactoring, and legacy rescue guide) before change.
+- [ ] Tool absence/failure stated explicitly (same honesty rule as the security review guide). A gate that didn't run is not a gate that passed.
 - [ ] Metric-gaming patterns (assertion-free tests, branch-relocating splits) escalated to the reading agents as findings.
 
 ## Connects to
 
-[Test Quality](test-quality.md) (the pillars these numbers approximate) · [Code Review](code-review.md) (gates free the human ladder's lower rungs) · [Delivery](../../systems-design/delivery.md) (the pipeline stages where each gate runs) · [Readable Code](../../code-quality/readable-code.md) (the judgment the length/complexity proxies must not replace).
+[Test Quality](test-quality.md) (the pillars these numbers approximate) · [Code Review](code-review.md) (gates free the human ladder's lower rungs) · [Delivery](../../systems-design/delivery.md) (the pipeline stages where each gate runs) · [Readable Code](../../code-quality/readable-code.md) (the judgment the length and complexity proxies must not replace).
