@@ -1,6 +1,6 @@
-# 06 — Domain-Driven Design & Conway's Law
+# Domain-Driven Design & Conway's Law
 
-> **Tier 3 · Design at scale.** Where boundaries should *mean* something: model the business in its own language, split the system where the language splits, and expect the org chart to ship itself. **Skill:** [`skills/architecture.md`](../../skills/architecture.md) (DDD patterns + Conway sections) · agent `mithril-architecture`.
+> **Systems design.** Where boundaries should *mean* something: model the business in its own language, split the system where the language splits, and expect the org chart to ship itself. **Skill:** [`skills/architecture.md`](../../../skills/architecture.md) (DDD patterns + Conway sections) · agent `mithril-architecture`.
 
 ## The idea in one paragraph
 
@@ -30,10 +30,10 @@ Theme 05 says dependencies must point inward; this theme says what they point *a
 
 ## The sources
 
-- ★ [**Domain-Driven Design** — Evans](../Books/Domain-Systems-Design/10-Domain-Driven-Design.md) — the whole arc: language, building blocks, contexts, distillation.
-- [**Team Topologies** — Skelton & Pais](../Books/Engineering-Culture-Process/26-Team-Topologies.md) — the four team types, interaction modes, cognitive load, and the Inverse Conway Maneuver. (Conway's 1968 paper is the root; Team Topologies is this library's carrier for it.)
-- [**Patterns of Enterprise Application Architecture** — Fowler](../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — ch. 2 domain-logic patterns: when a full Domain Model earns its cost vs. a Transaction Script (the honest low end).
-- [**Clean Architecture** — Martin](../Books/Clean-Architecture-Trilogy/08-Clean-Architecture.md) — the Dependency Rule the domain model sits at the center of.
+- ★ [**Domain-Driven Design** — Evans](../../Books/Domain-Systems-Design/10-Domain-Driven-Design.md) — the whole arc: language, building blocks, contexts, distillation.
+- [**Team Topologies** — Skelton & Pais](../../Books/Engineering-Culture-Process/26-Team-Topologies.md) — the four team types, interaction modes, cognitive load, and the Inverse Conway Maneuver. (Conway's 1968 paper is the root; Team Topologies is this library's carrier for it.)
+- [**Patterns of Enterprise Application Architecture** — Fowler](../../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — ch. 2 domain-logic patterns: when a full Domain Model earns its cost vs. a Transaction Script (the honest low end).
+- [**Clean Architecture** — Martin](../../Books/Clean-Architecture-Trilogy/08-Clean-Architecture.md) — the Dependency Rule the domain model sits at the center of.
 
 ## What the skill encodes (operational checklist)
 
@@ -47,4 +47,4 @@ Theme 05 says dependencies must point inward; this theme says what they point *a
 
 ## Connects to
 
-[05 — Architecture](05-Architecture-Dependencies-and-Boundaries.md) (the mechanics these boundaries run on) · [10 — Specification by Example](10-Specification-by-Example.md) (specs written in the ubiquitous language) · [15 — Distributed Systems](15-Distributed-Systems.md) (service boundaries = bounded contexts, or a distributed monolith results) · [16 — Persistence](16-Persistence.md) (repositories and aggregate-shaped transactions at the data layer).
+[Architecture](architecture-boundaries-and-resilience.md) (the mechanics these boundaries run on) · [Specification by Example](../other/verification/specification-by-example.md) (specs written in the ubiquitous language) · [Distributed Systems](distributed-systems.md) (service boundaries = bounded contexts, or a distributed monolith results) · [Persistence](persistence.md) (repositories and aggregate-shaped transactions at the data layer).

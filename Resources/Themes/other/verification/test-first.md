@@ -1,6 +1,6 @@
-# 08 — Test-First: TDD as Design
+# Test-First: TDD as Design
 
-> **Tier 4 · Verification.** The red-green-refactor discipline, the outside-in school that grows architecture from acceptance tests, and the honest account of the classical-vs-London split. Tests as a *design pressure*, not just a safety net. **Skill:** [`skills/test-quality.md`](../../skills/test-quality.md) (TDD indicators) · agent `mithril-test-quality`.
+> **Other · Verification.** The red-green-refactor discipline, the outside-in school that grows architecture from acceptance tests, and the honest account of the classical-vs-London split. Tests as a *design pressure*, not just a safety net. **Skill:** [`skills/test-quality.md`](../../../../skills/test-quality.md) (TDD indicators) · agent `mithril-test-quality`.
 
 ## The idea in one paragraph
 
@@ -16,7 +16,7 @@ Test-driven development is a design practice that happens to produce tests. Beck
 - **Listen to the tests** (GOOS ch. 18 — the organizing principle) — hard-to-test is design feedback, never a testing problem: an object needing ten dependencies is too coupled; needing to expose internals to assert means missing an observable outcome; a bloated setup means a missing abstraction. The response is always to fix the design, not to reach for a more powerful mocking tool.
 - **The two schools, named honestly** (Khorikov ch. 2; Fowler) — **classical/Detroit**: the unit is a *behavior*; use real collaborators; isolate tests from each other; verify state. **London/mockist**: the unit is a *class*; mock all collaborators; verify interactions. London localizes failures beautifully but couples tests to implementation structure — the refactoring-brittleness Theme 09 measures. This framework's default is classical, with GOOS-style role mocks reserved for genuine boundaries.
 - **The caveats that keep it honest** (Ousterhout, APOSD ch. 19; Fowler, *Is Design Dead?*) — TDD executed tactically (test-pass myopia, no refactor step) accretes complexity like any other tactical programming; emergent design still requires design judgment applied *continuously* (Fowler's answer to "is design dead?" is no — it moved into the refactor step). The refactor third of the loop is where Themes 03 and 04 live; skip it and TDD becomes a test-generation ritual. "Is Design Dead?" treats the safety of tests as what makes the rest of XP affordable. That is a claim about design cost.
-- **Three instruments** ([QuickCheck note](../Papers/09-QuickCheck.md)) — an example, a property, and a proof obligation stay apart. Beck's Smalltalk column starts from a fixture and checks one `should:` prediction; it does not state red-green-refactor. QuickCheck section 2 tries generated arguments and prints them. Hoare's `P {Q} R`, with his termination reservation, and Meyer's contract, which does not by itself guarantee reliability, are proof obligations. Dijkstra's EWD 340 remark — testing can show the presence of bugs and is inadequate for showing their absence — is why a green suite is not a proof of absence. It does not answer, and is not answered by, the design-cost claim above.
+- **Three instruments** ([QuickCheck note](../../../Papers/09-QuickCheck.md)) — an example, a property, and a proof obligation stay apart. Beck's Smalltalk column starts from a fixture and checks one `should:` prediction; it does not state red-green-refactor. QuickCheck section 2 tries generated arguments and prints them. Hoare's `P {Q} R`, with his termination reservation, and Meyer's contract, which does not by itself guarantee reliability, are proof obligations. Dijkstra's EWD 340 remark — testing can show the presence of bugs and is inadequate for showing their absence — is why a green suite is not a proof of absence. It does not answer, and is not answered by, the design-cost claim above.
 
 ## Tensions worth keeping
 
@@ -25,14 +25,14 @@ Test-driven development is a design practice that happens to produce tests. Beck
 
 ## The sources
 
-- ★ [**Test-Driven Development: By Example** — Beck](../Books/Testing/14-Test-Driven-Development-By-Example.md) — the loop, baby steps, the two classic worked examples.
-- [**Agile Software Development** — Martin](../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — XP as the surrounding system, programmer vs. acceptance tests, and the bowling-calculator programming episode.
-- ★ [**Growing Object-Oriented Software, Guided by Tests** — Freeman & Pryce](../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — outside-in, walking skeleton, mock roles, and ch. 18's listen-to-the-tests.
-- [**Unit Testing: Principles, Practices, and Patterns** — Khorikov](../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md) — ch. 2: the schools, adjudicated.
-- [**The Three Laws of TDD** — Martin](../Articles/Robert-Martin/04-The-Three-Laws-of-TDD.md) and [**Test Driven Development** — Martin](../Articles/Robert-Martin/03-Test-Driven-Development.md) — the loop as professional discipline.
-- [**Mocks Aren't Stubs** — Fowler](../Articles/Martin-Fowler/13-Mocks-Arent-Stubs.md) — the taxonomy and the classical/mockist framing.
-- [**Is Design Dead?** — Fowler](../Articles/Martin-Fowler/04-Is-Design-Dead.md) — where design lives in an evolutionary process. The safety claim is about design cost.
-- [**QuickCheck** — Claessen & Hughes](../Papers/09-QuickCheck.md) — the property, and the paragraph that keeps the example and the proof obligation beside it. Listed. Skill integration follows.
+- ★ [**Test-Driven Development: By Example** — Beck](../../../Books/Testing/14-Test-Driven-Development-By-Example.md) — the loop, baby steps, the two classic worked examples.
+- [**Agile Software Development** — Martin](../../../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — XP as the surrounding system, programmer vs. acceptance tests, and the bowling-calculator programming episode.
+- ★ [**Growing Object-Oriented Software, Guided by Tests** — Freeman & Pryce](../../../Books/Testing/15-Growing-Object-Oriented-Software-Guided-by-Tests.md) — outside-in, walking skeleton, mock roles, and ch. 18's listen-to-the-tests.
+- [**Unit Testing: Principles, Practices, and Patterns** — Khorikov](../../../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md) — ch. 2: the schools, adjudicated.
+- [**The Three Laws of TDD** — Martin](../../../Articles/Robert-Martin/04-The-Three-Laws-of-TDD.md) and [**Test Driven Development** — Martin](../../../Articles/Robert-Martin/03-Test-Driven-Development.md) — the loop as professional discipline.
+- [**Mocks Aren't Stubs** — Fowler](../../../Articles/Martin-Fowler/13-Mocks-Arent-Stubs.md) — the taxonomy and the classical/mockist framing.
+- [**Is Design Dead?** — Fowler](../../../Articles/Martin-Fowler/04-Is-Design-Dead.md) — where design lives in an evolutionary process. The safety claim is about design cost.
+- [**QuickCheck** — Claessen & Hughes](../../../Papers/09-QuickCheck.md) — the property, and the paragraph that keeps the example and the proof obligation beside it. Listed. Skill integration follows.
 
 ## What the skill encodes (operational checklist)
 
@@ -45,4 +45,4 @@ Test-driven development is a design practice that happens to produce tests. Beck
 
 ## Connects to
 
-[04 — Smells, Refactoring & Legacy Rescue](04-Smells-Refactoring-and-Legacy-Rescue.md) (the refactor third of the loop) · [09 — Test Quality](09-Test-Quality.md) (what the tests the loop produces must look like) · [10 — Specification by Example](10-Specification-by-Example.md) (the acceptance test that starts the outside-in descent) · [14 — Delivery](14-Delivery.md) (the walking skeleton becomes the pipeline's first citizen).
+[Smells, Refactoring & Legacy Rescue](../../code-quality/smells-refactoring-and-legacy.md) (the refactor third of the loop) · [Test Quality](test-quality.md) (what the tests the loop produces must look like) · [Specification by Example](specification-by-example.md) (the acceptance test that starts the outside-in descent) · [Delivery](../../systems-design/delivery.md) (the walking skeleton becomes the pipeline's first citizen).

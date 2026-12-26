@@ -46,6 +46,6 @@ The 2000 limits belong in the same review. A property with a precondition that d
 
 ## Pairs with
 
-- Theme [09 — Test quality](../Themes/09-Test-Quality.md) — properties as a kind of oracle beside example tests.
+- Theme [Test quality](../Themes/other/verification/test-quality.md) — properties as a kind of oracle beside example tests.
 - [xUnit Test Patterns](../Books/Testing/17-xUnit-Test-Patterns.md) and [Khorikov](../Books/Testing/27-Unit-Testing-Principles-Practices-Patterns.md) — example tests, smells, and the four pillars. QuickCheck does not replace them for a behavior that is one scenario.
 - The Pragmatic Programmer's later property-based testing chapter points at this lineage. The chapter is not this paper, and it describes shrinking that the 2000 paper does not specify.

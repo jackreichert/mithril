@@ -1,6 +1,6 @@
-# 02 — The Professional's Discipline
+# The Professional's Discipline
 
-> **Tier 1 · Foundations.** Before construction technique: how a professional plans, commits, estimates, and validates — the checks that happen *around* the code. **Skill:** none at review time (the process agent was retired: a diff carries little evidence of planning). Failure-edge coverage lives in [`skills/test-quality.md`](../../skills/test-quality.md).
+> **Other · Practice.** Before construction technique: how a professional plans, commits, estimates, and validates — the checks that happen *around* the code. **Skill:** none at review time (the process agent was retired: a diff carries little evidence of planning). Failure-edge coverage lives in [`skills/test-quality.md`](../../../../skills/test-quality.md).
 
 ## The idea in one paragraph
 
@@ -30,13 +30,13 @@ Most catastrophic software failures are process failures wearing a technical cos
 
 ## The sources
 
-- ★ [**The Clean Coder** — Martin](../Books/Clean-Architecture-Trilogy/09-The-Clean-Coder.md) — commitment discipline, acceptance criteria, estimation, pressure.
-- [**Code Complete** — McConnell](../Books/Canon/02-Code-Complete.md) — ch. 3 prerequisites; ch. 5 design in construction; ch. 8 defensive programming; ch. 25–26 tuning as validation.
-- [**The Pragmatic Programmer** — Hunt & Thomas](../Books/Canon/03-The-Pragmatic-Programmer.md) — tracer bullets, pragmatic paranoia, Design by Contract, decoupling.
-- [**The Mythical Man-Month** — Brooks](../Books/Engineering-Culture-Process/20-The-Mythical-Man-Month.md) — Brooks's Law, Babel, essence vs. accident.
-- [**A Philosophy of Software Design** — Ousterhout](../Books/Canon/06-A-Philosophy-of-Software-Design.md) — ch. 11 Design It Twice; ch. 3 strategic vs. tactical.
-- [**Painless Software Schedules** — Spolsky](../Articles/Joel-Spolsky/03-Painless-Software-Schedules.md) — evidence-based estimation. (Environment sanity check: [The Joel Test](../Articles/Joel-Spolsky/01-The-Joel-Test.md).)
-- [**Agile Software Development** — Martin](../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — ch. 2 XP as an integrated feedback system; ch. 3 measured-velocity planning; ch. 4 acceptance tests as story completion.
+- ★ [**The Clean Coder** — Martin](../../../Books/Clean-Architecture-Trilogy/09-The-Clean-Coder.md) — commitment discipline, acceptance criteria, estimation, pressure.
+- [**Code Complete** — McConnell](../../../Books/Canon/02-Code-Complete.md) — ch. 3 prerequisites; ch. 5 design in construction; ch. 8 defensive programming; ch. 25–26 tuning as validation.
+- [**The Pragmatic Programmer** — Hunt & Thomas](../../../Books/Canon/03-The-Pragmatic-Programmer.md) — tracer bullets, pragmatic paranoia, Design by Contract, decoupling.
+- [**The Mythical Man-Month** — Brooks](../../../Books/Engineering-Culture-Process/20-The-Mythical-Man-Month.md) — Brooks's Law, Babel, essence vs. accident.
+- [**A Philosophy of Software Design** — Ousterhout](../../../Books/Canon/06-A-Philosophy-of-Software-Design.md) — ch. 11 Design It Twice; ch. 3 strategic vs. tactical.
+- [**Painless Software Schedules** — Spolsky](../../../Articles/Joel-Spolsky/03-Painless-Software-Schedules.md) — evidence-based estimation. (Environment sanity check: [The Joel Test](../../../Articles/Joel-Spolsky/01-The-Joel-Test.md).)
+- [**Agile Software Development** — Martin](../../../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — ch. 2 XP as an integrated feedback system; ch. 3 measured-velocity planning; ch. 4 acceptance tests as story completion.
 
 ## What the skill encodes (operational checklist)
 
@@ -51,4 +51,4 @@ Most catastrophic software failures are process failures wearing a technical cos
 
 ## Connects to
 
-[01 — Complexity & Deep Modules](01-Complexity-and-Deep-Modules.md) (strategic vs. tactical is this theme's daily decision) · [10 — Specification by Example](10-Specification-by-Example.md) (acceptance criteria as the post-validation oracle) · [11 — Code Review](11-Code-Review.md) (the reviewer audits what pre-flight should have produced) · [14 — Delivery](14-Delivery.md) (the walking skeleton is the tracer bullet, industrialized).
+[Complexity & Deep Modules](../../code-quality/complexity-and-deep-modules.md) (strategic vs. tactical is this theme's daily decision) · [Specification by Example](../verification/specification-by-example.md) (acceptance criteria as the post-validation oracle) · [Code Review](../verification/code-review.md) (the reviewer audits what pre-flight should have produced) · [Delivery](../../systems-design/delivery.md) (the walking skeleton is the tracer bullet, industrialized).

@@ -1,6 +1,6 @@
-# 11 — Code Review: The Human Gate
+# Code Review: The Human Gate
 
-> **Tier 4 · Verification.** The discipline of judging a change — what to look at first, what standard to hold it to, and the author's half of the bargain. The theme behind the framework's own reviewing conduct. **Skill:** [`skills/review.md`](../../skills/review.md) · agent `mithril-review`.
+> **Other · Verification.** The discipline of judging a change — what to look at first, what standard to hold it to, and the author's half of the bargain. The theme behind the framework's own reviewing conduct. **Skill:** [`skills/review.md`](../../../../skills/review.md) · agent `mithril-review`.
 
 ## The idea in one paragraph
 
@@ -36,14 +36,14 @@ Two studies sit under the doctrine, and they do not agree on what review is for.
 
 ## The sources
 
-- ★ [**Code Review Developer Guide** — Google](../Articles/Google-Engineering/01-Code-Review-Developer-Guide.md) — the umbrella doctrine (and the net-positive standard).
-- ★ [**What to Look For in a Code Review** — Google](../Articles/Google-Engineering/02-What-to-Look-For-in-a-Code-Review.md) — the priority ladder, dimension by dimension.
-- [**The CL Author's Guide** — Google](../Articles/Google-Engineering/03-The-CL-Authors-Guide.md) — small CLs, descriptions, the author's half.
-- [**Software Engineering at Google** — Winters et al.](../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — review as culture and knowledge-sharing at scale.
-- [**The Clean Coder** — Martin](../Books/Clean-Architecture-Trilogy/09-The-Clean-Coder.md) — the professional posture the reviewer and author both owe the work.
-- [**Expectations, Outcomes, and Challenges of Modern Code Review** — Bacchelli & Bird](../Papers/05-Expectations-Outcomes-and-Challenges-of-Modern-Code-Review.md) — understanding the change is the bottleneck. The paper does not measure reviewers who execute the change.
-- [**Modern Code Review at Google** — Sadowski et al.](../Papers/18-Modern-Code-Review-A-Case-Study-at-Google.md) — understandability as the origin, ownership and readability as the gates, median 24 lines and one reviewer. The skill encodes the design-contract guard. Ownership, readability, and the median stay unencoded.
-- [**Making Wrong Code Look Wrong** — Spolsky](../Articles/Joel-Spolsky/05-Making-Wrong-Code-Look-Wrong.md) — a naming convention that makes one bug class visible on the line. The naming clause lives in code-quality. This review skill does not apply it.
+- ★ [**Code Review Developer Guide** — Google](../../../Articles/Google-Engineering/01-Code-Review-Developer-Guide.md) — the umbrella doctrine (and the net-positive standard).
+- ★ [**What to Look For in a Code Review** — Google](../../../Articles/Google-Engineering/02-What-to-Look-For-in-a-Code-Review.md) — the priority ladder, dimension by dimension.
+- [**The CL Author's Guide** — Google](../../../Articles/Google-Engineering/03-The-CL-Authors-Guide.md) — small CLs, descriptions, the author's half.
+- [**Software Engineering at Google** — Winters et al.](../../../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — review as culture and knowledge-sharing at scale.
+- [**The Clean Coder** — Martin](../../../Books/Clean-Architecture-Trilogy/09-The-Clean-Coder.md) — the professional posture the reviewer and author both owe the work.
+- [**Expectations, Outcomes, and Challenges of Modern Code Review** — Bacchelli & Bird](../../../Papers/05-Expectations-Outcomes-and-Challenges-of-Modern-Code-Review.md) — understanding the change is the bottleneck. The paper does not measure reviewers who execute the change.
+- [**Modern Code Review at Google** — Sadowski et al.](../../../Papers/18-Modern-Code-Review-A-Case-Study-at-Google.md) — understandability as the origin, ownership and readability as the gates, median 24 lines and one reviewer. The skill encodes the design-contract guard. Ownership, readability, and the median stay unencoded.
+- [**Making Wrong Code Look Wrong** — Spolsky](../../../Articles/Joel-Spolsky/05-Making-Wrong-Code-Look-Wrong.md) — a naming convention that makes one bug class visible on the line. The naming clause lives in code-quality. This review skill does not apply it.
 
 ## What the skill encodes (operational checklist)
 
@@ -60,4 +60,4 @@ Two studies sit under the doctrine, and they do not agree on what review is for.
 
 ## Connects to
 
-[02 — The Professional's Discipline](02-The-Professionals-Discipline.md) (review audits what pre-flight should have produced) · [03 — Readable Code](03-Readable-Code.md) + [05 — Architecture](05-Architecture-Dependencies-and-Boundaries.md) (the substance behind the ladder's top rungs) · [13 — Gates & Metrics](13-Gates-and-Metrics.md) (everything mechanical is delegated there, keeping humans on judgment) · [04 — Smells, Refactoring & Legacy Rescue](04-Smells-Refactoring-and-Legacy-Rescue.md) (the two-hats rule, enforced at the PR).
+[The Professional's Discipline](../practice/professionals-discipline.md) (review audits what pre-flight should have produced) · [Readable Code](../../code-quality/readable-code.md) + [Architecture](../../systems-design/architecture-boundaries-and-resilience.md) (the substance behind the ladder's top rungs) · [Gates & Metrics](gates-and-metrics.md) (everything mechanical is delegated there, keeping humans on judgment) · [Smells, Refactoring & Legacy Rescue](../../code-quality/smells-refactoring-and-legacy.md) (the two-hats rule, enforced at the PR).

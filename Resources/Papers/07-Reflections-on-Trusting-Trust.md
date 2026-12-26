@@ -34,4 +34,4 @@ The lecture is three pages and a thought experiment grounded in a real compiler.
 
 - [Software supply chain security](../Standards/08-Supply-Chain-Security.md) — provenance, pinned builds, signed artifacts.
 - [OWASP Top 10](../Standards/01-OWASP-Top-10.md) A08 — integrity failures, including the build.
-- Theme [12 — Security](../Themes/12-Security-Review.md) and Theme [14 — Delivery](../Themes/14-Delivery.md).
+- Theme [Security](../Themes/other/security/security-review.md) and Theme [Delivery](../Themes/systems-design/delivery.md).

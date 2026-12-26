@@ -1,6 +1,6 @@
-# 16 — Persistence: The Data Layer
+# Persistence: The Data Layer
 
-> **Tier 5 · Systems in production.** The pattern catalog between domain and database: which domain-logic style to build on, how objects and rows map without lying to each other, where transactions begin and end, and the resource discipline underneath it all. **Skill:** [`skills/persistence.md`](../../skills/persistence.md) · agent `mithril-persistence` (lifecycle tracing: `mithril-flow`).
+> **Systems design.** The pattern catalog between domain and database: which domain-logic style to build on, how objects and rows map without lying to each other, where transactions begin and end, and the resource discipline underneath it all. **Skill:** [`skills/persistence.md`](../../../skills/persistence.md) · agent `mithril-persistence` (lifecycle tracing: `mithril-flow`).
 
 ## The idea in one paragraph
 
@@ -31,12 +31,12 @@ Most "ORM problems" are pattern mismatches: a team picks a mapping technology be
 
 ## The sources
 
-- ★ [**Patterns of Enterprise Application Architecture** — Fowler](../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — chs. 2–3, 5, 10–11 + offline concurrency and inheritance mapping (STI/CTI/concrete-table): the catalog this theme walks.
-- [**Designing Data-Intensive Applications** — Kleppmann](../Books/Domain-Systems-Design/12-Designing-Data-Intensive-Applications.md) — chs. 2–3, 7: data models, storage engines, what transactions really guarantee.
-- [**Domain-Driven Design** — Evans](../Books/Domain-Systems-Design/10-Domain-Driven-Design.md) — repositories and aggregate-shaped consistency.
-- [**Effective Java** — Bloch](../Books/Language-Specific/22-Effective-Java.md) — items 7–9: resource lifecycle discipline.
-- [**Continuous Delivery** — Humble & Farley](../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — ch. 12: managing data (expand–contract).
-- [**Refactoring Databases** — Ambler & Sadalage](../Books/Canon/47-Refactoring-Databases.md) — which schema moves preserve behavior, and the transition window when the database is shared.
+- ★ [**Patterns of Enterprise Application Architecture** — Fowler](../../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — chs. 2–3, 5, 10–11 + offline concurrency and inheritance mapping (STI/CTI/concrete-table): the catalog this theme walks.
+- [**Designing Data-Intensive Applications** — Kleppmann](../../Books/Domain-Systems-Design/12-Designing-Data-Intensive-Applications.md) — chs. 2–3, 7: data models, storage engines, what transactions really guarantee.
+- [**Domain-Driven Design** — Evans](../../Books/Domain-Systems-Design/10-Domain-Driven-Design.md) — repositories and aggregate-shaped consistency.
+- [**Effective Java** — Bloch](../../Books/Language-Specific/22-Effective-Java.md) — items 7–9: resource lifecycle discipline.
+- [**Continuous Delivery** — Humble & Farley](../../Books/Engineering-Culture-Process/19-Continuous-Delivery.md) — ch. 12: managing data (expand–contract).
+- [**Refactoring Databases** — Ambler & Sadalage](../../Books/Canon/47-Refactoring-Databases.md) — which schema moves preserve behavior, and the transition window when the database is shared.
 
 ## What the skill encodes (operational checklist)
 
@@ -51,4 +51,4 @@ Most "ORM problems" are pattern mismatches: a team picks a mapping technology be
 
 ## Connects to
 
-[06 — DDD & Conway's Law](06-Domain-Driven-Design-and-Conways-Law.md) (aggregates and repositories are the domain half of this contract) · [15 — Distributed Systems](15-Distributed-Systems.md) (what happens to these guarantees across partitions) · [14 — Delivery](14-Delivery.md) (expand–contract as the schema's release process) · [05 — Architecture](05-Architecture-Dependencies-and-Boundaries.md) (the data source layer, kept in its layer).
+[DDD & Conway's Law](domain-and-conway.md) (aggregates and repositories are the domain half of this contract) · [Distributed Systems](distributed-systems.md) (what happens to these guarantees across partitions) · [Delivery](delivery.md) (expand–contract as the schema's release process) · [Architecture](architecture-boundaries-and-resilience.md) (the data source layer, kept in its layer).

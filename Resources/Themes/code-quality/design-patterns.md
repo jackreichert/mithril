@@ -1,6 +1,6 @@
-# 07 — Design Patterns, with Restraint
+# Design Patterns, with Restraint
 
-> **Tier 3 · Design at scale.** The GoF catalog as shared vocabulary and smell-triggered toolset — plus the modern refinements and the explicit counterweight against using patterns as a substitute for thought. **Skill:** pattern misuse is checked by [`skills/code-quality.md`](../../skills/code-quality.md) · agent `mithril-code-quality` (the standalone patterns agent was retired).
+> **Code quality.** The GoF catalog as shared vocabulary and smell-triggered toolset — plus the modern refinements and the explicit counterweight against using patterns as a substitute for thought. **Skill:** pattern misuse is checked by [`skills/code-quality.md`](../../../skills/code-quality.md) · agent `mithril-code-quality` (the standalone patterns agent was retired).
 
 ## The idea in one paragraph
 
@@ -23,13 +23,13 @@ Design patterns earn their place twice: as **vocabulary** (saying "this is a Str
 
 ## The sources
 
-- ★ [**Design Patterns** — Gamma, Helm, Johnson, Vlissides](../Books/Canon/04-Design-Patterns-GoF.md) — the catalog and, more importantly, the two meta-principles.
-- [**Head First Design Patterns** — Freeman & Robson](../Books/Engineering-Culture-Process/21-Head-First-Design-Patterns.md) — the forces made memorable; compound patterns (MVC decomposed).
-- [**Effective Java** — Bloch](../Books/Language-Specific/22-Effective-Java.md) — items 17–18 and the modern mechanics; patterns absorbed by the language.
-- [**A Philosophy of Software Design** — Ousterhout](../Books/Canon/06-A-Philosophy-of-Software-Design.md) — ch. 19: the over-patterning counterweight.
-- [**Refactoring** — Fowler](../Books/Canon/05-Refactoring.md) — patterns as refactoring destinations (Replace Conditional with Polymorphism et al.).
-- [**Agile Software Development** — Martin](../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — worked case studies in which patterns emerge from tests, refactoring, and observed variation; with modern cautions around Singleton, transparent Proxy, and inheritance-heavy Template Method.
-- [**Patterns of Enterprise Application Architecture** — Fowler](../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — the web-presentation compound family.
+- ★ [**Design Patterns** — Gamma, Helm, Johnson, Vlissides](../../Books/Canon/04-Design-Patterns-GoF.md) — the catalog and, more importantly, the two meta-principles.
+- [**Head First Design Patterns** — Freeman & Robson](../../Books/Engineering-Culture-Process/21-Head-First-Design-Patterns.md) — the forces made memorable; compound patterns (MVC decomposed).
+- [**Effective Java** — Bloch](../../Books/Language-Specific/22-Effective-Java.md) — items 17–18 and the modern mechanics; patterns absorbed by the language.
+- [**A Philosophy of Software Design** — Ousterhout](../../Books/Canon/06-A-Philosophy-of-Software-Design.md) — ch. 19: the over-patterning counterweight.
+- [**Refactoring** — Fowler](../../Books/Canon/05-Refactoring.md) — patterns as refactoring destinations (Replace Conditional with Polymorphism et al.).
+- [**Agile Software Development** — Martin](../../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — worked case studies in which patterns emerge from tests, refactoring, and observed variation; with modern cautions around Singleton, transparent Proxy, and inheritance-heavy Template Method.
+- [**Patterns of Enterprise Application Architecture** — Fowler](../../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — the web-presentation compound family.
 
 ## What the skill encodes (operational checklist)
 
@@ -44,4 +44,4 @@ Design patterns earn their place twice: as **vocabulary** (saying "this is a Str
 
 ## Connects to
 
-[01 — Complexity & Deep Modules](01-Complexity-and-Deep-Modules.md) (a needless pattern is a shallow module) · [03 — Readable Code](03-Readable-Code.md) (pattern names are the biggest names in the codebase — they must be honest) · [04 — Smells, Refactoring & Legacy Rescue](04-Smells-Refactoring-and-Legacy-Rescue.md) (the moves that carry code *to* a pattern) · [05 — Architecture](05-Architecture-Dependencies-and-Boundaries.md) (Adapter/Facade at the boundary scale; DIP is program-to-interface writ large).
+[Complexity & Deep Modules](complexity-and-deep-modules.md) (a needless pattern is a shallow module) · [Readable Code](readable-code.md) (pattern names are the biggest names in the codebase — they must be honest) · [Smells, Refactoring & Legacy Rescue](smells-refactoring-and-legacy.md) (the moves that carry code *to* a pattern) · [Architecture](../systems-design/architecture-boundaries-and-resilience.md) (Adapter/Facade at the boundary scale; DIP is program-to-interface writ large).

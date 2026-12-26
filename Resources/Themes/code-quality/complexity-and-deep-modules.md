@@ -1,6 +1,6 @@
-# 01 — Complexity & Deep Modules
+# Complexity & Deep Modules
 
-> **Tier 1 · Foundations.** The axiom the whole framework derives from: complexity is the only real enemy, and information hiding is the primary weapon. Every later theme is a complexity-management strategy in disguise. **Skills:** [`skills/code-quality.md`](../../skills/code-quality.md) · [`skills/architecture.md`](../../skills/architecture.md).
+> **Code quality.** The axiom the whole framework derives from: complexity is the only real enemy, and information hiding is the primary weapon. Every later theme is a complexity-management strategy in disguise. **Skills:** [`skills/code-quality.md`](../../../skills/code-quality.md) · [`skills/architecture.md`](../../../skills/architecture.md).
 
 ## The idea in one paragraph
 
@@ -33,14 +33,14 @@ Software has exactly one structural enemy: complexity — anything that makes a 
 
 ## The sources
 
-- ★ [**A Philosophy of Software Design** — Ousterhout](../Books/Canon/06-A-Philosophy-of-Software-Design.md) — the operational core; read chs. 1–5 before anything else in this library.
-- [**No Silver Bullet** — Brooks](../Papers/04-No-Silver-Bullet.md) — essential vs. accidental; the campaign framing. (Companion context: [The Mythical Man-Month](../Books/Engineering-Culture-Process/20-The-Mythical-Man-Month.md).)
-- [**Out of the Tar Pit** — Moseley & Marks](../Papers/03-Out-of-the-Tar-Pit.md) — state and control as the accidental culprits; the FP/relational thought experiment.
-- [**On the Criteria to Be Used in Decomposing Systems into Modules** — Parnas](../Papers/01-On-the-Criteria-to-Be-Used-in-Decomposing-Systems-into-Modules.md) — information hiding. The same 1972 paper contains the subroutine sentence and the hierarchy sentence.
-- [**On the role of scientific thought** — Dijkstra, EWD 447](../Papers/10-On-the-Role-of-Scientific-Thought.md) — separation of concerns. Listed. Skill integration follows.
-- [**The Architecture of Complexity** — Simon](../Papers/11-The-Architecture-of-Complexity.md) — near-decomposability. Listed. Skill integration follows.
-- [**The Law of Leaky Abstractions** — Spolsky](../Articles/Joel-Spolsky/04-The-Law-of-Leaky-Abstractions.md) — the honesty clause, including "to some degree."
-- [**An Introduction to Software Architecture** — Garlan & Shaw](../Papers/15-An-Introduction-to-Software-Architecture.md) — the level above the module. The architecture skill names which layer and refuses inheritance as a connector. The style catalog stays unencoded.
+- ★ [**A Philosophy of Software Design** — Ousterhout](../../Books/Canon/06-A-Philosophy-of-Software-Design.md) — the operational core; read chs. 1–5 before anything else in this library.
+- [**No Silver Bullet** — Brooks](../../Papers/04-No-Silver-Bullet.md) — essential vs. accidental; the campaign framing. (Companion context: [The Mythical Man-Month](../../Books/Engineering-Culture-Process/20-The-Mythical-Man-Month.md).)
+- [**Out of the Tar Pit** — Moseley & Marks](../../Papers/03-Out-of-the-Tar-Pit.md) — state and control as the accidental culprits; the FP/relational thought experiment.
+- [**On the Criteria to Be Used in Decomposing Systems into Modules** — Parnas](../../Papers/01-On-the-Criteria-to-Be-Used-in-Decomposing-Systems-into-Modules.md) — information hiding. The same 1972 paper contains the subroutine sentence and the hierarchy sentence.
+- [**On the role of scientific thought** — Dijkstra, EWD 447](../../Papers/10-On-the-Role-of-Scientific-Thought.md) — separation of concerns. Listed. Skill integration follows.
+- [**The Architecture of Complexity** — Simon](../../Papers/11-The-Architecture-of-Complexity.md) — near-decomposability. Listed. Skill integration follows.
+- [**The Law of Leaky Abstractions** — Spolsky](../../Articles/Joel-Spolsky/04-The-Law-of-Leaky-Abstractions.md) — the honesty clause, including "to some degree."
+- [**An Introduction to Software Architecture** — Garlan & Shaw](../../Papers/15-An-Introduction-to-Software-Architecture.md) — the level above the module. The architecture skill names which layer and refuses inheritance as a connector. The style catalog stays unencoded.
 
 ## What the skills encode (operational checklist)
 
@@ -54,4 +54,4 @@ Software has exactly one structural enemy: complexity — anything that makes a 
 
 ## Connects to
 
-[02 — The Professional's Discipline](02-The-Professionals-Discipline.md) (strategic-vs-tactical is a professionalism decision) · [03 — Readable Code](03-Readable-Code.md) (obscurity is one of the two causes; readability attacks it) · [05 — Architecture](05-Architecture-Dependencies-and-Boundaries.md) (dependency management is the other cause, at scale) · [07 — Design Patterns, with Restraint](07-Design-Patterns-with-Restraint.md) (over-patterning is self-inflicted accidental complexity).
+[The Professional's Discipline](../other/practice/professionals-discipline.md) (strategic-vs-tactical is a professionalism decision) · [Readable Code](readable-code.md) (obscurity is one of the two causes; readability attacks it) · [Architecture](../systems-design/architecture-boundaries-and-resilience.md) (dependency management is the other cause, at scale) · [Design Patterns, with Restraint](design-patterns.md) (over-patterning is self-inflicted accidental complexity).

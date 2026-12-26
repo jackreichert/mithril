@@ -24,4 +24,4 @@ In one step of the argument, a process concludes that a message was lost, and th
 
 - [FLP 1985](13-Impossibility-of-Distributed-Consensus.md) — asynchronous consensus with one process death. A different theorem. This note's reference list does not cite it by name.
 - [Waldo et al. 1994](02-A-Note-on-Distributed-Computing.md) — partial failure as a reason local and remote objects differ in kind.
-- Theme [15 — Distributed systems](../Themes/15-Distributed-Systems.md). The DDIA consistency menu stays the book note's vocabulary.
+- Theme [Distributed systems](../Themes/systems-design/distributed-systems.md). The DDIA consistency menu stays the book note's vocabulary.

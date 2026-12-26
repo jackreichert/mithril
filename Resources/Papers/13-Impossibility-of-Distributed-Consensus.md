@@ -26,4 +26,4 @@ Theorem 2 is the positive edge in the same paper. There is a partially correct c
 
 - [Lamport 1978](12-Time-Clocks-and-the-Ordering-of-Events.md) — order without physical time. The pause-versus-failure sentence there is a relative of this model's "dead or just slow," and it is not this theorem.
 - [Gilbert and Lynch 2002](14-Brewers-Conjecture.md) — a different impossibility, about atomic shared data. The 2002 note's reference list, as fetched, does not cite this paper by name.
-- Theme [15 — Distributed systems](../Themes/15-Distributed-Systems.md).
+- Theme [Distributed systems](../Themes/systems-design/distributed-systems.md).

@@ -42,7 +42,7 @@ W3C recommendation for web (and web-like) accessibility. This note is the **agen
 ## Related
 
 - WAI-ARIA Authoring Practices (APG) — keyboard patterns for complex widgets
-- Theme [19 — Accessibility](../Themes/19-Accessibility.md)
+- Theme [Accessibility](../Themes/other/interfaces/accessibility.md)
 - Skill [`skills/accessibility.md`](../../skills/accessibility.md)
 
 ## Honest caveats

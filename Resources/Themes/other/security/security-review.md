@@ -1,6 +1,6 @@
-# 12 — Security: Thinking Like an Attacker
+# Security: Thinking Like an Attacker
 
-> **Tier 4 · Verification.** The adversarial lens: every input is hostile until proven otherwise, design flaws outrank implementation bugs, and the supply chain and the logs are part of the attack surface. **Skill:** [`skills/security-review.md`](../../skills/security-review.md) · agent `mithril-security-review` (taint tracing: `mithril-flow`).
+> **Other · Security.** The adversarial lens: every input is hostile until proven otherwise, design flaws outrank implementation bugs, and the supply chain and the logs are part of the attack surface. **Skill:** [`skills/security-review.md`](../../../../skills/security-review.md) · agent `mithril-security-review` (taint tracing: `mithril-flow`).
 
 ## The idea in one paragraph
 
@@ -34,15 +34,15 @@ Security review inverts the normal reviewer's question from "does this work?" to
 
 ## The sources
 
-- ★ [**OWASP Top 10 (2021)**](../Standards/01-OWASP-Top-10.md) — the risk map and its ordering.
-- ★ [**OWASP ASVS**](../Standards/02-OWASP-ASVS.md) — the leveled verification-requirement spine (with the CWE catalog as the weakness vocabulary beneath both).
-- [**The Twelve-Factor App**](../Standards/03-The-Twelve-Factor-App.md) — config in the environment: the secrets-handling control.
-- [**Release It!** — Nygard](../Books/Domain-Systems-Design/13-Release-It.md) — unbounded inputs and resource exhaustion as availability attacks (stability meets security).
-- [**NASA's Power of 10**](../Standards/04-NASA-Power-of-10.md) — the safety-critical cousin: bounded loops, checked returns — context for how constrained code eliminates whole vulnerability classes.
-- [**The Protection of Information in Computer Systems** — Saltzer & Schroeder](../Papers/06-The-Protection-of-Information-in-Computer-Systems.md) — the eight principles behind least privilege, deny-by-default, complete mediation, and open design.
-- [**Reflections on Trusting Trust** — Thompson](../Papers/07-Reflections-on-Trusting-Trust.md) — the limit of source review when the compiler is the thing you did not read.
-- [**Memory safety**](../Standards/12-Memory-Safety.md) — bounds, lifetimes, memory-safe languages, the C++ Core Guidelines as the in-language rule set.
-- [**Privacy floor**](../Standards/11-Privacy-Floor.md) — purpose, minimization, retention. Not legal advice.
+- ★ [**OWASP Top 10 (2021)**](../../../Standards/01-OWASP-Top-10.md) — the risk map and its ordering.
+- ★ [**OWASP ASVS**](../../../Standards/02-OWASP-ASVS.md) — the leveled verification-requirement spine (with the CWE catalog as the weakness vocabulary beneath both).
+- [**The Twelve-Factor App**](../../../Standards/03-The-Twelve-Factor-App.md) — config in the environment: the secrets-handling control.
+- [**Release It!** — Nygard](../../../Books/Domain-Systems-Design/13-Release-It.md) — unbounded inputs and resource exhaustion as availability attacks (stability meets security).
+- [**NASA's Power of 10**](../../../Standards/04-NASA-Power-of-10.md) — the safety-critical cousin: bounded loops, checked returns — context for how constrained code eliminates whole vulnerability classes.
+- [**The Protection of Information in Computer Systems** — Saltzer & Schroeder](../../../Papers/06-The-Protection-of-Information-in-Computer-Systems.md) — the eight principles behind least privilege, deny-by-default, complete mediation, and open design.
+- [**Reflections on Trusting Trust** — Thompson](../../../Papers/07-Reflections-on-Trusting-Trust.md) — the limit of source review when the compiler is the thing you did not read.
+- [**Memory safety**](../../../Standards/12-Memory-Safety.md) — bounds, lifetimes, memory-safe languages, the C++ Core Guidelines as the in-language rule set.
+- [**Privacy floor**](../../../Standards/11-Privacy-Floor.md) — purpose, minimization, retention. Not legal advice.
 
 ## What the skill encodes (operational checklist)
 
@@ -57,4 +57,4 @@ Security review inverts the normal reviewer's question from "does this work?" to
 
 ## Connects to
 
-[05 — Architecture](05-Architecture-Dependencies-and-Boundaries.md) (trust boundaries are boundaries; bulkheads limit blast radius) · [14 — Delivery](14-Delivery.md) (the pipeline is attack surface — A08 lives there) · [15 — Distributed Systems](15-Distributed-Systems.md) (every network hop is a trust decision) · [13 — Gates & Metrics](13-Gates-and-Metrics.md) (the scanners as enforceable floor).
+[Architecture](../../systems-design/architecture-boundaries-and-resilience.md) (trust boundaries are boundaries; bulkheads limit blast radius) · [Delivery](../../systems-design/delivery.md) (the pipeline is attack surface — A08 lives there) · [Distributed Systems](../../systems-design/distributed-systems.md) (every network hop is a trust decision) · [Gates & Metrics](../verification/gates-and-metrics.md) (the scanners as enforceable floor).

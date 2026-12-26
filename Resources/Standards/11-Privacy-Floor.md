@@ -39,6 +39,6 @@ An agent-executable floor for review. It is not a privacy statute, not a determi
 
 ## Related
 
-- Theme [12 — Security](../Themes/12-Security-Review.md) — the review that should see this floor beside access control.
+- Theme [Security](../Themes/other/security/security-review.md) — the review that should see this floor beside access control.
 - [OWASP ASVS](02-OWASP-ASVS.md) — verification requirements, including data protection controls that are not this floor.
 - [WCAG](09-WCAG.md) — a different floor. Privacy and accessibility are both user-facing and they are not the same review.

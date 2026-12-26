@@ -27,7 +27,7 @@ Pointers in a local address space are not valid in another, remote, address spac
 ### Partial failure
 On one machine, failure is either total for the entities working together, or detectable by some central resource allocator. A coresident function may fail to complete normally, but it does complete. Across a network, the failure of a link is indistinguishable from the failure of the processor on the other side of that link. The caller can be left not knowing whether the remote work ran.
 
-The report's concrete cases use a queue interface with no request identity. A client that retries after timeouts enqueues the same work more than once. A retried remove can delete a name another client has put back. The report does not say "a timeout is not knowledge," and it does not list the three outcomes executed, failed, and still running. Those sentences are this library's gloss. They live in [Theme 15](../Themes/15-Distributed-Systems.md), labeled as a gloss.
+The report's concrete cases use a queue interface with no request identity. A client that retries after timeouts enqueues the same work more than once. A retried remove can delete a name another client has put back. The report does not say "a timeout is not knowledge," and it does not list the three outcomes executed, failed, and still running. Those sentences are this library's gloss. They live in [Theme 15](../Themes/systems-design/distributed-systems.md), labeled as a gloss.
 
 Section 8 draws a boundary inside one machine. When different address spaces share one resource manager, the partial failure and the indeterminacy it brings can be avoided. That limit stays in the note. It does not make a network hop look local.
 

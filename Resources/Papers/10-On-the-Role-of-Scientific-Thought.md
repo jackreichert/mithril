@@ -26,4 +26,4 @@ Parnas 1972 hides a design decision inside a module so that other modules do not
 
 - [Parnas 1972](01-On-the-Criteria-to-Be-Used-in-Decomposing-Systems-into-Modules.md) — a different cut: hide a decision, rather than study one aspect while remembering the others.
 - [No Silver Bullet](04-No-Silver-Bullet.md) — essence as the conceptual construct, including specification.
-- Theme [01 — Complexity](../Themes/01-Complexity-and-Deep-Modules.md).
+- Theme [Complexity](../Themes/code-quality/complexity-and-deep-modules.md).

@@ -210,7 +210,7 @@ while IFS= read -r n; do
 done < <(grep -ohE '[0-9]+ agent' "$SCRIPT_DIR/$doc" 2>/dev/null | grep -oE '^[0-9]+' | sort -u)
 (( claims_ok )) && ok "README agent counts match reality ($n_agents)"
 # Theme count: Themes/README claims N guides
-n_themes=$(find "$SCRIPT_DIR/Resources/Themes" -maxdepth 1 -name '[0-9]*.md' | wc -l | tr -d ' ')
+n_themes=$(find "$SCRIPT_DIR/Resources/Themes" -name '*.md' ! -name 'README.md' | wc -l | tr -d ' ')
 if grep -qE "${n_themes} cross-source|${n_themes} concept|\\*\\*${n_themes}\\*\\* per-theme|${n_themes} per-theme" \
   "$SCRIPT_DIR/Resources/Themes/README.md" "$SCRIPT_DIR/THEMES.md" 2>/dev/null; then
   ok "theme count docs mention $n_themes"

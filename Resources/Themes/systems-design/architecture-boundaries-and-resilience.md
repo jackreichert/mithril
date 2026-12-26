@@ -1,6 +1,6 @@
-# 05 — Architecture: Dependencies, Boundaries & Resilience
+# Architecture: Dependencies, Boundaries & Resilience
 
-> **Tier 3 · Design at scale.** The same war as Theme 01, fought between components instead of inside them: which way dependencies point, where boundaries sit, and whether the system stays up when its neighbors don't. **Skill:** [`skills/architecture.md`](../../skills/architecture.md) · agent `mithril-architecture`.
+> **Systems design.** The same war as Theme 01, fought between components instead of inside them: which way dependencies point, where boundaries sit, and whether the system stays up when its neighbors don't. **Skill:** [`skills/architecture.md`](../../../skills/architecture.md) · agent `mithril-architecture`.
 
 ## The idea in one paragraph
 
@@ -39,17 +39,17 @@ Architecture is the organization of the whole system, and then the discipline of
 
 ## The sources
 
-- ★ [**Clean Architecture** — Martin](../Books/Clean-Architecture-Trilogy/08-Clean-Architecture.md) — SOLID at scale, component principles, the Dependency Rule, screaming architecture.
-- [**Agile Software Development** — Martin](../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — Part II's worked SOLID reasoning; ch. 20's original package principles; the Payroll case study showing abstractions responding to actual change.
-- [**The Principles of OOD** — Martin](../Articles/Robert-Martin/01-The-Principles-of-OOD.md) — the original SOLID articles.
-- [**Hexagonal Architecture** — Cockburn](../Articles/Martin-Fowler/12-Hexagonal-Architecture.md) — ports and adapters; the sibling drawing.
-- [**Patterns of Enterprise Application Architecture** — Fowler](../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — ch. 1 layering.
-- [**Release It!** — Nygard](../Books/Domain-Systems-Design/13-Release-It.md) — ch. 4–5 stability antipatterns and patterns.
-- [**Software Engineering at Google** — Winters et al.](../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — ch. 1 Hyrum's Law.
-- [**On the Criteria…** — Parnas](../Papers/01-On-the-Criteria-to-Be-Used-in-Decomposing-Systems-into-Modules.md) — the 1972 root of every boundary argument here.
-- [**An Introduction to Software Architecture** — Garlan & Shaw](../Papers/15-An-Introduction-to-Software-Architecture.md) — components, connectors, and style. The skill names which layer and refuses inheritance as a connector. The style catalog stays unencoded.
-- [**The 4+1 View Model** — Kruchten](../Papers/17-Architectural-Blueprints-The-4-plus-1-View-Model.md) — four views plus scenarios. The skill uses the development-view layer count so that sentence stays distinct. The five pictures are not required.
-- [**Principled Design of the Modern Web Architecture** — Fielding & Taylor](../Papers/16-Principled-Design-of-the-Modern-Web-Architecture.md) — REST constrains connectors, and data is an element. The skill requires a request that stands alone, aimed at a resource. The rest of the style stays unencoded.
+- ★ [**Clean Architecture** — Martin](../../Books/Clean-Architecture-Trilogy/08-Clean-Architecture.md) — SOLID at scale, component principles, the Dependency Rule, screaming architecture.
+- [**Agile Software Development** — Martin](../../Books/Engineering-Culture-Process/44-Agile-Software-Development.md) — Part II's worked SOLID reasoning; ch. 20's original package principles; the Payroll case study showing abstractions responding to actual change.
+- [**The Principles of OOD** — Martin](../../Articles/Robert-Martin/01-The-Principles-of-OOD.md) — the original SOLID articles.
+- [**Hexagonal Architecture** — Cockburn](../../Articles/Martin-Fowler/12-Hexagonal-Architecture.md) — ports and adapters; the sibling drawing.
+- [**Patterns of Enterprise Application Architecture** — Fowler](../../Books/Domain-Systems-Design/11-Patterns-of-Enterprise-Application-Architecture.md) — ch. 1 layering.
+- [**Release It!** — Nygard](../../Books/Domain-Systems-Design/13-Release-It.md) — ch. 4–5 stability antipatterns and patterns.
+- [**Software Engineering at Google** — Winters et al.](../../Books/Engineering-Culture-Process/18-Software-Engineering-at-Google.md) — ch. 1 Hyrum's Law.
+- [**On the Criteria…** — Parnas](../../Papers/01-On-the-Criteria-to-Be-Used-in-Decomposing-Systems-into-Modules.md) — the 1972 root of every boundary argument here.
+- [**An Introduction to Software Architecture** — Garlan & Shaw](../../Papers/15-An-Introduction-to-Software-Architecture.md) — components, connectors, and style. The skill names which layer and refuses inheritance as a connector. The style catalog stays unencoded.
+- [**The 4+1 View Model** — Kruchten](../../Papers/17-Architectural-Blueprints-The-4-plus-1-View-Model.md) — four views plus scenarios. The skill uses the development-view layer count so that sentence stays distinct. The five pictures are not required.
+- [**Principled Design of the Modern Web Architecture** — Fielding & Taylor](../../Papers/16-Principled-Design-of-the-Modern-Web-Architecture.md) — REST constrains connectors, and data is an element. The skill requires a request that stands alone, aimed at a resource. The rest of the style stays unencoded.
 
 ## What the skill encodes (operational checklist)
 
@@ -66,4 +66,4 @@ Architecture is the organization of the whole system, and then the discipline of
 
 ## Connects to
 
-[01 — Complexity & Deep Modules](01-Complexity-and-Deep-Modules.md) (deep modules are this theme at module scale) · [06 — DDD & Conway's Law](06-Domain-Driven-Design-and-Conways-Law.md) (what the boundaries should *mean*) · [15 — Distributed Systems](15-Distributed-Systems.md) (the stability patterns' home turf) · [16 — Persistence](16-Persistence.md) (the data-source layer's own pattern catalog).
+[Complexity & Deep Modules](../code-quality/complexity-and-deep-modules.md) (deep modules are this theme at module scale) · [DDD & Conway's Law](domain-and-conway.md) (what the boundaries should *mean*) · [Distributed Systems](distributed-systems.md) (the stability patterns' home turf) · [Persistence](persistence.md) (the data-source layer's own pattern catalog).

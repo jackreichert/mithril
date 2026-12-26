@@ -63,6 +63,6 @@ A compact standard note for this library: modern delivery is attacked through **
 
 - [OWASP Top 10](01-OWASP-Top-10.md) A08
 - [OWASP ASVS](02-OWASP-ASVS.md)
-- Theme [12 — Security](../Themes/12-Security-Review.md)
-- Theme [14 — Delivery](../Themes/14-Delivery.md)
+- Theme [Security](../Themes/other/security/security-review.md)
+- Theme [Delivery](../Themes/systems-design/delivery.md)
 - Skills: `security-review.md` A08; `delivery.md` dependencies
