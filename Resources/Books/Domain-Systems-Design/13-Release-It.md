@@ -6,94 +6,90 @@ category: Domain & Systems Design
 focus: Stability patterns, circuit breakers, bulkheads, production-readiness
 ---
 
-# Release It! (2nd ed.) — Michael T. Nygard (2018)
+# Release It! — Michael T. Nygard
 
-The book that introduced **Circuit Breaker** and **Bulkhead** to the mainstream. Built around production war-stories — outages narrated in detail before each lesson.
+These notes follow the local PDF, whose copyright and contents match the 2007 first edition (version line 2007-3-28). That edition is organized as stability, capacity, general design, and operations. It does not contain the later edition's chapters on control planes, chaos engineering, or the extra stability patterns added in 2018. The frontmatter above names the second edition; the chapters below do not invent it.
 
-## Per-chapter summary
+## Part I — Stability
 
-### Part I — Create Stability
+### Ch 1 — Introduction
 
-### Ch 1 — Living in Production
-Production is different from QA because software faces multi-day uptime, version skew, real users, and real data. These conditions expose interactions and cumulative failures that short test runs rarely reveal. Teams must shift their attention from merely shipping software to operating it as a living system.
+Design courses teach what a system should do. Production punishes what it must not do: crash, hang, lose data, violate privacy, or take the business down with it. Nygard frames the book as preparation for illogical users, traffic spikes, and dependencies that fail, rather than for a test plan in which every name field is filled in correctly. The car-design comparison is the argument. A shape that is elegant in a wind tunnel can still be fragile the first time someone drives it late, dirty, and distracted. Software designed only against QA scripts has the same problem. Aiming at the lab misses the target that matters, which is a system operators can keep alive and a business can keep open. Downtime is discussed as money, not as an abstract availability percentage. The practical consequence is to treat production behavior as a design input. A feature that passes its functional test and falls over when a socket stalls is not done.
 
-### Ch 2 — Case Study: The Exception that Grounded an Airline
-A `SQLException` deep in a JDBC connection pool brought down kiosks and airline-wide check-in. The incident shows how a local resource failure can travel through shared dependencies until an entire operation stops. Tightly coupled systems often fail far from the original fault, so designers must trace and contain those propagation paths.
+### Ch 2 — Case Study: The Exception That Grounded an Airline
 
-### Ch 3 — Stabilize Your System
-Stability is a design property rather than an outcome that testing can add later. Failure modes propagate through dependencies and shared resources when the system lacks containment. Small cracks can therefore become chasms under sustained production load.
+A single SQL exception in a JDBC connection pool took down airline check-in, including kiosks that looked, from the outside, unrelated to that database. The postmortem is the teaching tool. The exception was the crack. The damage came from the way the system was coupled: request threads blocked waiting on connections, the pool did not recover, and every caller that shared that resource stopped making progress. The user-visible failure was far from the line that threw. Looking for the bug only in the kiosk code would have missed it. The failure mode students take away too narrowly is "the database was down." The database call failed. The application turned that failure into a total stop by having no limit on how long it would wait and by sharing one fragile pool across critical work. The practical consequence is to trace a remote failure forward through every thread and pool it can occupy, and to assume that an integration point will throw on the worst day, not the demo day.
+
+### Ch 3 — Introducing Stability
+
+Stability here is not "the server process is running." A system is stable if it can keep processing transactions when something hits it. An impulse — a bad deploy, a slow partner, a surge of users — should be survived, not amplified. Failure modes are the predictable ways that impulse gets worse. A crack starts in one component. Coupling carries it into the next: shared threads, shared pools, shared hosts, synchronous calls. A chain of failure is what you get when each stage waits on the broken stage and nobody sheds work. The chapter separates patterns from antipatterns so the rest of the part has a job. Antipatterns are designs that spread damage. Patterns are designs that contain it. The mix-up is to equate stability with redundancy. Two copies of a system that blocks forever on the same dependency fail together. The practical consequence is to ask, for each dependency, how a crack arrives and how far it is allowed to travel.
 
 ### Ch 4 — Stability Antipatterns
-Stability antipatterns are recurring design choices that amplify ordinary faults into outages. They often consume a limited resource, propagate pressure to another component, or cause automated behavior to repeat a harmful action. Recognizing these shapes during design and incident review makes the system's failure paths easier to interrupt:
-- **Integration Points** are the #1 source of failure. Plan for *every remote call* to fail.
-- **Chain Reactions** — failure cascading through similar nodes.
-- **Cascading Failures** — failure propagation across system boundaries.
-- **Users** — unpredictable load, malicious actors.
-- **Blocked Threads** — no timeout, deadlocked pool, infinite retries.
-- **Self-Denial Attacks** — your own marketing campaign DDoSes you.
-- **Scaling Effects** — linear thinking fails at scale.
-- **Unbalanced Capacities** — upstream can flood downstream.
-- **Dogpile** — synchronized retries.
-- **Force Multiplier** — automated control loops amplify mistakes.
-- **Slow Responses** — slower than failing-fast; threads pile up.
-- **Unbounded Result Sets** — query that becomes huge in production.
 
-### Ch 5 — Stability Patterns ⭐
-Stability patterns constrain failures so the system can preserve useful service during adverse conditions. Some patterns limit time or resource consumption, while others isolate components, regulate demand, or deliberately reject work. They are complementary defenses that should be selected according to the failure modes identified in the system:
-- **Timeouts** — every remote call needs one.
-- **Circuit Breaker** — open after threshold of failures; half-open to probe.
-- **Bulkheads** — isolate resource pools so one failure doesn't sink the ship.
-- **Steady State** — clear logs, archive data, prune sessions.
-- **Fail Fast** — return error immediately when you'll fail anyway.
-- **Let It Crash** — restart over recovery (Erlang/OTP roots).
-- **Handshaking** — protocol-level health checks.
-- **Test Harnesses** — chaos-style remote-fault injection.
-- **Decoupling Middleware** — message queues to absorb load.
-- **Shed Load** — drop requests to protect the survivable core.
-- **Create Back Pressure** — slow callers when overwhelmed.
-- **Governor** — rate-limit dangerous operations.
+Most outages in integrated systems start at the edges. Integration points — sockets, databases, remote APIs — hang, refuse, or return slowly. A chain reaction kills siblings: one server in a farm locks up, the load balancer shifts its traffic, and the rest fall the same way. A cascading failure crosses a boundary, so the web tier dies because the database tier stalled. Users, human or automated, do the worst thing at the worst moment, and a caller that retries without limit counts as a user. Blocked threads are a call with no timeout: the pool empties and new work cannot enter. Attacks of self-denial are the ones you launch, such as a promotion the fragile path cannot serve. Scaling effects appear when a design that was fine at small n becomes quadratic or chatty at real volume. Unbalanced capacities let a fast producer flood a slower consumer. Slow responses are worse than errors, because callers keep threads while they wait. SLA inversion is the contractual form: you promise a response your dependencies are not obliged to match. Unbounded result sets turn a query that returned ten rows in QA into a million in production. Each antipattern turns a local fault into occupied threads, memory, or locks. Find that shared resource.
 
-### Part II — Design for Production
+### Ch 5 — Stability Patterns
 
-### Ch 6 — Case Study: Phenomenal Cosmic Powers, Itty-Bitty Living Space
-A massive marketing push drove more traffic than the site could safely handle. The resulting outage demonstrates that demand generation and technical capacity are parts of the same production system. Operational limits must be understood before a successful campaign turns expected user interest into self-inflicted denial of service.
+Patterns cut the paths the antipatterns use. A timeout bounds how long one remote call can hold a thread; a timeout longer than the caller's own deadline does not help. A circuit breaker trips after repeated failures, stops calling for a while, then allows a trial call. Bulkheads partition pools or hosts so one breach does not flood the ship; a separate pool for a dangerous dependency is the usual form. Steady state means logs, sessions, and rows are cleaned by the system, because every forgotten cleaner becomes an outage. Fail fast rejects work you already know you cannot do, before taking a thread or a connection. Handshaking is protocol back pressure: the sender pauses when the receiver is full, which TCP can do and most application calls forget. A test harness injects slow replies and dead sockets so the failure is seen before production. Decoupling middleware, usually a queue, lets a slow consumer drain without blocking the producer. A breaker is not a retry. A retry hits the sick dependency again. A breaker stops calling it. Match a pattern to a named threat.
 
-### Ch 7 — Foundations
-Networking, DNS, load balancers, and TLS form the substrate that supports application code. Failures or misconfiguration in this substrate can make healthy processes unreachable or unsafe. Production-ready design therefore requires developers to understand the infrastructure paths every request traverses.
+### Ch 6 — Stability Summary
 
-### Ch 8 — Processes on Machines
-Application processes run within machine or container limits that shape their actual behavior. Instrumentation and explicit configuration sources make that runtime behavior visible and controllable. Externalizing durable state allows processes to be replaced or restarted without losing the system's essential data.
+Given enough requests, the coincidence you called impossible will show up. Nygard's arithmetic is the point: a busy site over a few years offers hundreds of billions of chances for a rare interaction, so "astronomically unlikely" is not an engineering control. Antipatterns do not create the original fault. They accelerate the crack. Avoiding them limits the damage and does not make failure impossible. Patterns keep the software serving when the fault arrives, and only if you picked the pattern for the threat. Paranoia, in this chapter, means treating every enterprise dependency as able to stall or stab, including the ones your own company runs. The grim project statistic is there to separate "we reached production" from "production is cheap." Most of the cost of a fragile system arrives after launch, as downtime and recovery. The failure mode is stopping at the case study because the summary has no new pattern name. The summary is the decision rule: identify the crack, find what amplifies it, and put a containing pattern on that path.
 
-### Ch 9 — Interconnect
-Interconnect concerns determine how one running service locates and reaches another. DNS-based discovery and registry-based discovery offer different consistency, availability, and operational trade-offs. Routing must account for changing instances and partial failure instead of assuming that a configured address remains valid forever.
+## Part II — Capacity
 
-### Ch 10 — Control Plane
-A control plane records what is running, where it is running, and how it is configured. It gives operators a coherent way to inspect and change the desired state of the system. Without a control plane, operations teams are forced to reconstruct reality from scattered machines and incomplete signals.
+### Ch 7 — Case Study: Trampled by Your Own Customers
 
-### Ch 11 — Security
-Production security applies principles such as least privilege, secret management, and defense in depth to the deployed system. The OWASP Top 10 provides a practical view of common application risks, but controls must also cover infrastructure and operations. Security has to survive real configuration, access, and failure conditions rather than exist only in source code.
+A retail launch survived its functional tests and then fell over under the traffic it had invited. The case study separates QA from capacity. The team tested the site, found problems, and still had a gap between the load they generated and the load real shoppers produced, including the way users retry when the site feels slow. "Murder by the masses" is demand arriving faster than the bottleneck can drain, with each frustrated reload adding more. The architecture changes that eventually helped were made under pressure, after the outage, which is the expensive time to learn the limit. The mix-up is to read this as a marketing story. The marketing succeeded. The system had no measured relationship between the campaign and the bottleneck. The practical consequence is to decide, before launch, which request is expensive, what happens when users double-click, and how you will know you are near the ceiling while there is still time to refuse work.
 
-### Part III — Deliver Your System
+### Ch 8 — Introducing Capacity
 
-### Ch 12 — Case Study: Waiting for None
-This case study follows a blue-green deployment, in which old and new production environments exist side by side. Traffic can move to the new version only after it is ready, avoiding an outage while servers are updated. Keeping the previous environment available also creates a fast rollback path when validation fails.
+Performance, throughput, and capacity are not synonyms. Performance is how fast one transaction finishes. Users call the system down when that wait is merely long. Throughput is how many transactions complete in a period, and it is capped by the first constraint to saturate. Speeding a non-constraint does nothing. Nygard uses scalability for the ways you add capacity. Capacity is the maximum throughput for a given workload while each transaction still meets an acceptable response time. Change the mix of requests, or change what "acceptable" means, and the number moves. When the one constraint saturates, everything else queues or drops work. The linear myth — half the CPU at ten thousand users implies twenty thousand — ignores memory, locks, and pools. Horizontal scaling adds servers. Vertical scaling adds CPU or RAM until the next step is replacing the machine. "CPU, storage, and bandwidth are cheap" skips the marginal cost each extra unit drags in. Name the constraint and the workload before buying hardware, and cap memory, connections, and time.
 
-### Ch 13 — Design for Deployment
-Deployment techniques such as canary, rolling, and blue-green releases reduce the risk of changing a live system. Zero-downtime delivery requires old and new application versions to coexist safely during the transition. Backward-compatible schemas and expand-contract migrations preserve that compatibility until every dependent component has moved forward.
+### Ch 9 — Capacity Antipatterns
 
-### Part IV — Solve Systemic Problems
+Capacity leaks through designs that look like optimizations. A resource pool, especially a database connection pool, raises throughput until threads contend for a fixed set of connections and then sit doing nothing. Session objects that stay too large, or stay too long, turn memory into the constraint. Excessive JSP fragments and heavy HTML spend CPU and bandwidth assembling pages the user did not need. AJAX overkill multiplies requests per page view, so a "faster" interface lowers the site's capacity. The reload button is a user-driven retry storm against an already slow path. Handcrafted SQL bypasses the limits and plans a query framework might have kept sane. Database eutrophication is the slow filling of production with data QA never had, until indexes, logs, and backups change the system's behavior. Integration-point latency caps throughput even when your own CPU is idle, because your threads are waiting. Cookie monsters stuff session or cart state into cookies until headers dominate the request. The mix-up is calling these micro-optimizations. Each one moves the location of the single constraint, often onto a shared resource. Measure the constraint before trimming another template.
 
-### Ch 14 — Handling Versions
-Multiple versions running simultaneously are normal in a distributed production system, not an exceptional state. Deployments, retries, queued messages, and independently updated clients all create version overlap. Protocols and data formats must therefore tolerate compatible differences instead of requiring an instantaneous global upgrade.
+### Ch 10 — Capacity Patterns
 
-### Ch 15 — Case Study: Trampled by Your Own Customers
-This case study examines an outage caused by synchronized retries. Many clients repeated failed requests at the same time, creating a new load spike before the recovering system could stabilize. Retry policies need backoff, jitter, and limits so clients do not coordinate into another denial-of-service wave.
+The useful capacity work removes waste at the constraint and refuses to create a new unbounded consumer. Pool connections when setup is expensive, and cap the pool so it cannot grow until it is the outage. Cache carefully: a cache without a memory ceiling becomes the garbage collector's problem, and a cache of the wrong data adds staleness without removing load. Precompute content that does not depend on the individual request so the click path does less work while the user is waiting. Tune the garbage collector so pause time does not turn a busy server into a timeout for its callers; a collector that "keeps up" on average can still fail the response-time clause in the definition of capacity. The Hoare line about premature optimization is acknowledged and then narrowed. Ignoring the constraint until production is not wisdom. Optimizing a non-constraint is. The practical consequence is to spend effort on the saturated resource, cap every pool and cache, and move work off the user-facing request when the result can be prepared earlier.
 
-### Ch 16 — Adaptation
-Production systems must change while they continue running. Adaptation includes both planned evolution and automatic responses to changing load or health. Plan for change as deliberately as failure so control loops and operational interventions remain bounded and observable.
+## Part III — General Design Issues
 
-### Ch 17 — Chaos Engineering
-Chaos engineering injects controlled faults to surface latent failures before an uncontrolled incident does. Game days let teams rehearse detection, response, and recovery against a defined scenario. Failure-injection playbooks must bound the experiment, protect critical service, and state how to stop it when the observed behavior becomes unsafe.
+### Ch 11 — Networking
 
-## Why it's deeply integrated into `/mithril architecture` + `/mithril security`
-Stability antipatterns and patterns map directly to the resilience pillar of architecture review.
+Application code sits on a data-center network that can drop a service even when the process is healthy. Servers often have several interfaces: production traffic, administration, storage, and a heartbeat. A process that binds to the wrong address is unreachable to users, or it exposes an admin port on the public network. Routing has to match how operators actually fail traffic over. A virtual IP lets a clustered service move between machines without every client editing a configuration file. The failure mode is a deploy note that says "the server" as if it had one name and one path. Draw the interfaces, record which port listens where, and point clients at a virtual address for any service that is allowed to move. A health check aimed at the admin interface will stay green while users cannot connect, which is the outage you will misread first.
+
+### Ch 12 — Security
+
+This chapter is deliberately narrow. It is not an application-security survey. It is the production habit that decides whether a code bug becomes a host compromise. Least privilege means the process runs as its own user, not as root or Administrator, so an exploit does not start with the right to rewrite the machine. Configured passwords and similar secrets do not belong in the general configuration or in source control, where every developer and every backup can read them. The mix-up is a passed code review treated as a secured deployment. Privilege and secret storage are properties of the running host. Give each service its own account, keep credentials in a file that account can read and others cannot, and make sure a routine restart does not require someone to type the password. A secret in the same file as the log level will be copied into every ticket.
+
+### Ch 13 — Availability
+
+Availability requirements that are detached from cost turn into "always." Gathering them means asking which failures matter in money and in user harm, and documenting the answer so an incident does not become an argument about feelings. Nygard prefers availability of specific features over one number for the whole system, with explicit exclusions for upstream failures you do not control. Extra nines get sharply more expensive, so the conversation with sponsors is a cost trade, not a slogan. Load balancing spreads work across machines that do not need to know about each other, and it is how horizontal scale and survival of a dead host arrive together. Clustering is different: members cooperate. Active/active clusters share load and pay coordination overhead, so they do not scale as linearly as a simple farm. Active/passive clusters keep a spare that takes over on failure. The mix-up is to call any pair of servers a cluster. If they do not share state or a failover protocol, what you have is a load-balanced farm, and the design of session and data has to match that fact.
+
+### Ch 14 — Administration
+
+Uptime follows how hard the system is to operate. A system nobody can patch, restart, or inspect will be left alone until it falls over, and then it will be fixed dangerously. QA that does not match production — different topology, different data volume, different identity — teaches the team lessons that will not transfer. Configuration should be data the process reads, not a rebuild, and secrets stay in their own files as the security chapter asked. Startup and shutdown need to be safe to repeat: a start that double-registers, or a stop that leaves locks behind, turns a restart into the incident. Administrative interfaces belong on the admin network and should be usable without heroic shell knowledge. The failure mode is a service only its author can operate. The practical consequence is to write down how to start, stop, configure, and observe the process, and to practice that on a production-like layout before the night it is required.
+
+### Ch 15 — Design Summary
+
+Networking, security, availability, and administration are easy to drop when a project is late, and they come back as recurring production work if you do. The summary ties them to concrete decisions. Bind to the interface you mean. Put admin functions off the public network. Call clustered dependencies through a virtual IP so their failover does not require your redeploy. Run as an application user. Keep passwords and keys in separate files. Do not buy five nines you did not price. Define availability per feature, and write down the external failures that do not count against you. Load balancing and clustering are how high availability is implemented, and they only work if the earlier chapters' limits — timeouts, pools, session size — are already in place. The mix-up is to treat this part as ops paperwork detached from design. A service that cannot be failed over without editing clients, or that runs as root, will fail its availability goal no matter how careful the feature code is.
+
+## Part IV — Operations
+
+### Ch 16 — Case Study: Phenomenal Cosmic Powers, Itty-Bitty Living Space
+
+A seasonal retail peak, from the weeks of preparation through a bad day and a recovery, shows capacity and operations colliding. The team had a site that worked in the ordinary season and a peak that was a different workload. The useful part of the story is not the drama. It is the sequence of looking at vital signs, forming a hypothesis, comparing treatments, and watching whether the system responded. Heroic restarts without a measurement just consume the window. The mix-up with the earlier "trampled by your own customers" case is timing. That one was a launch that had never had the load. This one is a known calendar event the system was still not operated for: data growth, cache behavior, and staffing of the people who can read the graphs. The practical consequence is to rehearse the peak as an operational scenario, with a decision rule for what you will shed or scale before the day arrives.
+
+### Ch 17 — Transparency
+
+Operators cannot steer a system they cannot see. Transparency is designed visibility: the right person can tell what the system is doing, in time to act, without logging into a box and poking it. Different audiences need different views. A business question about conversion is not answered by a thread dump, and a thread dump is not answered by a weekly revenue chart. Historical trends and a status view serve planning; immediate signals serve the incident. Transparency has to be built early. Bolting it on later is as ineffective as bolting on quality. Logging needs a format and a level that will still be tolerable at production volume. Monitoring systems collect the signals. Standards, some formal and some just common practice, decide whether tools can share those signals. An operations database stores the history you will wish you had. Supporting processes say who looks at which signal and what they are allowed to do. The failure mode is monitoring that only shows CPU, so the saturated pool or the growing table stays invisible until users complain. Decide the questions each audience will ask, and emit the data those questions need.
+
+### Ch 18 — Adaptation
+
+Systems change for years after launch, and a design you can only change by rewriting it will calcify. Expect the workload, the dependencies, and the team to move. Dependency injection and small object boundaries keep a local change local; coupling, more than weak cohesion, is what makes a small change expensive. A top-down enterprise architecture assumes the organization can pause while the diagram is installed. It cannot, so the structure has to absorb feedback from systems already live. Releases should not hurt. The business is open whenever a user is awake, so old and new versions overlap, migrations cannot lock the store overnight, and analysis copies of production data should be quota-limited extracts, not ad-hoc queries by a privileged account. Production is the design environment. Try a reversible release on a quiet change before you depend on overlap for a schema migration. A system you cannot observe, limit, and change without an outage is not finished.
+
+## Why it matters
+
+Feature-complete and production-ready are different tests. This edition's test is specific: every integration point can fail or stall, every stall occupies a scarce thread or connection, capacity is the throughput you can hold at an acceptable response time for this workload, and operators need visibility and a safe way to change the system. If you can point at the shared resource a failure will exhaust, and at the limit that stops it, you are applying the book.
