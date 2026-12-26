@@ -1,69 +1,63 @@
 ---
-title: The Art of Unit Testing (3rd ed.)
+title: The Art of Unit Testing (2nd ed.)
 author: Roy Osherove
-year: 2023
+year: 2014
 category: Testing
 focus: Isolation, stubs, mocks, maintainable tests
 ---
 
-# The Art of Unit Testing (3rd ed.) — Roy Osherove (2023)
+# The Art of Unit Testing (2nd ed.) — Roy Osherove (2014)
 
-A practical guide focused on **what makes tests maintainable** in a long-running codebase. The 3rd edition switches to JavaScript/TypeScript with Jest. ~14 chapters.
+This note is from the second edition, the book in the local PDF (294 pages, examples in C# and NUnit). The frontmatter used to say third edition. That edition is not the file on disk, so nothing here describes chapters that exist only there. The second edition has eleven chapters plus an appendix of tools. The appendix is not a chapter. The worked project is LogAn, a small log-and-notification checker that grows dependencies as the techniques get harder.
 
-## Per-chapter summary
-
-### Part 1 — Getting Started
+## Part 1 — Getting Started
 
 ### Ch 1 — The Basics of Unit Testing
-A unit test exercises a small unit of code in memory, runs quickly and repeatably, and has one clear reason to fail. These properties distinguish unit tests from tests that integrate with external components. The chapter places unit, integration, and acceptance or end-to-end tests into three separate categories.
+
+Osherove's working definition is modest: a unit test is code, usually a method, that calls other code and checks an assumption afterward. He then tightens "unit" into a unit of work. That unit is everything that happens between calling a public method and one noticeable end result. The result has to be visible without reading private fields. It can be a return value, a change in observable state or behavior, or a call out to a third-party system the test does not control, especially when that system returns nothing useful. A good test is automated, repeatable, quick, consistent, easy to run, in control of the unit, isolated from other tests, and clear about what was expected when it fails. Integration tests string real collaborators together, so a failure has many possible causes and is slower to diagnose. He previews test-first coding and names three separate skills: writing good tests, writing them first, and designing them well. Doing one does not give you the others. A student should be able to point at a method and say what the single noticeable end result is, and why a test that needs a database is not this kind of unit test.
 
 ### Ch 2 — A First Unit Test
-Write a real Jest test using the arrange-act-assert structure. A clear name explains the behavior and makes a failing result easier to understand. The chapter presents `MethodName_Scenario_ExpectedBehavior` and descriptive sentence form as two useful naming styles.
 
-### Part 2 — Core Techniques
+Frameworks exist so you do not write your own runner. The xUnit family, here NUnit, discovers tests, runs them, and reports red or green. LogAn starts as one class: given a file name, decide whether it is a valid log file. The first test arranges an analyzer, acts by asking about a bad extension, and asserts false. Osherove wants a red bar before the implementation, then the smallest code that turns it green, then a cleanup. Names carry the scenario, not just the method. When several inputs share one behavior, a parameterized test replaces copy-paste cases. Setup and teardown hold the repeated arrangement. An expected-exception attribute fails the test if the exception does not arrive, and it can demand a message. The second kind of outcome is a state change rather than a return value: after the call, something public is different, and the test checks that difference. The mistake is a test that prints for a human to judge, or a green bar achieved by skipping the failure that should have come first. A student should be able to write one NUnit test, name the arrange-act-assert steps, and show a state change that is not a return value.
 
-### Ch 3 — Breaking Dependencies with Stubs
-Stubs are non-asserting fakes that *return* canned data to the system under test. They break dependencies on external systems such as the filesystem, clock, or network. Slow tests and flaky results are common signs that such a dependency needs to be replaced by a stub.
+## Part 2 — Core Techniques
 
-### Ch 4 — Interaction Testing using Mock Objects
-Mocks *assert* that expected interactions occurred. They are useful when making a call is itself the behavior under test, such as logging an event or sending a notification. The classic distinction is that stubs answer questions, while mocks expect calls.
+### Ch 3 — Using Stubs to Break Dependencies
 
-### Ch 5 — Isolation Frameworks
-Jest mocks, `jest.fn`, and Sinon are isolation-framework tools for creating and inspecting test doubles. The chapter compares automatic mocking with hand-rolled substitutes. It also explains the framework-dependency trade-off because excessive mocking magic can harm readability.
+LogAn soon needs an extension manager that touches the file system. A test that uses the real disk is slow, brittle, and not in control of the unit. A stub is a controllable replacement for that collaborator. You do not assert against a stub. It only returns canned answers, including exceptions when the scenario is a failure. The design has to allow the replacement. Osherove extracts an interface and injects the fake through a constructor. Extract-and-override is the variation that subclasses the code under test and overrides a local factory method, useful when you cannot reshape the collaborator first. Encapsulation fights back: a public constructor used only by tests widens the API. He shows `internal` plus `InternalsVisibleTo`, a conditional compilation flag, and why each is a compromise. The mistake is to leave the file call in place and call the test a unit test, or to hide the seam so thoroughly that the next reader cannot see what is fake. A student should be able to break a filesystem dependency with a stub, choose constructor injection when they own the code, and say why the stub is not asked whether it was called.
 
-### Part 3 — The Test Code
+### Ch 4 — Interaction Testing Using Mock Objects
 
-### Ch 6 — Unit Testing Asynchronous Code
-Promises and `async`/`await` let a test wait for asynchronous work and observe its result. Fake timers provide deterministic control over time-dependent code. The chapter compares polling with signal-based completion so tests finish reliably without arbitrary delays.
+Return values and state changes do not cover the third end result from chapter 1: a call to a third party that may not answer. Interaction testing checks that call. A fake is the general word for a stand-in. A stub supplies indirect inputs and is not judged. A mock decides pass or fail by verifying that the object under test called it as expected. He hand-writes a mock that records whether a notification was sent, then combines one mock with a stub in the same test: the stub feeds a file-system answer, the mock watches the outgoing call. More than one mock in a test usually means the test is checking several end results and will be hard to diagnose. Fake chains, where a stub's method returns another mock, bury the scenario. Hand-written mocks also rot: every new method on the interface is another empty body to maintain. The mistake is to assert on a stub, or to mock every collaborator because the framework makes it easy. A student should be able to label each double in a test as stub or mock, keep a single mock, and name the outgoing call that is the real behavior under test.
 
-### Ch 7 — Trustworthy Tests
-A trustworthy test fails when production behavior breaks and passes when that behavior works. It has one good reason to fail, and its name makes the failure comprehensible. It is also deterministic, so the same code and conditions always produce the same result. Untrustworthy tests are worse than no tests because they consume attention without providing dependable evidence.
+### Ch 5 — Isolation (Mocking) Frameworks
 
-### Ch 8 — Maintainable Tests
-The major anti-patterns include over-specification, brittle assertions, magic strings, duplicated setup, and tests that read like Rube Goldberg machines. These problems raise the cost of changing production behavior and diagnosing failures. Refactor tests with the same care given to production code.
+Hand-rolled fakes cost more as interfaces grow. An isolation framework builds the fake at runtime. Osherove uses NSubstitute: create a substitute, arrange a return value, and assert a received call, including for events. A dynamic fake replaces the handwritten mock from the previous chapter line for line, which makes the trade visible. He surveys the .NET frameworks his readers were actually using, including commercial ones, and spends time on a trap that shows up beyond .NET too: identifying methods by strings. A renamed method then fails the test for a reason unrelated to behavior, or fails to fail. Looser argument matching is the maintainability move when the exact string is an internal detail. Frameworks are best at interfaces. A constrained framework can fake virtual methods on non-sealed classes and little else. The mistake is a test that is shorter only because the magic is opaque, or a stringly-typed expectation that breaks on a rename. A student should be able to replace one handwritten fake with a framework fake and point at the line that would break if a method were renamed.
 
-### Ch 9 — Readable Tests
-Readable tests communicate the scenario, action, and expected result at a glance. Good names, factory methods, builders, and focused helpers remove irrelevant setup details. A visible AAA structure and an absence of test logic keep the example straightforward.
+### Ch 6 — Digging Deeper into Isolation Frameworks
 
-### Part 4 — Design and Process
+Constrained frameworks respect the language's normal rules: virtual methods, interfaces, non-sealed classes. Unconstrained frameworks, often profiler-based, can intercept almost any call, including statics and sealed types. That power matters for legacy code and is dangerous in new code because it removes the pressure to make a seam. Osherove's values for a good framework include future-proofing and usability. A future-proof test fails only for the right reason when production code changes. Features that support that include recursive fakes, ignored arguments by default, wide faking, and non-strict behavior, so an unexpected extra call does not fail the test. Strict mocks do the opposite: they encode the full protocol of calls, which is sometimes what a design book wants and often what makes a suite brittle. Design antipatterns in the frameworks themselves include over-complicated setup APIs and defaults that surprise. The mistake is to pick an unconstrained tool so you never have to change production design, or to turn on strict mode and call the resulting fragility "thoroughness." A student should be able to say what a constrained framework cannot fake, and when that limitation is a feature.
 
-### Ch 10 — Test-Driven Development
-The chapter explains the red-green-refactor rhythm of test-driven development. It discusses situations where TDD helps and cases where the technique may not fit. It also examines why development teams adopt the practice and why they sometimes abandon it.
+## Part 3 — The Test Code
 
-### Ch 11 — Working with Existing Code
-Characterization tests record how existing code currently behaves, including behavior that may not be documented. Finding seams identifies places where dependencies can be controlled without a broad rewrite. Add a focused test before changing legacy code so the existing behavior is protected.
+### Ch 7 — Test Hierarchies and Organization
 
-### Ch 12 — Working in a Team
-Teams need shared standards for naming, structure, and acceptable test quality. Test code belongs in code review and remains the development team's responsibility. Treating "the QA writes the tests" as the default is an antipattern because it separates implementation from fast technical feedback.
+Tests that never run in the automated build are stories, not checks. He maps the suite by speed and type so a developer can run the fast set constantly and leave the slow set to a later stage. Tests belong in source control beside the code they protect. Mapping test classes to the code under test can follow the class, the feature, or the project layout. Cross-cutting concerns, such as time or logging, get injected once so every test does not reinvent the seam. The larger move is a test API for the application: inheritance hierarchies of test classes when many cases share a workflow, and utility methods that speak the domain. An API nobody knows about does not exist, so he wants the helpers visible to the team. The mistake is a flat pile of tests that only the author can navigate, or a deep inheritance tree of test base classes that hides the scenario. A student should be able to place a new test in source control, decide whether it is fast enough for the inner build, and add a helper only when a second test needs the same words.
 
-### Ch 13 — Working with Different Test Types
-The test pyramid recommends many unit tests, fewer integration tests, and the fewest end-to-end tests. Each level trades execution speed and isolation for broader confidence. The chapter also presents the testing trophy as an alternative emphasis for frontend-heavy codebases.
+### Ch 8 — The Pillars of Good Unit Tests
 
-### Ch 14 — Other Resources / Where to Go Next
-The closing chapter points readers toward deeper material after they learn the book's core techniques. Recommended resources include *xUnit Test Patterns* and *Growing Object-Oriented Software, Guided by Tests*. These references extend the discussion into test smells, pattern catalogs, and outside-in design.
+The three pillars are trustworthy, maintainable, and readable. A trustworthy test fails when behavior breaks and passes when it does not. Delete or change a test when it no longer matches a decision the team still wants. Logic inside a test, branches and loops, means the test needs its own test. Unit tests and integration tests should not share a run if a slow or external failure would teach people to ignore red. Coverage is a review aid, not proof. Maintainable tests avoid reaching for private methods. They remove duplication, use setup methods without hiding the important values, and enforce isolation so order does not matter. Several asserts are a problem when they check unrelated concerns, not when they describe one outcome. Overspecification couples the test to call sequences that are not the behavior. Readable tests name the scenario, name the variables for the role they play, and keep the action visually separate from the asserts. The mistake is a green suite nobody believes, or a test that breaks when a private helper is renamed. A student should be able to score a test on the three pillars and name which edit would move a zero to a one.
 
-## Why it pairs well with GOOS
-GOOS is opinionated about *style* (London-school, outside-in). Osherove is opinionated about *maintainability* in the long term. Reading both gives you both halves of test design.
+## Part 4 — Design and Process
 
-## Why it's deeply integrated into `/mithril test-quality`
-The "trustworthy + maintainable + readable" trio is the test-quality agent's primary scoring rubric.
+### Ch 9 — Integrating Unit Testing into the Organization
+
+Skill is not adoption. Osherove treats the reader as an agent of change who will be asked hostile questions and should prepare answers before the meeting. Find champions and blockers. Look for an entry point: one team, one painful defect area, one build. Bottom-up guerrilla adoption can start without permission and stall without support. Top-down mandates can start a pilot and produce fake compliance. An outside champion and visible progress, aimed at a specific goal, survive the dip better than a slogan. The question list is the bulk of the chapter. How much time will this add. Will QA lose its job. How do we know the tests work. Is there evidence. Why does QA still find bugs. Where do we start if the code has no tests. What about many languages, or hardware, or bugs in the tests themselves. The debugger already shows it works. Must we do test-first. The mistake is a pilot with no goal and no one who will answer these questions in public. A student should be able to pick an entry point and answer, without bluster, why a green unit suite does not put QA out of work.
+
+### Ch 10 — Working with Legacy Code
+
+Legacy here means code without tests, which is hard to change safely. The first question is where to add tests, not how to rewrite the system. Easy-first picks low-risk seams so the team learns the tools and builds a habit. Hard-first picks the area that hurts most, where a test would pay off immediately and where the team may also get stuck and give up. He wants integration tests around the behavior before a refactor, so the characterization of today's system is in place before seams are cut. Tools matter more here than in greenfield work. Unconstrained isolation frameworks can fake what the design will not let you replace. He points at JMockit for Java, at Vise for seeing what Java code does while you refactor, at acceptance tests as a outer net, and at Feathers for the seam catalog. The mistake is a months-long rewrite with no characterization tests, or a tool that fakes so much that the design never grows a seam. A student should be able to choose easy-first or hard-first for a real pile of code and say what must be pinned before the first extract-method.
+
+### Ch 11 — Design and Testability
+
+Testability is a design concern because untestable code is code you cannot change with confidence. His goals are opinionated and language-specific: methods virtual by default, interfaces at seams, classes unsealed, no `new` of a concrete collaborator inside a method that has logic, no direct calls to static methods that do work, no logic in constructors or static constructors, and singleton behavior separated from the object that holds the single instance. The costs are real. More interfaces and virtual methods are more work and sometimes more indirection. Tests can expose behavior a vendor considers sensitive. Some environments cannot be redesigned. Dynamic languages avoid part of the ceremony because they can replace methods without a seam you designed. He closes on a worked example of a design that is hard to test and on a short reading list. The mistake is either to seal and static everything and then demand high coverage, or to add interfaces everywhere and call the resulting noise a test strategy. A student should be able to find the `new` or static call that blocks a unit test and name the seam that would remove it without pretending the seam is free.

@@ -8,121 +8,138 @@ focus: TDD mechanics, baby steps, red-green-refactor
 
 # Test-Driven Development: By Example — Kent Beck (2002)
 
-The book that codified TDD. Two long worked examples surrounded by a pattern language. Beck shows TDD by *doing it*, not by lecturing about it.
+This note is from the full Addison-Wesley book (local PDF, 217 pages), not from a short excerpt. Beck's aim, which he credits to Ron Jeffries, is code that is both clean and working. Two rules carry the book: do not write production code unless an automated test has failed, and remove duplication. Together they force a rhythm of a failing test, the smallest change that passes, then a cleanup. Part I grows multi-currency money in Java. Part II grows a tiny Python test framework by testing it with itself. Part III is a pattern language for choosing tests, getting to green, and reshaping the design. The two appendices (influence diagrams, and a Fibonacci exercise) are not chapters.
 
-## Part I — The Money Example (Java)
-
-A multi-currency money implementation built test-first. Each chapter is one small step.
+## Part I — The Money Example
 
 ### Ch 1 — Multi-Currency Money
-Start with a concrete failing test: `5 USD * 2 = 10 USD`. The test turns a broad multi-currency requirement into one small, observable behavior. Beck also begins a list of tests to write so that new ideas are captured without interrupting the current step.
+
+A portfolio report that used to be all dollars now has to total mixed currencies, which means multiplying a price by a share count and adding amounts only after an exchange rate is applied. The mistake is to open a design document and invent the objects. Beck starts a written list of tests, marks the one he is doing, and refuses the first interesting case because it is too big. The first story is five dollars times two equals ten dollars. That test does not compile, which counts as red. He makes it compile with empty classes, then passes it by returning the constant ten. The constant duplicates the ten already written in the test, so the next move stores the constructor argument and multiplies. A student should be able to turn a vague feature into a list, pick a tiny observable behavior, and treat a duplicated literal as the signal to generalize.
 
 ### Ch 2 — Degenerate Objects
-Write the simplest implementation that could pass, even if it returns a constant. This deliberately incomplete solution gets the test suite back to green with minimal speculation. Later tests will force the implementation to become more general.
+
+The cycle is now explicit. Write a test that tells the story of the interface you wish you had. Get the bar green in seconds, even if the code is sinful. Only then remove the duplication you just introduced. Clean-and-working is split on purpose: working first, clean second. That is the opposite of designing the elegant structure and then discovering it does not fit the behavior. The concrete defect is that `times` mutates its receiver, so five dollars is no longer five after one multiplication. Beck turns that disgust into a test that multiplies the same object twice and expects the original to survive. The fix returns a new object. The passing implementation is typed in because it is obvious, not triangulated. A student should be able to translate an aesthetic objection into a failing case, and to discuss behavior before arguing about the prettiest implementation.
 
 ### Ch 3 — Equality for All
-Tests drive the implementation of `equals()` and `hashCode()` through observable behavior rather than framework expectations. Two money values with the same amount should compare as equal. The example shows how a small test can introduce a necessary value-object contract.
+
+Money is being used as a value, like an integer: operations must not change the original. Value objects avoid aliasing bugs, where two names share one mutable amount and a write through one name corrupts the other. Once values are immutable, one five-dollar object should be as good as another, so equality is part of the contract, and hash codes will be too if these objects become map keys. Beck puts hash code on the list and does not build it yet. He also refuses to stare at the implementation of `equals`. The first test is five dollars equals five dollars, and the first green code returns true. A second case, different amounts, forces the comparison of the stored amount. Null and cross-type comparisons go on the list rather than into this step. A student should be able to derive the next test from the value-object constraint, fake a boolean, and generalize only when a second example demands it.
 
 ### Ch 4 — Privacy
-Tests press against the public API and reveal which implementation details can become private. Once multiplication behaves correctly, the test no longer needs direct access to the amount field. Encapsulation therefore emerges from demonstrated behavior instead of being imposed in advance.
+
+With equality available, the multiplication test can say what it means: the result of times two should itself be a ten-dollar value, not a raw field the test peeks at. Once tests speak in terms of whole values, the amount field has only one user, the money class, so it can become private. Beck treats that as a real risk, not a free win. If equality is wrong, the multiplication test that now depends on equality is wrong too, and the suite can go green while both operations are broken. TDD manages that risk by keeping the equality tests, not by pretending the suite is perfect. A student should be able to rewrite an assertion so it states the public fact, hide the field the assertion no longer needs, and name the new dependency between tests instead of ignoring it.
 
 ### Ch 5 — Franc-ly Speaking
-Add a `Franc` type to represent a second currency. Its implementation initially resembles `Dollar`, making duplication visible. That duplication becomes evidence for a later refactoring rather than a reason to design a hierarchy prematurely.
+
+The list still demands a second currency. Beck copies the dollar class into a franc class and gets a franc multiplication test passing by the same steps, including a moment of returning a constant. The two classes are nearly twins. That duplication is the point of the chapter, not an embarrassment to be designed away in advance. He will not invent a hierarchy until a later test forces shared behavior. He also notices that the first test is a little vague about the result type and leaves a sharper test on the list. A student should be able to add a parallel example by deliberate copying, leave the duplication visible, and resist a superclass that exists only because two files look similar.
 
 ### Ch 6 — Equality for All, Redux
-Refactor `equals()` so that `Dollar` and `Franc` share the behavior through inheritance. The existing tests protect equality while the structure changes. This step demonstrates that refactoring follows a green test suite.
+
+The duplicated equality methods are the next waste. Beck moves amount and equality up into a money superclass so dollar and franc both inherit one comparison, and the existing tests keep the bar green while the methods move. Sharing the code creates a new question the old copies had hidden: nothing in the common method says that a franc is not a dollar. He does not patch that in the same breath. The order is the point. Get the duplication out while the tests you already trust are passing, then write down the new fear instead of mixing a structural move with a behavior change. A student should be able to pull an identical method up to a parent, rerun the suite before editing further, and record the behavioral hole the shared code just opened.
 
 ### Ch 7 — Apples and Oranges
-Add a test showing that a `Franc` must not equal a `Dollar`, even when their amounts match. The production code is then changed to reflect that distinction. The test clarifies that currency type is part of the value's identity at this stage of the design.
+
+The hole becomes a test. Five francs must not equal five dollars, and today they do, because equality looks only at the amount. The quick fix compares classes as well as amounts, so a dollar object and a franc object with the same number are different. Beck immediately dislikes that fix. Class identity is a Java fact, not a banking fact, but there is still no currency concept in the model, and this one test is not a good enough reason to invent one. The comparison stays, with a note that a domain criterion should replace it. The mistake to avoid is either ignoring the cross-currency case or designing a currency type "while you are here." A student should be able to turn a nagging case into a failing assertion, take a local fix that the tests demand, and say why the fix is allowed to smell.
 
 ### Ch 8 — Makin' Objects
-Replace direct constructors with factory methods such as `Money.dollar()` and `Money.franc()`. The factories hide the concrete classes from callers. This prepares the design for consolidating those classes without rewriting every test.
+
+Dollar and franc no longer earn their keep as subclasses, but deleting them in one move would not be a readable demonstration, and it would also be a large step. Beck reduces direct mentions of the subclasses first. A factory on money returns a dollar, the test is redeclared in terms of money, and the compiler then demands that `times` exist on money. He declares money abstract and leaves `times` abstract rather than guessing a body. After the suite is green he points the other tests at the factories too. The mistake is a big-bang deletion of types the tests still name. A student should be able to hide a concrete class behind a factory, follow the compiler's list of call sites, and stop when the tests are green instead of finishing the deletion in the same edit.
 
 ### Ch 9 — Times We're Livin' In
-Generalize the `times()` operation behind the shared `Money` abstraction. Tests continue to describe multiplication in terms of currency values rather than concrete subclasses. The change moves duplicated behavior toward a common interface while preserving results.
+
+The useless subclasses are still there. Beck asks which list item would help kill them, and answers with currency, then catches himself specifying the implementation before the test. The test he wants is simply that a dollar reports the currency `"USD"` and a franc reports `"CHF"`. He considers flyweight currency objects and rejects them. Strings are enough until something forces a richer type. Currency is stored and returned, and equality can now compare currencies instead of classes, which is the domain criterion chapter 7 lacked. Multiplication is still duplicated. A student should be able to test a concept before building a fancy representation of it, and to replace a language-level check with a domain field once a test calls for that field.
 
 ### Ch 10 — Interesting Times
-Apply the generalized multiplication behavior to both dollars and francs. Tests verify that each currency preserves its identity after multiplication. The remaining duplication becomes small enough to remove safely.
+
+The goal for the chapter is one money class. The two `times` methods are close and not identical, and no local edit makes them the same. Beck goes backward, inlining the factory methods he had just introduced, the way a cube has to be twisted away from the solved face. Once the franc method no longer calls a virtual factory, the currency field can be passed through and the two bodies match. The common method moves up. He treats the detour as normal, not as a failed design: the duplication worth removing was between the two currency classes, and one method plus the currency string is enough to erase it. A student should be able to inline a fresh abstraction when it blocks the next unification, make two methods textually identical, and only then delete one of them.
 
 ### Ch 11 — The Root of All Evil
-The growing hierarchy shows that inheritance has been overused. Replace subclass-based currency distinctions with a currency field inside one `Money` representation. Composition removes duplicated classes while the tests preserve their externally visible behavior.
+
+After the common behavior has moved up, the subclasses contain constructors and nothing else. A constructor is not a reason to keep a subclass. Beck retargets references at money, deletes dollar once nothing names it, and finds franc still pinned by a test that exists only to compare the two classes. That test is now a burden: it demands a type the design is trying to remove. He deletes the test and the franc class with it, then deletes the separate franc multiplication test because the remaining logic does not branch on currency. The mistake is keeping tests that protect an old structure after the behavior they cared about is covered more directly. A student should be able to finish a deletion the compiler can see, and to drop redundant tests without losing the cases that still distinguish currencies.
 
 ### Ch 12 — Addition, Finally
-Introduce `Money.plus(Money)` through a failing addition test. The result cannot always be represented as a single money value, especially once currencies differ. This pressure reveals an *expression* abstraction that can represent unreduced arithmetic.
+
+The original story, five dollars plus ten francs, is still too muddy to write in one test, so Beck copies the open items onto a fresh list and starts with five dollars plus five dollars. The implementation looks obvious, so he adds the amounts instead of returning a constant, and he says outright that he will take larger steps when the design is obvious and smaller ones when it is not. He then slows down on the test itself. Mixed-currency addition cannot return a single money if the rate is not yet applied, and most of the system should not have to care. The result of `plus` becomes an expression, a sum of two money objects, and a bank will later reduce that expression to a currency. The careful part is the shape of the test, not the arithmetic. A student should be able to shrink a story they cannot yet tell, choose step size on purpose, and introduce an intermediate result when a single value would lie.
 
 ### Ch 13 — Make It
-Implement `Sum` as an `Expression` containing an augend and an addend. The object records the addition without deciding immediately how to reduce it. Tests guide this new representation one observable property at a time.
+
+The simple-addition test is not done while ten dollars is still hard-coded inside `plus`. Earlier fakes were undone by replacing a constant with a variable. This fake does not work backward that easily, so Beck moves forward a step he admits feels speculative. `plus` returns a real sum, and a test casts the result and checks the two addends. That test reaches into the structure of the sum. He accepts it as a scaffold. He also sketches a `reduce` operation, first with a test that is really an implementation sketch, then with a tighter one. The mistake is either leaving the duplicated ten in place and calling the story finished, or demanding a pure public assertion before the new object has any behavior to assert. A student should be able to recognize data duplication in a fake, and to pin a new object's parts with a temporary structural test.
 
 ### Ch 14 — Change
-Introduce `Bank` as the context that reduces an expression to a requested currency. Reduction separates arithmetic structure from currency-specific interpretation. Tests show that a sum can now become a concrete `Money` value through the bank.
+
+Reducing a sum of dollars is not the same problem as exchanging money. Beck's "change" test turns two francs into one dollar at a rate of two, and he gets it green with an ugly special case inside money. Money now knows exchange rates, which he does not want. The bank should be the only place rates live, so `reduce` gains a bank argument and the test calls `bank.reduce`. Rate lookup moves to the bank, keyed by a pair of currencies. A missing rate is not designed away; the test that needs a rate installs one. He also reduces a plain money object through the bank, so money and sum share the expression protocol. A student should be able to spot knowledge that has landed in the wrong object, push that knowledge out through a new parameter, and extend a protocol so two kinds of expression reduce the same way.
 
 ### Ch 15 — Mixed Currencies
-Extend `Bank.reduce()` to handle expressions containing different currencies. Exchange rates provide the information needed to convert before combining values. Tests make mixed-currency addition concrete without embedding conversion rules in `Money` itself.
+
+The original scenario is finally written: five dollars plus ten francs reduces to ten dollars at two francs per dollar. It does not compile. Generalizing money to expression left loose ends, and Beck refuses to boil the ocean. He either writes a smaller test or follows the compiler one error at a time, and he chooses the slow path. The first run returns fifteen dollars, because the sum never reduces its parts. Reducing both sides fixes the number. He then widens declarations from the leaves back toward the test: addends are expressions, `plus` and `times` accept and return expressions, and each compiler error becomes the next edit. Sum's `plus` is stubbed and listed, not invented. A student should be able to back off a test that will not compile, chase one compiler error at a time, and generalize types from the inside outward.
 
 ### Ch 16 — Abstraction, Finally
-Collapse the separate `Dollar` and `Franc` implementations into one `Money` class. A currency attribute now carries the distinction that subclasses previously represented. The accumulated tests make this consolidation safe and confirm that the public behavior remains intact.
 
-### Ch 17 — The Money Example, Retrospective
-Review what the money example revealed about design emerging from tests. Small red-green-refactor steps exposed abstractions only when concrete behavior required them. The retrospective also makes the sequence of temporary duplication, generalization, and cleanup explicit.
+What remains is `Sum.plus` and `Expression.times`. Beck writes the sum-plus test by constructing the sum directly, because that form tells a later reader more than adding currencies and hoping. He notes that test code and model code came out similar in length, so TDD pays only if you write faster or write less once debugging and explanation are counted. Implementing times forces the operation onto the expression interface, and the compiler lists every type that must now provide it. He also tries a test he does not like, one that would inspect whether a currency check applies only when the argument is money. It drives the edit he was curious about, then fails as an experiment, and he deletes it. The mistake is keeping an experiment that reaches into guts, or polishing a test that is longer than the code without asking what the reader needed. A student should be able to finish a ripple of declarations, discard a bad test, and judge a step by what a later reader learns.
 
-## Part II — The xUnit Example (Python)
+### Ch 17 — Money Retrospective
 
-Build a test framework with itself. The "self-bootstrapping" demo of TDD's power.
+Beck does not call the money code finished. `Sum.plus` and `Money.plus` are still duplicated, and an expression class would be a home for that, but unfinished is acceptable. Code you touch daily should be solid. Code at the edge can be uglier if you rarely change it. When the list is empty he runs a critic, looks for tests that pass when they should not, and treats duplication he cannot remove as a sign that a design idea is still missing. The surprise of the example is the metaphor. Flat bags of money want same-currency terms merged. An expression does not, and the design changed when the metaphor changed. He ran the suite 125 times and was surprised once. Counts of lines and methods are similar in tests and model code, and test complexity stays low because the tests do not branch. Statement coverage is only a start. He also mutated lines with Jester. These tests do not replace performance, stress, or usability testing. A student should be able to say what "done" means in a large system, and why a metaphor is a design constraint rather than a pile of names.
+
+## Part II — The xUnit Example
 
 ### Ch 18 — First Steps to xUnit
-Begin a minimal xUnit framework by creating `TestCase` and proving that it invokes a named test method. The emerging framework is used to test itself, making the example self-bootstrapping. This first step establishes the smallest behavior needed before richer test lifecycle features can be added.
+
+The next product is a testing tool, and the only available test runner is the tool being built, so the first checks are printed by hand and kept tiny. The list says: invoke a named test method, run setup first, run teardown afterward even on failure, run many tests, and report collected results. A `WasRun` case holds a flag that the test method sets. Beck constructs it, prints the flag, defines the missing class when the file blows up, then replaces the direct call with `run`. `run` looks up the method by the name stored on the case and calls it. He treats that dynamic call as a pluggable selector and says he would rather not lean on it. The mistake is waiting for a finished framework before testing the framework, or taking a step so large that a hand check cannot see it. A student should be able to bootstrap a feedback loop with a printed flag, then fold that check into the object once the object can run itself.
 
 ### Ch 19 — Set the Table
-Add `setUp()` so a test can prepare its fixture before the test method runs. Tests record the order of calls to prove that setup happens first. Centralizing preparation removes repeated fixture code from individual tests.
+
+Bill Wake's three A's show up as soon as tests repeat: arrange the objects, act, assert. Arrange is often the same and the rest is not. Sharing one arranged object across tests would be faster, and it couples tests. A failure then topples the next ten, or worse, the suite passes only in one order. Beck assumes construction is cheap enough and creates the fixture every time. The test is that `wasSetUp` is true after `run`, which forces `TestCase.run` to call `setUp` before the test method. He then uses that hook to simplify both the sample case and the tests of the framework. One test is allowed to become simpler only because another test now guards the hook. The mistake is treating a shared mutable fixture as a harmless optimization. A student should be able to move repeated arrangement into `setUp`, argue for isolation over a little speed, and name which test makes another test safe to simplify.
 
 ### Ch 20 — Cleaning Up After
-Add `tearDown()` so a test can release resources after the test method runs. Tests verify the complete lifecycle from setup through execution to cleanup. The hook gives every test a consistent place for restoring its environment.
+
+If `setUp` opens a file or a socket, independence requires a `tearDown` that releases it. Another boolean flag would record the call, and Beck is tired of flags that forget order. He appends method names to a log string so the test can expect `"setUp testMethod tearDown "` as one sentence. The log makes an older flag test redundant, so he deletes it, then has to undo a clever `setUp` that is no longer earning its keep. He would rather refactor early and undo it than wait for a third copy. `tearDown` itself is tested through the log, and the first failure is a missing empty `tearDown` on the base class, caught by the framework under construction. He does not yet force teardown when the test method throws. That item stays on the list. A student should be able to assert call order with a log, delete a test the log replaces, and undo a refactor that the next test made pointless.
 
 ### Ch 21 — Counting
-Introduce a result object that records how many tests have run. `TestCase.run()` reports execution through this object instead of leaving progress implicit. The result abstraction prepares the framework to summarize more than one test.
+
+Beck wanted teardown-on-failure next, tried it, and backed it out. If that path is wrong, the framework swallows the very exception that would explain the mistake. Order matters: pick a test that teaches something and that you believe you can finish, and step back two moves if the following test sticks. The report he wants looks like a count of runs and failures with names attached. `run` returns a `TestResult`. The summary is faked as a constant, then the constant becomes a counter incremented in `testStarted`. A test for a broken method shows that failures are not recorded yet. He shelves that larger test and writes a smaller one he can make green. The mistake is implementing error-handling you cannot see fail, or forcing a big test to stay red while you invent the whole reporter. A student should be able to justify the order of tests, grow a constant into a counter, and split a stuck test into a smaller one.
 
 ### Ch 22 — Dealing with Failure
-Extend the result object to record test failures as well as successful runs. A failing test should be reported without terminating the entire suite. Tests define how exceptions become failure information that callers can inspect.
+
+The shelved test needs the summary to change when a test fails. Beck writes the smaller cousin first: a result that has been told `testStarted` and `testFailed` prints one run and one failure. With the formatting green, the only remaining problem is to send `testFailed` at the right time, which is the `catch` around the test method. He notes a hole without fixing it. An exception from `setUp` still skips that `catch`, so tests would not stay independent, and the item goes on the list as its own test. He also records that he will not count a failure in tiny extra steps once the coffee has kicked in and the path is obvious. The mistake is either ignoring a known hole or widening the current edit to cover it. A student should be able to drive formatting with direct messages, then wire the real exception into those messages, and to park a nearby bug as a listed test.
 
 ### Ch 23 — How Suite It Is
-Create a test suite that groups multiple test cases. The suite runs each case into one shared result, accumulating the run and failure counts. This composite structure lets the framework handle collections without changing how individual tests behave.
+
+Calling every test by hand at the bottom of the file is duplication, and it is the missing object. A suite should hold tests, run them, and report one result. Composite says a group must understand the same messages as a member, so `run` cannot return a fresh result from the case while the suite wants to pass a result in. Default arguments are wrong because Python would reuse one result object. Splitting `run` into two poorly named methods is a hint the split is bad. Beck allocates the result in the caller and passes it down, a collecting parameter, then admits he wrote some of the suite before the test was green and tells the reader to notice. Failing callers are updated, and the result object moves into `setUp`. Automatically building a suite from a test class stays on the list for the reader to finish. A student should be able to make a composite obey the same protocol as one item, and to confess a step that outran its test.
 
 ### Ch 24 — xUnit Retrospective
-Review the test framework that emerged from successive red-green-refactor steps. It now supports `TestCase`, `setUp()`, `tearDown()`, result recording, and suites without having been designed all at once. The retrospective shows that TDD can grow testing infrastructure through the same feedback process used for application code.
+
+If you ever build your own runner, the test list matters more than these Python details. A tool that can run cases like these can keep tests isolated and composable, which is enough to develop test-first. Beck still sees two reasons to write xUnit in a language that already has one. Mastery: some ports have grown fatter than the idea, and a small version you built stays understandable. Exploration: eight or ten tests in a new language force you through the features you will use every day. He also separates assertion failures from other errors, because failures take longer to debug and the user interface should show errors first. JUnit's `Test` interface is what both a case and a suite implement. A scripting case can implement the same two operations and ride along. The mistake is equating "we have a library" with "we understand the library." A student should be able to explain why a failing assertion is not the same kind of event as an unexpected error.
 
 ## Part III — Patterns for Test-Driven Development
 
-A pattern language for the *mechanics* of TDD.
+### Ch 25 — Test-Driven Development Patterns
 
-### Red Bar Patterns
-- **Test List**: write down the tests you want to write before starting.
-- **Test First**: write the test before the production code.
-- **Assert First**: write the assertion before the rest of the test.
-- **Test Data**: use data that makes the test obvious.
-- **Evident Data**: use literal expected/actual values.
-- **One-Step Test**: pick the simplest next step that teaches you something.
-- **Starter Test**: pick the simplest possible first test.
-- **Explanation Test**: write tests to *learn* unfamiliar code.
-- **Learning Test**: tests for libraries you depend on.
-- **Another Test**: when sidetracked, add a test to the list and continue.
-- **Regression Test**: write a test the moment a defect is reported.
+These patterns answer how testing is done under the two rules, not which algorithm to write. An automated test is one you can run again. Isolated tests do not affect one another, so any subset can run in any order. Shared fixtures are the usual temptation, and the order bugs cost more than rebuilding objects. Before a session, write the list of tests you already know you need. Write the test before the code. Under stress, people test less, make more errors, and feel more stress. Testing first turns that loop around, but only if the tests pay off quickly enough to survive other sources of stress. Write the assertions before the rest of the test so the expected result is settled while the arrangement is still negotiable. Choose data that a reader can follow, and do not reuse one constant for two different meanings. Put the expected and actual expressions in the test so the relationship is visible. A student should be able to pick a test off a written list, assert first, and defend isolation when someone offers a shared fixture for speed.
 
-### Green Bar Patterns
-- **Fake It (Till You Make It)**: return a constant; replace with logic later.
-- **Triangulate**: only generalize when two tests force it.
-- **Obvious Implementation**: when you know the answer, just write it.
-- **One to Many**: handle a single first, then generalize.
+### Ch 26 — Red Bar Patterns
 
-### Refactoring Patterns
-Reconcile differences, isolate change, migrate data, extract method, etc.
+Red-bar patterns are about which failing test to write next, and about what to do when progress stalls. Take one step that teaches something and that you are confident you can implement. Start on a variant of the operation that does almost nothing, so the first bar comes from a real path rather than from a pile of cases. If you are the only person testing on a team, ask for and give explanations as tests instead of preaching. Pushing the practice at people stops it faster than silence. Before you bury an unfamiliar library call, write a learning test for it. If a discussion sprouts a side idea, add another test to the list and return to the point. When a defect arrives, first write the smallest test that fails for it and will pass once it is gone, then ask how the original session could have known. Leave the keyboard when you are tired or stuck. If you are lost, throw the attempt away rather than decorating it. A student should be able to choose the next test by confidence and information, and to park distractions on the list instead of in the code.
 
-### Mastering TDD
-Slowing down when stuck. Coverage. When *not* to use TDD. Reusing tests in different contexts. The "putting it all together" review.
+### Ch 27 — Testing Patterns
 
-## The fundamental discipline
-1. Red — failing test.
-2. Green — make it pass, fastest possible.
-3. Refactor — remove duplication, improve names.
+These patterns handle tests that are awkward to write. If the next case is too big, write a child test that is a smaller piece of it and come back. If the object under test needs an expensive or complicated resource, build a mock object, a cheaper stand-in that the test controls. If you need to know that one object talks to another, a self-shunt makes the test itself the collaborator, so the test records the messages it receives. If the sequence of messages matters, append to a log string and assert the whole log. If an error path is hard to trigger, force it with a crash-test dummy that throws. When you stop for the day alone, leave the last test broken so the next session starts red. When you stop in a team, check in clean so nobody else inherits your half-step. The mistake is either skipping the resource you cannot easily run, or checking a private red bar into a shared tree. A student should be able to shrink a stuck test, fake a collaborator on purpose, and choose a stopping state that matches who will read the code next.
 
-## Why it endures
-Beck wrote this book by *doing* TDD on the page; you watch the discipline create design pressure. The cognitive shift is hard to describe and easy to feel through the example.
+### Ch 28 — Green Bar Patterns
+
+Once a test is red, the only job is to make it green. Fake it: return a constant, watch the test pass, then replace the constant as duplication with the test becomes obvious. Triangulate when you do not trust yourself to generalize. A second example, with different data, is what makes the constant illegal. Stop abstracting after one example. If the implementation is obvious, type it in. Beck's rule of thumb is to fake until he is bored and then switch to the obvious code, going back to triangulation only when he is surprised. One-to-many says to make the operation work for a single object first, then for a collection, rather than starting from loops and empty cases. The mistake is either polishing a general solution while the bar is still red, or inventing a collection abstraction from a single example. A student should be able to get green with a constant, name which second test forces the real formula, and take the obvious implementation without apology when they can already see it.
+
+### Ch 29 — xUnit Patterns
+
+The framework patterns are the small vocabulary Part II just built. An assertion is a boolean expression that fails the test when the condition is false, so the check survives after the author leaves. A fixture is the shared arrangement, moved out of local variables into `setUp`, with the warning from earlier chapters still attached: fresh fixtures, or you will couple tests. An external fixture overrides `tearDown` to release files, sockets, or database rows. A single test case is a method whose name begins with `test`, so the runner can find it by naming convention. An exception test catches the exception it expects and fails if that exception never arrives. All tests is a suite of suites, one per package plus a root, so one command runs the lot. The mistake is a test that only a human can judge, or a fixture that allocates something `tearDown` does not free. A student should be able to map a hand-checked script onto fixture, method, assertion, and suite without adding features the tests have not asked for.
+
+### Ch 30 — Design Patterns
+
+Beck only keeps design patterns that showed up while the tests were driving, and he states each as a problem the code actually had. A command object is a computation you can hold and run later: a test case. A value object is equal by its fields which is what money became. A null object stands for a special case so callers skip scattered nothing-checks. A template method fixes the skeleton and leaves a step overridable, which is `run` around setup, the test, and teardown. Vary behavior first with a pluggable object, often a conditional. A pluggable selector stores a method name and invokes it, which hides the call, so he treats it as easy to overuse. A factory method hides the concrete class from the caller. An imposter speaks an existing protocol and changes the computation by substitution. A composite makes a group speak that protocol, which is the suite. A collecting parameter is passed along so many objects add to one result. Singleton, used as a fake global, is rejected. A student should be able to point at a test that forced each pattern, and to prefer the simpler variation until a test makes it hurt.
+
+### Ch 31 — Refactoring
+
+In this book a refactoring may change the program as long as the tests that already pass still pass. That observational equivalence is only as good as the tests, so a green suite is not a license to check in a change you already suspect. Reconcile differences by making two copies alike until one can be deleted, working backward from a trivial last step. Isolate the part that must change, usually by extracting a method. Migrate data by carrying old and new representations together until every reader has moved. Extract an interface when a second implementation appears. Move a method by copying it to the class that should own it, then delegating. Turn a method into an object when temporaries will not extract cleanly. Add a parameter, or move one up to the constructor, in steps the tests can follow. The mistake is a leap of faith across control flow when a chain of tiny edits would have been checkable. A student should be able to perform one of these moves without a red bar in the middle, and to add a test when they notice the suite would not catch a mistake.
+
+### Ch 32 — Mastering TDD
+
+Beck closes with questions rather than a checklist. Take tiny refactoring steps by hand, and larger ones once a tool collapses them, but only steps you will actually make. Write tests until fear turns into boredom. Skip code you did not write unless you distrust it, and pin a library surprise with a test that fails if the surprise goes away. A huge setup means the objects are too big. Setup you cannot share means they are tangled. A suite much slower than about ten minutes gets trimmed, or the design is hard to slice. Fragile tests mean action at a distance. Frameworks appear when you refuse to design for tomorrow: the second feature creates duplication, and a later one forces the abstraction. Application tests are slow, so he keeps small tests for the minute-by-minute bar. To switch midstream, cover the code you are about to change, not the whole system. This structures analysis and design. It is not mainly a testing technique, and it is not a reason to drop the rest of Extreme Programming. A student should be able to read a painful test as a design symptom and name what the discipline leaves out.
