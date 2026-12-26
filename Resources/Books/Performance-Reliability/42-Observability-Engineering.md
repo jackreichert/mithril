@@ -8,48 +8,115 @@ focus: High-cardinality events, debugging production, structured telemetry, samp
 
 # Observability Engineering — Majors, Fong-Jones, Miranda (2022)
 
-The modern statement of **observability as a product capability**: the ability to ask novel questions about production behavior without shipping new instrumentation first. It is the companion to *Site Reliability Engineering*'s golden signals — SRE tells you *what* to measure for reliability; this book tells you *how* telemetry must be shaped so humans can debug unknown-unknowns. Feeds **mithril-delivery** (observability prerequisites) and **mithril-flow** (source→sink diagnosis).
+Local copy: none. This note is from public chapter guides, not a local book.
 
-## Core claims
+This note follows the 2022 first edition. Observability here is the ability to ask a new question about production from telemetry you already kept, not a rebrand of the dashboard you already had. The 2016 SRE book still owns the reliability target. This book owns the shape of the data you need when that target slips and nobody predicted the slice that slipped.
 
-### Observability ≠ monitoring
-- **Monitoring** asks known questions (dashboards, alerts on predefined SLOs).
-- **Observability** supports *unknown* questions: "why is *this* cohort slow?" requires high-cardinality, high-dimensionality event data, not only pre-aggregated metrics.
+## Part I — The Path to Observability
 
-### Events first, not "three pillars" as silos
-- The popular "metrics + logs + traces" split is useful tooling taxonomy but a poor *mental* model if each pillar is stored without joinable context.
-- Prefer **wide structured events** (or rich spans) with enough dimensions (service, route, tenant, version, region, status, latency) that you can break down *after* the fact.
-- Trace context (`trace_id` / `span_id`) must propagate across process boundaries — otherwise distributed systems are undebuggable (cross-ref Theme 15 / Waldo).
+### Ch 1 — What Is Observability?
 
-### Cardinality is a feature (within bounds)
-- High-cardinality fields (user id, request id, order id) enable debugging individual journeys.
-- Unbounded cardinality without sampling/aggregation strategy blows cost and can leak PII — pair with Theme 12 (no PHI/PII in logs) and deliberate sampling (head vs tail-based).
+A system is observable, in the control-theory sense, when its outputs are enough to infer the internal state you care about. Software borrowed the word and then muddied it. The useful meaning is narrower: an engineer can explain a specific slow, wrong, or missing user experience without shipping a new metric first. Metrics and classic monitoring answer questions you already knew to aggregate. They collapse distinct requests into a rate before you know which request mattered. Cardinality is how many different values a field takes. Dimensionality is how many fields you can combine after the incident starts. Students hear "high cardinality" as a database problem to forbid, and they hear "observability" as the vendor's name for their old graphs. The mix-up hides the actual failure mode: a green average beside one tenant, one build, or one rare path that is on fire, with no field left that would name it. Modern systems have too many interactions for a fixed chart set to be the state.
 
-### Instrumentation is a design decision
-- Instrument at user-visible boundaries and critical path hops, not every function.
-- Golden signals (latency, traffic, errors, saturation) remain the floor; observability is how you *explain* a golden-signal breach.
+### Ch 2 — How Debugging Practices Differ Between Observability and Monitoring
 
-### Culture
-- On-call must be able to explore production data without filing a ticket for a new dashboard.
-- Blameless postmortems need data; without observability, postmortems become narrative guesswork (SRE ch.15).
+Monitoring data is built for questions written in advance. The debugging habit that follows is to open the dashboard, scan for a red box, and guess which subsystem "usually" causes that picture. Intuition is fast when the system is small and the failures repeat. It is a prior, not evidence, once many services can produce the same symptom. Traditional monitoring is reactive in a deeper way than "we alert after the fact": the alert can only fire on a condition someone enumerated, so an unknown shape of failure waits until a human happens to look. Observability-style debugging starts from the symptom and slices the events until the slice and the rest of the traffic disagree. Students treat a richer dashboard as the new practice. A dashboard is still a known question. The consequence of intuition plus pre-drawn charts is a long incident whose timeline is a sequence of wrong guesses, each one plausible, none of them checked against the requests that were actually slow.
 
-## What to encode in review
+### Ch 3 — Lessons from Scaling Without Observability
 
-- New endpoints/services ship **structured** logs + metrics + **trace propagation**, not "we can SSH and read a file."
-- Alerts attach to **symptoms** (SLO / golden signals), with enough event context to start debugging.
-- Diffs that add high-cardinality log fields of raw PII → security finding.
-- Diffs that add metrics with **only averages** and no percentiles/saturation → performance/operability finding (Theme 18).
-- Fire-and-forget async without correlation ids → flow/distributed finding.
+The chapter's case is Parse, a mobile backend that grew into a large multi-tenant service. Early on, a few graphs and engineers who held the system in their heads were enough, because the architecture and the traffic were still something a person could picture. Growth changed the system into many interacting parts, and it changed the practice the team needed: deploys, tenants, and client versions multiplied the ways a request could be odd. The lesson is not a moral about one company. It is what happens when the system becomes modern faster than the debugging habit. Students read a scaling story as a demand for more servers, or as nostalgia for the monolith. The mix-up is between capacity and explainability. You can add machines and still be unable to say which tenant the last change hurt. The consequence is an organization that is operationally large and diagnostically blind, so every new incident is investigated with the tools that fit the previous, smaller system.
 
-## Honest caveats
+### Ch 4 — How Observability Relates to DevOps, SRE, and Cloud Native
 
-- Vendor-neutral principles; implementation details (specific APM products) age quickly — prefer OpenTelemetry concepts over product names.
-- Cost of full-fidelity telemetry is real; the book is not a blank check for infinite retention.
-- Complements, does not replace, SRE's SLO/error-budget discipline.
+Cloud native systems, DevOps, and SRE all assume teams will change production often and still be accountable for the result. That assumption fails if the only way to understand a change is to have written the dashboard for its failure mode last quarter. Debugging used to mean a debugger on a box you could hold. It now means reconstructing one request across processes you do not log into. Observability is what makes the other practices executable: small deploys, error budgets, and shared on-call only work if the person who was not in the design meeting can still explain the regression. Students treat observability as a fourth department that sits beside SRE. The mix-up is between a job title and a capability those jobs already require. The consequence of adopting the deploy cadence without the data is a team that can ship quickly and cannot tell whether the ship was safe, so they either slow back down or page on mysteries.
 
-## Cross-refs in this library
+## Part II — Fundamentals of Observability
 
-- Theme [Performance & Operability](../../Themes/systems-design/performance-and-operability.md)
-- Theme [Delivery](../../Themes/systems-design/delivery.md)
-- [SRE summary](33-Site-Reliability-Engineering.md)
-- Skills: `delivery.md` § observability; `distributed.md` tracing; `security-review.md` logging/PII
+### Ch 5 — Structured Events Are the Building Blocks of Observability
+
+The unit that survives a new question is a wide structured event: one record per meaningful unit of work, with the fields you might later group by already on it. Metrics are a poor building block because they add values together before the question exists, and you cannot un-add them. Unstructured logs are a poor building block because a human can read a line and a query cannot reliably group it. Useful events carry the dimensions of the request you will care about in a bad hour: service, route, status, latency, version, and the identifiers that tie one user's path together. Students store "the three pillars" in three tools and call the collection observability. The pillars are a storage catalog. The mix-up is between having logs, metrics, and traces somewhere, and being able to ask one question across them. The consequence is three consoles and no join. High-cardinality identifiers are the feature that makes one journey debuggable, and they are also how personal data leaks into a retention store. Keep the field only when the question needs it, and do not put raw secrets in the event because a later sample might still keep that row.
+
+### Ch 6 — Stitching Events into Traces
+
+A trace is not a separate religion from events. It is events that share an identity across process boundaries, so a request that touched ten services is one story instead of ten local logs. Distributed tracing matters once a user request is no longer inside one address space. The mechanics are a trace identifier, span identifiers, parent links, and timestamps. You can build that by hand, and teams do, until a missing header at one hop silently starts a new trace and the picture lies. Custom fields on the span are what make the trace answer a product question rather than only a timing question. Students draw a waterfall and think the work is done. The mix-up is between a pretty trace of the easy request and a trace that carries the tenant, the feature flag, and the error on the request you were paged for. The consequence of propagation that stops at the edge of one framework is a distributed system that is undebuggable exactly where it crosses the boundary you do not own.
+
+### Ch 7 — Instrumentation with OpenTelemetry
+
+Events and traces appear only if some code emits them and some pipeline accepts them. Instrumentation is that emission. OpenTelemetry is the open standard this edition uses so the emit path is not a private agent tied to one vendor's process model. Start with automatic instrumentation to get a coarse trace without a month of manual spans. Then add custom instrumentation at the boundaries where the automatic span cannot know your domain: the operation name users would recognize, the feature flag, the result that is not an HTTP status. Send the result to a backend you can query. Students either wrap every function, which drowns the trace in noise, or they stop at the automatic spans and hope the framework's name for a function is the name of the user-visible work. The mix-up is between coverage and relevance. The consequence of only automatic spans is a trace that shows time in libraries and hides the decision your service actually made. Instrument the user-visible hop and the critical handoff, then stop.
+
+### Ch 8 — Analyzing Events to Achieve Observability
+
+Having events is not the same as being able to debug with them. Debugging from known conditions is the dashboard path: you already know which graph should move. Debugging from first principles is what you do when you do not. The core analysis loop is small. Start from the user-visible symptom, slice the events into a group that has the symptom and a group that does not, form a hypothesis about which field explains the difference, and check it. The brute-force part of that loop, trying many slices, is what a query engine should make cheap. The hypothesis is still yours. A promise that a model will skip the loop is misleading if the underlying data cannot express the question, because the model then narrates the same aggregates you already had. Students buy the analysis product and keep pre-aggregated metrics as the only input. The mix-up is between a faster search and a search over destroyed data. The consequence is an impressive console that cannot isolate the one build, tenant, or flag, so the loop ends where it started.
+
+### Ch 9 — How Observability and Monitoring Come Together
+
+Monitoring does not leave. It is the right tool for conditions you can name in advance and for infrastructure signals that must page even when no user request is in the trace: disk, saturation, a process that is gone. Observability is how you explain a breach those signals only announced. The split is system versus software. A machine can be sick in a way a metric already describes well. A software behavior that depends on one customer's data usually cannot. Assess what the organization is actually on the hook for before you throw away the paging checks that catch a dead node. Students stage a migration that deletes alerts and dashboards on the day the new tool arrives. The mix-up is between replacing a tool and replacing a question type. The consequence is a gap: known failures no longer page, and unknown failures still cannot be sliced. Keep latency, traffic, errors, and saturation as the floor you alert on. Use wide events to say which requests moved those signals.
+
+## Part III — Observability for Teams
+
+### Ch 10 — Applying Observability Practices in Your Team
+
+A tool purchase does not install a practice. Start from the incident or the debugging hour that already hurts, not from an instrumentation taxonomy. Communities and other teams' notes help you avoid inventing a private vocabulary. Buying the storage and query path is usually the first move, because building it is a product, and this book's later chapters are about how large that product is. Flesh out instrumentation iteratively on the painful path. Look for work the team is already doing, a migration or a new service, and attach the new events there instead of boiling the ocean. The last stretch is the hard one: people still open the old dashboard out of habit, and the new data helps only if on-call will query it during an incident. Students begin with a platform program and a year-long schema. The mix-up is between a complete telemetry model and a question the team can answer this month. The consequence of the platform-first plan is that the next incident still has no fields, because the schema was never in the path that pages.
+
+### Ch 11 — Observability-Driven Development
+
+Test-driven development asks you to state the behavior before you trust the code. Observability-driven development asks you to state how you will see that behavior in production before you trust the deploy. The events are part of the change, not a follow-up ticket. In a process you can reproduce locally, a debugger can still be the right tool. In a mesh of services, the bug often exists only in the interaction, so the place you debug is production data, and the instrumentation you ship is what makes that possible. Shifting the work left means the author of the change feels the missing field, instead of an on-call stranger a month later. Students hear "driven" and try to replace unit tests with traces. Tests and events answer different times. A test checks a behavior you could name. A wide event is how you find the one you could not. The consequence of shipping the feature without the fields is a faster pipeline that produces changes nobody can verify after they meet real traffic.
+
+### Ch 12 — Using Service-Level Objectives for Reliability
+
+Threshold alerts on causes and on saturated internal gauges train people to ignore pages. They fire for known conditions, including conditions users never felt, and they stay quiet for a novel user-facing failure that did not match the rule. The user experience is the north star: the service is unreliable when users are failing or waiting, not when a single host crossed a number you picked in a calm week. A service-level objective is that user-facing target made explicit, so an alert means the budget of unreliability is being spent. Students set the objective on a metric they already graph, which is often a cause, and then they wonder why the page is still noise. The mix-up is between an SLO and a renamed threshold. The consequence of the renamed threshold is the same fatigue, plus a document that claims the user's pain is what you measure. Alerting on the objective gives the on-call a reason to look. It does not, by itself, tell them which requests to look at.
+
+### Ch 13 — Acting on and Debugging SLO-Based Alerts
+
+An alert that waits until the error budget is already gone is an autopsy. You want a burn alert while there is still budget to save, which means looking at a sliding window rather than a single calendar month reset. Forecasting compares a short lookahead window, how fast you are burning now, with a longer baseline window, how fast you usually burn. The page means "at this rate the budget will not last," not "one host looks odd." Time-series aggregates can compute that rate. They are a bad tool for the next step, which is to find the requests inside the burn. Wide events can do both the objective and the explanation, because the failing requests are still rows. Students build a precise burn formula and attach it to a metric that cannot be sliced. The mix-up is between detecting the fire and locating it. The consequence is a correct page that the on-call cannot act on, so they fall back to the old dashboard hunt the SLO was supposed to replace.
+
+### Ch 14 — Observability and the Software Supply Chain
+
+Code you ship is only part of what runs. Shared client libraries, dependencies, and the path from commit to process are in the request too, and a change there can look like an application bug. The chapter uses Slack's need to see that chain: common instrumentation in shared libraries, and dimensions that say what was running, not only which service name handled the call. The operational questions are contextual. What does this request think it is doing, which alerting is tied to a user-visible symptom, and what changed. Students treat supply chain as a vulnerability scanner's job and leave it out of the event. The mix-up is between "what code is vulnerable" and "what code was on the request that just failed." The consequence of a trace with no version, no library build, and no flag is an incident that debates application logic while the input that changed was a dependency rollout. Put the changeable inputs on the event before you need them.
+
+## Part IV — Observability at Scale
+
+### Ch 15 — Build Versus Buy and Return on Investment
+
+Someone will propose building the query store, because the first events fit in a tool you already run. The return is not "we avoided a license." It is faster debugging against the cost of the people and the failure modes of the system you now operate. Building has a real cost, and so does "free" software once you staff upgrades, schema design, and the two-in-the-morning page. Building also has a benefit when your workload is genuinely unlike the products, and a risk when the side project becomes the critical path. Buying has a bill, and it has nonfinancial costs: a data model you do not control, a vendor's limits on the question you can ask, and the migration if you leave. Students frame the choice as purity versus lock-in, or as a spreadsheet of license fees alone. The mix-up is between the price on the quote and the cost of being unable to answer, or of owning a store you do not have time to run. The choice is also not binary. A bought core with your own instrumentation still counts.
+
+### Ch 16 — Efficient Data Storage
+
+Observability queries are wide, arbitrary, and high-cardinality. They arrive while someone is paging, and they often touch a short recent time range plus one rare field. A time-series database is built for a different question: regular numbers over time, with cardinality treated as the enemy. Other general stores can hold events and still fail the latency or the cost once every field is indexed the way a metrics system indexes a name. The strategies that match the workload partition by time, store columns inside those segments so a query reads the fields it named, and use parallelism so a scan of recent data stays interactive. The chapter's case is Honeycomb's Retriever, including how that kind of store looks up a trace, tiers older data, and refuses to pretend high cardinality is a bug. Students pick the database they already know and then ban user identifiers so it will not fall over. The mix-up is between a store that can hold the rows and a store that can answer at incident speed. The consequence of the ban is cheap storage of data that can no longer isolate one user.
+
+### Ch 17 — Cheap and Accurate Enough: Sampling
+
+Full fidelity of every event is often more expensive than the question is worth. Sampling keeps a subset and, if you record the rate, lets you estimate the rest. Constant-probability sampling is simple and biased toward whatever is common, so the rare error can vanish. Sampling on recent volume reacts when traffic spikes. Sampling by key keeps a fair share of each important dimension, such as an endpoint, instead of letting one noisy endpoint consume the budget. Traces add a timing problem: if you decide at the first span, you do not yet know the trace was an error, and if you decide at the end, you must have buffered it. Head sampling is the early decision. Tail sampling is the late one. Students sample to save money and then forget to store the rate, or they sample only successes because those are most of the bytes. The mix-up is between fewer rows and a lying picture. The consequence is an error budget computed from the traffic you kept by accident. Sampling also does not remove personal data from the rows you kept.
+
+### Ch 18 — Telemetry Management with Pipelines
+
+Events are not born inside the query store. A pipeline routes them, buffers them when a backend is slow, isolates a noisy service so it cannot drown the rest, and enforces capacity. It is also where you filter and augment: drop a field that should never have been emitted, add a region the process did not know, and keep the schema coherent enough that last week's query still runs. Security and compliance live here as much as in the application, because a pipeline that copies everything to a second vendor has copied the personal data too. The hard properties are dull and operational. Performance, correctness, availability, reliability, isolation, and freshness fail in different ways, and a pipeline that is merely "up" can still deliver late or corrupted events. The chapter's operational picture includes Slack moving metrics differently from logs and trace events. Students think of the pipeline as plumbing that cannot change the meaning. The mix-up is between transport and transformation. The consequence of an unaudited transform is a dashboard that moved because the pipeline changed, while the service did not.
+
+## Part V — Spreading Observability Culture
+
+### Ch 19 — The Business Case for Observability
+
+Teams often adopt the practice after a bad incident, which is a reactive case: the cost is already visible, and the ask is "do not repeat that week." A proactive case has to argue the return before the outage, in time returned to engineering, in deploys you dare to make, and in incidents that end in one slice instead of a day of guessing. Introducing the practice still needs the concrete stack from earlier chapters: instrumentation, a store that can answer, and a rollout that puts the tool in the hands of the people who are paged, not only in a platform channel. "Enough" is when the team can debug the failures they actually have without a new custom metric for each one. It is not when every function has a span. Students pitch observability as a moral improvement or as an infinite data budget. The mix-up is between more telemetry and a shorter path from symptom to cause. The consequence of the unbounded pitch is a rejected budget, or a retained firehose nobody queries. Tie the spend to the incidents and the delivery speed you can point at.
+
+### Ch 20 — Observability's Stakeholders and Allies
+
+Engineering on-call is the first user, not the only one. Support needs to see one customer's failed request without a war room. Product and customer success need to know whether a behavior is one account or a cohort. Sales and executives need a user-facing story that is not a hand-built slide from three tools. Those allies will reach for business-intelligence tools, which are built for a different contract: queries can be slower, history is cleaned and modeled, recency is in batches, and the structure is a warehouse schema rather than a wide event that appears the day the flag ships. Observability data is recent, messy, and ephemeral on purpose. Students either ban non-engineers from production data or copy every event into the warehouse and hope the nightly job is fresh enough for an incident. The mix-up is between a system of record for the business and a system of debugging for this hour. Use each for the question it can answer, and give support a path to the single request that the ticket is about.
+
+### Ch 21 — An Observability Maturity Model
+
+Maturity models are easy to turn into a score that flatters the team with the most tools. The reason to have one anyway is that observability shows up as organizational capabilities, not as a single install. The capabilities named here are operational and product outcomes: respond to failure with resilience, deliver code whose quality you can check, manage complexity and debt, release on a cadence you can predict, and understand what users actually did. A team can own a tracing vendor and still be unable to do those things. Another team can be early in instrumentation and already debug its worst path with events. Students adopt the model as a ladder of products to purchase, or as a grade to report upward. The mix-up is between a capability you can exercise during an incident and a stage number. The consequence of managing to the stage number is a program that looks advanced and still cannot say which users a bad release harmed. Use the model to find which capability is missing, then do the smallest instrumentation that would have changed the last incident.
+
+### Ch 22 — Where to Go from Here
+
+The word moved from a specialist's distinction into marketing, which is why the earlier chapters spend so long separating a new question from a pre-drawn chart. The practice that remains is unchanged by the slogan. Wide events, propagation across services, a query loop a human can run during a page, objectives tied to users, and a cost plan that includes sampling and a pipeline are the work. More reading and other teams' reports help. They do not replace emitting the fields on the service you are about to ship. Students finish a survey of the field and wait for the tools to settle before they instrument anything. The mix-up is between a stable product landscape and a stable question. The products will keep moving. The consequence of waiting is another year of incidents diagnosed by intuition. Start with the painful path, keep the event wide enough to slice, and do not call a dashboard a substitute for the question you have not asked yet.
+
+## Why it belongs in Mithril
+
+- **Delivery:** a new service needs structured events and trace propagation, or the on-call cannot see it.
+- **Operability:** alert on user-facing symptoms, then explain them with high-cardinality events. Averages alone are not that explanation.
+- **Limits:** full fidelity is a budget. Sampling and pipelines are part of the design, and raw personal data does not belong in the event just because a field is useful.
+
+## Sources read
+
+- https://www.oreilly.com/library/view/observability-engineering/9781492076438/
+- https://www.schweitzer-online.de/ebook/Majors/Observability-Engineering/9781492076391/A64300293/

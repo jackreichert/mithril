@@ -31,7 +31,8 @@ Resources/
 ├── Themes/                            # 20 concept guides: code-quality/, systems-design/, other/
 └── Originals/
     ├── README.md                      # Canonical URLs for open-licensed sources
-    └── Citations/                     # URLs / ISBNs / DOIs for copyrighted material
+    ├── Citations/                     # URLs / ISBNs / DOIs for copyrighted material
+    └── local/                         # Gitignored private PDFs. Not in the repo.
 ```
 
 ## How to use

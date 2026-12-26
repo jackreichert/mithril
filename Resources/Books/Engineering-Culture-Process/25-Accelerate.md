@@ -3,87 +3,83 @@ title: Accelerate — The Science of Lean Software and DevOps
 authors: Nicole Forsgren, Jez Humble, Gene Kim
 year: 2018
 category: Engineering Culture & Process
-focus: DORA empirics — four key metrics, capabilities that drive elite delivery performance
+focus: DORA empirics — four key metrics, capabilities that drive high delivery performance
 ---
 
 # Accelerate — Forsgren, Humble & Kim (2018)
 
-A research-backed sequel to *Continuous Delivery*. Where Humble & Farley's earlier book argued *what* to do, Accelerate provides the empirical evidence for *what works* — drawn from the DORA (DevOps Research and Assessment) State of DevOps surveys (2014–2017+).
+A research book, not a practice manual. The PDF is the 2018 edition: sixteen chapters. Part I (chapters 1–11) reports what the 2014–2017 surveys found. Part II (chapters 12–15) is the method. Chapter 16 is a guest essay by Steve Bell and Karen Whitley Bell. The 24 capabilities are placed below in the chapters the book’s own quick reference assigns. This edition’s performance groups are high, medium, and low. It does not use a later “elite” tier.
 
-## Part I — What the research shows
+## Per-chapter summary
 
-Built around the **Four Key Metrics** (the DORA "Four Keys"):
+### Part I — What We Found
 
-1. **Deployment frequency** — how often code reaches production
-2. **Lead time for changes** — commit to production duration
-3. **Change failure rate** — % of deploys causing incidents requiring remediation
-4. **Time to restore service** (MTTR) — how long to recover from a production incident
+### Ch 1 — Accelerate
 
-Two measure **speed** (1–2), two measure **stability** (3–4). The book's central empirical finding: *elite teams beat low performers on all four simultaneously*. The intuition that speed trades off against stability is wrong; the trade-off is an artifact of low-maturity practices.
+Competition has moved to software, and the firms pulling ahead are not the ones running bigger projects with longer lead times. They use small teams, short cycles, and user feedback. The management claim is to focus on capabilities rather than maturity. A maturity model pushes every organization through the same linear stages and declares an end state. A capability model asks which outcomes you need and which abilities predict them, so two firms can improve different capabilities at once. The research names 24 capabilities that drive software delivery performance and, through it, organizational performance. The 2017 cut of the data, summarized here and measured in the next chapter, puts high performers far ahead of low performers on both tempo and stability: on the order of 46 times more frequent deploys, 440 times faster lead time from commit to deploy, 170 times faster recovery, and a change-failure rate about a fifth as large. The mix-up is speed with recklessness. High performers do not trade stability away to go faster. Teams that chase tempo without building quality in get larger failures. The consequence of a maturity checklist is a transformation that looks staged and does not move the outcomes.
 
-### The performance tiers
+### Ch 2 — Measuring Performance
 
-| Tier | Deploy freq | Lead time | Change failure | MTTR |
-|------|-------------|-----------|----------------|------|
-| **Elite** | On-demand (multiple/day) | <1 hour | 0–15% | <1 hour |
-| **High** | Daily–weekly | 1 day–1 week | 16–30% | <1 day |
-| **Medium** | Weekly–monthly | 1 week–1 month | 16–30% | <1 day |
-| **Low** | Monthly+ | >1 month | 16–30% | 1 week+ |
+Software inventory is invisible, design and delivery overlap, and the usual proxies fail. Lines of code reward verbosity. Velocity is a local planning aid that cannot be compared across teams. Utilization feels like efficiency and, by queueing logic, drives lead time up as it approaches the ceiling. The measures that survive are four. Delivery lead time here is from code committed to code running in production, not the fuzzy front end of product design. Deployment frequency stands in for batch size, because smaller batches are what let you deploy more often. Time to restore service and change-fail rate capture stability. Cluster analysis, which does not know which answers are “good,” still separates high, medium, and low performers on all four, every year of the study. High delivery performance lines up with organizational performance: profitability, market share, and productivity, a scale borrowed from earlier management research. The mix-up is a proxy with the outcome. Counting commits or busy hours does not tell you whether value reached a user, or whether the last change made the system harder to restore. The consequence is a team optimized for the proxy, slower and no more stable, while a dashboard says they are productive.
 
-(Numbers shift slightly each annual report; the *relationships* are stable.)
+### Ch 3 — Measuring and Changing Culture
 
-## Part II — The 24 capabilities
+Culture is real enough to measure if you pick a model that has a definition, a set of items, and predictive power. Westrum’s typology does that job. Pathological organizations are power-oriented: messengers are shot, responsibilities are shirked, bridging is discouraged. Bureaucratic organizations are rule-oriented: messengers are neglected, responsibilities are narrow, bridging is tolerated. Generative organizations are performance-oriented: messengers are trained, risks are shared, failure causes inquiry, and bridging is encouraged. Good information flow is the mechanism, not a mood. The survey items become a construct only after they pass checks that people read them in a common way. The same chapter records a statistical limit students skip. All four delivery metrics classify the performance groups. Only lead time, release frequency, and time to restore form the latent construct used when the book says “software delivery performance” predicts something else. Change-fail rate correlates strongly with that construct and is not inside it. Culture is not fixed by posters. DevOps practices predict a move toward generative culture. The mix-up is a values statement with information flow. The consequence of a pathological response to bad news is that leaders never hear the risk, so the transformation they announced has no data.
 
-The book maps 24 capabilities that *predictively cause* high performance, organized into five categories:
+### Ch 4 — Technical Practices
 
-### Continuous Delivery capabilities
-- Version control for all production artifacts
-- Deployment automation
-- Continuous integration
-- Trunk-based development
-- Test automation
-- Test data management
-- Shifting left on security
-- Continuous delivery as a practice
+Agile adoptions often kept the meetings and dropped the technical practices that Extreme Programming and *Continuous Delivery* treat as the point. This chapter measures continuous delivery as a bundle and finds that it predicts delivery performance. The capabilities the book places here are version control of all production artifacts, deployment automation, continuous integration, trunk-based development, test automation, test data management, and continuous delivery itself. Version control of system and application configuration predicted performance more strongly than version control of application code alone, which is the opposite of the habit that treats config as an afterthought. Trunk-based development means short-lived branches or none, not a long-lived line per feature. Test data has to be available and manageable or the automated suite is fiction. Loosely coupled architecture and tool choice also show up in the path diagram; the next chapter is where those two are examined. The mix-up is a continuous-delivery tool with the capability. A pipeline server without trunk integration, without config in version control, or without tests people trust does not produce the effect the model measured. The consequence is an “Agile” team whose lead time is still the length of a release branch.
 
-### Architecture capabilities
-- Loosely-coupled architecture
-- Empowered teams (can choose their tools)
+### Ch 5 — Architecture
 
-### Product & Process capabilities
-- Customer feedback
-- Value stream visibility
-- Working in small batches
-- Team experimentation
+Continuous delivery started on web systems, so it is fair to ask whether a mainframe, firmware, or a tightly coupled enterprise ball of mud can perform. The survey says the kind of system is mostly not the predictor. Low performers were somewhat more likely to be on certain legacy categories, and for most system types there was no significant link. What predicts is whether the architecture can be tested and deployed without a shared integration environment and without a meeting. High-scoring teams can change their service, test most of it on demand, and release it during business hours with negligible downtime, even when other services exist. Software and teams are both loosely coupled. Empowered teams, the second architecture capability, can choose tools for the people who use them rather than waiting on a central list. As headcount grows, low performers deploy less often per developer, medium performers stay flat, and high performers deploy more often. The mix-up is a microservice diagram with those properties. A distributed system that still requires a joint release is tightly coupled. The consequence is that adding people slows delivery, which convinces the organization that scale requires more process rather than better boundaries.
 
-### Lean Management capabilities
-- Lightweight change approval (no CAB review boards for routine changes)
-- Monitoring across system + customer
-- Proactive notification
-- WIP limits
-- Visualizing work
+### Ch 6 — Integrating Infosec into the Delivery Lifecycle
 
-### Cultural capabilities
-- Westrum organizational culture (generative > pathological)
-- Supportive leadership
-- Employee satisfaction
-- Learning culture
-- Job satisfaction
-- Transformational leadership
+Information security is often the next wall after operations: understaffed, late, and armed with review gates. Shifting left, the capability this chapter owns, means security reviews happen earlier, security properties are tested in the automated suite, and developers are given preapproved libraries, toolchains, and paths so the easy thing is the safe thing. Infosec moves from inspecting nearly finished work to building the means for developers to build security in. High performers spent about half as much time remediating security issues as low performers. The Rugged manifesto is cited as the same idea in another vocabulary: the people who write the code accept that it will be attacked and that ruggedness is everyone’s job, not a phase. A federal example makes the compliance point that pre-authorized platforms can shrink the work per system. The mix-up is a late penetration test with a security capability. A test that finds a class of bugs the pipeline could have prevented is cost, not design. The consequence of keeping infosec as a downstream gate is slower delivery and more remedial work, which is the opposite of the safety the gate was meant to buy.
 
-The data shows that orgs improving these capabilities measurably improve the four metrics — and orgs improving the four metrics get better commercial outcomes.
+### Ch 7 — Management Practices for Software
 
-## Part III — Validating the research
+Lean management, taken from Toyota’s need to build varied cars without drowning in inventory, predicts delivery performance only as a combination. Work-in-process limits on their own do not. Limits plus visual displays of the work, plus a feedback loop from production monitoring back to the people building the system, do. That is why the book places WIP limits, visualizing work, and monitoring in this chapter. Change approval is the surprising result. Approval only for high-risk changes, such as peer review inside the team, beat a heavier process. Approval by an external body such as a change advisory board was negatively associated with lead time, deployment frequency, and restore time, and had no helpful relationship with change-fail rate. It is risk-management theater: people far from the code cannot judge a large diff, and the ritual adds delay without the stability it claims. Segregation of duties, where regulation requires it, can be the pipeline plus peer review and an automated production path, not a meeting. The mix-up is a control with a board. The consequence of the board is a slower system that fails just as often, and a team that learns to batch changes to survive the meeting.
 
-Methodology chapter. Survey-based; structural equation modeling. The book is unusual in showing its statistical work and the threats-to-validity discussion. Critics note the survey-data limitation; supporters note the consistency across years.
+### Ch 8 — Product Development
 
-## Why it matters
+Winning the methodology argument is not the same as practicing it. Faux Agile keeps the ceremonies and still batches work into big projects, gathers requirements for months, and treats customer feedback as an epilogue. Lean product management, measured here, has four capabilities: working in small batches, making the value stream visible, incorporating customer feedback, and letting teams experiment. Small batches mean features thin enough to develop and release, including a minimum viable product that exists so you can learn, not a small version of the final scope. Experimentation means teams can try an idea and update the specification during development without an outside permission slip. That factor predicted organizational performance, and it is not a license to build whatever is interesting. It works together with the other three. The following year’s model flip supported the direction of the effect, not only a correlation. The mix-up is experimentation with unmanaged invention, or small batches with small projects that still ship twice a year. The consequence is a roadmap nobody has checked against a user, and a technical team whose continuous-delivery machinery has nothing small enough to practice on.
 
-- Provides the **empirical foundation** for advocating CD/TBD/automation. "Best practices" claims become "validated practices."
-- The **Four Keys** became industry-standard delivery measurement. DORA's continued reports keep them current.
-- "Speed and stability are not opposed" is the single most-cited finding.
+### Ch 9 — Making Work Sustainable
 
-## Pairs with
-- **Continuous Delivery** (Humble & Farley) — the *how*; Accelerate is the *evidence it works*.
-- **The DevOps Handbook** (Kim et al.) — operational application.
-- **DORA State of DevOps Reports** (annual at dora.dev) — continued empirical updates.
+Delivery performance that comes from heroics is not the result the rest of the book is selling. Deployment pain, the fear and friction of releasing, tracks a brittle process: software not built to be deployed, a rising chance of failure as the procedure gets more complex, and handoffs between groups. Continuous delivery practices are associated with less of that pain. Burnout, using Maslach’s framing of exhaustion, cynicism, and feeling ineffective, is an organizational outcome, not a personal weakness. The risk factors sit in the work: overload, lack of control, insufficient reward, breakdown of community, absence of fairness, and value conflicts. Organizations tend to try to fix the person. The research points at the environment, which managers can change, and at the technical and lean practices that lighten the load. Deployment pain and burnout are how you notice an improvement program that is extracting speed by spending people. The mix-up is resilience training with a sustainable system. The consequence of ignoring pain is attrition and a team that meets the metrics until the people who knew the system leave.
+
+### Ch 10 — Employee Satisfaction, Identity, and Engagement
+
+People are not a soft epilogue to the technical results. Engagement and satisfaction indicate loyalty and identity, they line up with lower burnout, and they predict profitability, productivity, and market share. Loyalty is measured with an employee Net Promoter-style question: whether people would recommend the organization, scored so that promoters and detractors can be compared. High performers have better loyalty. Identity items ask whether people are glad they joined, whether they speak well of the place, and whether they will put in effort beyond the minimum. Job satisfaction and the chance to learn, the “supporting learning” capability, sit in this chapter with that loyalty story. Satisfaction correlates with practices that give people decisions instead of menial toil, including customer feedback, visible flow, and the automation from earlier chapters. Diversity shows up as a finding the organization has to face, and the text is explicit that diversity without inclusion does not hold. The mix-up is a satisfaction score with a perk. A benefit does not substitute for work that uses judgment. The consequence of a transformation that improves deploy frequency and exhausts the team is a short win followed by the loss of the people who made it.
+
+### Ch 11 — Leaders and Managers
+
+Leadership was the gap in the early years of the study. Transformational leadership is the model they measured: vision, inspirational communication, intellectual stimulation, supportive behavior, and personal recognition. High-performing teams reported more of those behaviors than low-performing teams, at significant differences. The effect is indirect. Leaders do not replace the technical, architectural, product, and lean capabilities. They make it likelier that teams can adopt them, by protecting a generative culture, supporting experimentation, and working across silos. A leader who announces DevOps and leaves the capabilities unsupported does not get the outcomes. The practical advice is that the highest-leverage work is growing the culture the teams already need in order to use their expertise. The mix-up is transformational language with personal heroism, or a belief that good leadership can skip the technical practices. The consequence of the first is a cult of the manager. The consequence of the second is a sincere leader whose organization still cannot ship, because inspiration did not create version control, a trunk, or a loosely coupled architecture.
+
+### Part II — The Research
+
+### Ch 12 — The Science Behind This Book
+
+Case studies cannot tell you whether a practice caused the outcome or merely sat next to it. This chapter separates kinds of research so the reader can see what the statistics are and are not. Primary research collects new data. Secondary research reuses data someone else gathered. Qualitative work interprets meanings. Quantitative work measures. A Likert-type item turns a degree of agreement into a number so answers can be compared. Leek’s ladder is the analysis warning: descriptive analysis summarizes, exploratory analysis searches, and inferential or predictive analysis tests a stated relationship. The book’s main claims, that continuous delivery and architecture predict delivery performance and that delivery performance and culture predict organizational performance, sit in the predictive tier and were tested with regression methods, not with a single correlation. A population is everyone you mean. A sample is who answered. The mix-up is a correlation with a cause, or an exploratory fishing trip reported as a confirmation. The consequence is treating a vendor’s average, or one firm’s story, as if it had been tested the way these hypotheses were.
+
+### Ch 13 — Introduction to Psychometrics
+
+Survey distrust usually comes from push polls, double-barreled questions, loaded wording, and “quick surveys” that were never tested. Psychometrics is how this project claims to do better. A latent construct is something you cannot point a probe at, such as culture or the quality of failure notification, measured by several items that each catch a facet. If the items hang together statistically, you may treat them as one measure. Westrum’s culture is the running example: items about seeking information, not punishing messengers, sharing responsibility, rewarding collaboration, treating failure as inquiry, and welcoming new ideas. The capability the quick reference places in this chapter, rather than in the management chapter, is proactive notification. Items that say failures are discovered from customer calls or a network operations center measure a different construct from items that say alerts come from logs, thresholds, and rate-of-change warnings. The second construct, proactive failure notification, predicted software delivery performance. The mix-up is one survey question with a construct, or customer-reported outages with proactive detection. The consequence of a single vague item is a number people interpret differently, which is not a measure you can use to decide anything.
+
+### Ch 14 — Why Use a Survey
+
+Once the items are trustworthy, why not read the answer off the toolchain? System data is attractive and incomplete. Collecting it across a heterogeneous industry is slow, and teams name the same idea differently, so two “lead time” fields may not be the same interval. A system only records what it was instrumented to see. The slow-box story in this chapter is the illustration: every layer inside the machine looked fine, and the failures were at an interface the logs did not include, visible first in human reports. Surveys also reach perceptions and practices that no daemon observes, such as whether messengers are punished. Bad actors exist in both kinds of data. A few coordinated liars matter less in a pool of more than twenty thousand responses than a single gamed production metric that the business watches. Coercing a positive answer, the joke that beatings continue until morale improves, destroys the result. The mix-up is precision with coverage. Millisecond logs of the wrong boundary are a precise miss. The consequence of refusing surveys is a study that can only describe firms whose tools already match, which is not the population the questions are about.
+
+### Ch 15 — The Data for the Project
+
+The design is four years of cross-sectional surveys, from 2014 onward, aimed at people who would read something with the word DevOps in it. Cross-sectional means each year’s answers are a snapshot. The same individuals are not linked over time, so this is not a longitudinal panel, More than 23,000 responses came from more than 2,000 organizations, startups through large enterprises, regulated industries included, greenfield and legacy both. The sample is a snowball, not a probability sample. There is no roster of “everyone who builds software” from which each person has an equal chance, and the respondents are people already near this conversation, plus readers recruited through the authors’ networks. That biases who shows up. The book’s defense is repetition across years, variety of industries, and the prior evidence for measures like Westrum’s. The mix-up is a large sample with a representative one. Size reduces some kinds of noise and does not by itself correct a sample that never saw the teams outside this orbit. The consequence is over-generalizing a finding to a population that was never invited, or discarding the pattern because the sample is imperfect and keeping only anecdotes instead.
+
+### Ch 16 — High-Performance Leadership and Management
+
+Steve Bell and Karen Whitley Bell take the leadership result out of the regression tables and into a management system, using ING Netherlands as the extended visit. The claim is that technology organizations have improved delivery and platforms and still lack a way to lead and manage. The Lean objectives they carry are customer value, a system that keeps improving, and developing people, which matters more when automation is eating the current job. At ING the visible mechanisms are an Obeya where strategy and current condition are on the walls, small squads, a product owner, and a rhythm of stand-ups and catchball so goals move down and problems move up. Strategy deployment and a leadership cadence connect daily work to enterprise purpose. The authors are explicit that adopting DevOps and removing a silo are necessary and not sufficient. The mix-up is this chapter with another statistical finding. It is an experiential account by guest authors, anchored to the earlier results, not a twenty-fifth capability with a new coefficient. The consequence of copying the squad diagram without the management rhythm is a reorganization that looks like ING and still cannot see whether today’s work serves the goal.
+
+## How to use the four keys and the twenty-four capabilities
+
+The four delivery measures are defined in chapter 2. Use all four to describe a team. When you repeat a claim that “software delivery performance predicts” something, the book’s construct is lead time, deployment frequency, and time to restore, with change-fail rate alongside it rather than inside it. The capabilities stay in the chapters above: continuous delivery in chapter 4, architecture in chapter 5, infosec in chapter 6, lean management in chapter 7, product and process in chapter 8, culture split across chapters 3, 5, and 10, transformational leadership in chapter 11, and proactive notification in chapter 13 where the construct is built.

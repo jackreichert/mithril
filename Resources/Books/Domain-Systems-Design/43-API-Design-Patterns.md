@@ -8,52 +8,150 @@ focus: Resource-oriented APIs, naming, pagination, errors, versioning, partial u
 
 # API Design Patterns — JJ Geewax (2021)
 
-A practical catalog for **published API** design — primarily HTTP/JSON and resource-oriented style (Google AIP lineage). Bridges Hyrum's Law (every observable becomes contract) with day-to-day choices: naming, pagination, error models, versioning, and compatibility. Feeds **mithril-architecture** (public contract stability) and **mithril-distributed** / **mithril-delivery** (expand-contract evolution).
+Local copy: none. This note is from public chapter guides, not a local book.
 
-## Core patterns (high-signal for review)
+A published API is a contract other people's code will keep calling after you wish you had named it differently. The book collects resource-oriented patterns, mostly in the style of a predictable HTTP and JSON surface, and it asks each pattern to state why it exists, how to implement it, and what it costs. The running example in the early chapters is Twapi, a small Twitter-like API, used to show listing and export rather than to teach a product. Resource orientation is a fit for a lot of CRUD-shaped domains. It is not a law for a pure event stream.
 
-### Resource orientation
-- Nouns for resources, standard verbs (list/get/create/update/delete) over bespoke RPC sprawl when the domain is CRUD-shaped.
-- Predictable URLs and consistent field naming reduce client bugs more than clever endpoints.
+## Part 1 — Introduction
 
-### Pagination
-- Prefer **cursor / keyset** pagination over raw OFFSET for large collections (aligns with *SQL Performance Explained*).
-- Stable sort order required; document empty-page vs end-of-collection behavior.
+### Ch 1 — Introduction to APIs
 
-### Errors
-- Structured error model (code, message, details) — machine-readable codes for clients, human message for operators.
-- Don't overload HTTP 200 with error payloads; don't leak stack traces or internal IDs to untrusted clients (Theme 12).
+A web API is the interface another program uses when it cannot share your database or your function calls. That distance is why the design matters more than it does for an internal helper: callers you have never met will bind to names, status codes, and accidental behavior, and Hyrum's observation applies in full. Anything they can observe becomes part of the contract, including the quirks you meant as temporary. Resource-oriented APIs make the nouns the stable part and keep the verbs few, instead of inventing a new RPC for each screen. A good one is operational, so clients can actually build against it; expressive, so the domain is sayable; simple, so the common case is not a puzzle; and predictable, so the next resource behaves like the last. Students treat predictability as boredom and add a clever endpoint per feature. The mix-up is between an API that is interesting to design and an API that is cheap to call correctly. The consequence of the clever surface is a client bug for every new resource, because nothing learned on the previous one transferred.
 
-### Versioning & compatibility
-- Prefer **additive** change: new optional fields, new endpoints.
-- Breaking changes need deprecation windows, dual-run, or explicit major versions — same expand-contract spirit as schema migrations (Theme 14).
-- **Tolerant readers** (ignore unknown fields) make evolution safer.
+### Ch 2 — Introduction to API design patterns
 
-### Partial updates & idempotency
-- PATCH / field masks vs full PUT — document which fields are replace vs merge.
-- Unsafe methods that clients retry need **idempotency keys** (Theme 15).
+A pattern here is a named, reusable answer to a recurring API problem, not a class diagram from a desktop GUI book. The anatomy the rest of the book repeats is the point of this chapter: a name and a one-line synopsis, the motivation that makes the problem real, an overview of the shape, an implementation, and the trade-off you accept by using it. Skipping the trade-off turns the catalog into a checklist that every API must implement. The Twapi case shows the difference between a resource you list and a bulk export you cannot pretend is just another list call. Students memorize pattern names and apply them where the motivation does not hold, or they refuse patterns and redesign pagination on every service. The mix-up is between a pattern as a mandatory framework and a pattern as a remembered cost-benefit. The consequence of unnamed decisions is that two teams in the same company solve retries differently, and clients write a special case per service. Use the anatomy as the review question: what problem, what shape, what cost.
 
-### Long-running operations
-- Don't block HTTP for multi-minute work; return operation resource + poll/wait pattern.
+## Part 2 — Design principles
 
-## What to encode in review
+### Ch 3 — Naming
 
-- New public endpoints: consistent naming, pagination strategy, error shape, auth boundary.
-- Diffs that rename/remove fields on a published API without deprecation → contract break (Hyrum).
-- OFFSET pagination on unbounded tables → performance finding (Theme 18) + API design finding.
-- Missing idempotency on client-retried POSTs → distributed/reliability finding.
-- Error responses that expose internals → security finding.
+Callers type names more often than they read your design doc. A good name is expressive enough to say which thing it is, simple enough to say aloud, and predictable enough that the next resource uses the same grammar. Language, grammar, and syntax are separate choices: which human language, whether you use plurals for collections, and whether you spell in camel case or snake case. Context changes meaning. A field called `name` on a user and on a file is not the same decision. Data types and units belong in the name or in a type the caller cannot miss, because a bare integer does not say whether it is seconds or milliseconds. The chapter's warning case is what bad names do to an API that was otherwise functional. Students treat naming as polish after the routes work. The mix-up is between a name the author understands in a meeting and a name a new client engineer can guess. The consequence of an inconsistent grammar is a client that pluralizes the wrong word and a review that cannot tell a new resource from a typo.
 
-## Honest caveats
+### Ch 4 — Resource scope and hierarchy
 
-- Resource-oriented style is not mandatory for every internal RPC; don't force AIP onto a pure event/message API.
-- GraphQL / gRPC have parallel patterns (schema evolution, field presence); principles transfer, syntax does not.
-- Complements, does not replace, authn/z design (Theme 12) or domain modeling (Theme 06).
+Resource layout is the set of relationships you force every caller to learn. Some things are references, some are inlined documents, and some are true children whose lifetime and permission follow a parent. An entity-relationship sketch is how you notice you are about to encode a many-to-many as a nested URL. Ask whether a relationship is required at all before you put it in the path. Inlining everything saves a round trip and freezes a copy that will go stale. A reference stays correct and costs a second get. Hierarchy belongs where the parent truly owns the child. The anti-patterns are a resource for every adjective, paths so deep the URL is a sentence, and inlining the whole graph on every response. Students model the database tables as the URL tree. The mix-up is between storage shape and the relationship the client is allowed to depend on. The consequence of a deep, table-shaped hierarchy is a breaking change every time you move a row, and authorization bugs at levels nobody remembers to check.
 
-## Cross-refs
+### Ch 5 — Data types and defaults
 
-- Theme [Architecture](../../Themes/systems-design/architecture-boundaries-and-resilience.md) (boundaries)
-- Theme [Delivery](../../Themes/systems-design/delivery.md) (expand-contract)
-- Theme [Distributed](../../Themes/systems-design/distributed-systems.md) (idempotency, partial failure)
-- Theme [Performance](../../Themes/systems-design/performance-and-operability.md) (pagination cost)
-- Architecture skill: Hyrum's Law section; distributed skill: API backward compatibility
+Every field has a type, a range, and a story for "the client did not send it." Missing is not the same as null. Missing means the field was omitted. Null means the client sent an explicit empty. Mixing them makes partial update and defaulting impossible to explain. Booleans need a real pair of states, not a null that means "unknown" hiding in a true or false field. Numbers need bounds and a serialization that does not surprise a language whose integer size differs from yours. Strings need length bounds. Enumerations need a plan for a value this client has never heard of. Lists need to say whether updates replace the whole list or append, because a list is often not atomic in the way a caller assumes. Maps need bounds so a client cannot invent an unbounded key space you did not index. Students pick types to match today's database column. The mix-up is between a convenient store type and a contract type other languages can round-trip. The consequence of an unbounded string or a null-that-means-default is a client that cannot tell "set this to empty" from "leave this alone."
+
+## Part 3 — Fundamentals
+
+### Ch 6 — Resource identification
+
+An identifier is how every other pattern points at a thing. A good one is easy to use, unique in a scope you stated, permanent, cheap to generate, and hard to guess when guessing would be an authorization bypass. It should be readable enough to pass through a ticket, and dense enough that people do not bolt on a second id. The format is a choice of type, character set, checksums so a transposed character fails closed, and sometimes a resource-type prefix so a user id cannot be pasted where a message id belongs. Uniqueness might be global or only under a parent. Generation and size affect indexes. Tombstoning matters so you do not reissue an id whose old permissions or logs are still around. UUIDs solve uniqueness and are opaque, and they are not automatically unguessable in every version, nor are they a checksum. Students use a sequential integer because it is easy to debug. The mix-up is between an identifier that is convenient in a debugger and one that is safe to put in a URL. The consequence of guessable ids is an insecure direct object reference that your authz will miss exactly once.
+
+### Ch 7 — Standard methods
+
+If every resource invents its own verbs, clients cannot learn the API. The standard set is small: get one, list a collection, create, update, delete, and sometimes replace. The design work is deciding which of those a resource actually supports, and which are idempotent. Get and list should not have side effects. Create allocates an identity. Update changes fields of an existing one. Replace swaps the whole representation. Delete removes. A client that retries a non-idempotent create is a different problem than a client that retries a get, which is why later chapters separate deduplication from retry timing. Errors on these methods should be structured enough that a machine can branch and a human can read a message, without a stack trace or an internal key in the payload. Students add a custom verb for a create that is only slightly special. The mix-up is between a standard method the client already handles and a new method that needs a new client code path. The consequence is a surface area that looks like RPC with URLs, and no shared retry or pagination behavior.
+
+### Ch 8 — Partial updates and retrievals
+
+Clients rarely want every field, and they rarely want to send every field back to change one of them. A field mask says which fields a get should return and which fields an update is allowed to change. That is a different operation from replacing the resource. Transport still has to carry the mask unambiguously. Nested objects and maps make "which field" a path, not a single name. Repeated fields are a trap: a mask does not tell you whether the new list replaces, appends, or merges, so the API has to pick one and document it. Defaults interact badly with partial update if an omitted field is written back as the zero value. Implicit masks, where you guess the mask from which fields were present, hide that bug. Invalid field names in a mask should fail, not silently ignore a typo that leaves the client thinking it wrote. Students use PUT for a form that edited one column. The mix-up is between replace and patch. The consequence of a replace-shaped update is a lost update on every field the client did not know existed.
+
+### Ch 9 — Custom methods
+
+Some transitions are not a field change. "Send," "cancel," and "archive" are behaviors with preconditions, and forcing them into an update of a status enum hides the side effect inside a generic write. A custom method is justified when no standard method can express the action without lying. The implementation still has to say whether it has side effects, whether it targets one resource or a collection, and whether it is stateless. Stateless custom methods are easier to retry and easier to explain. A custom method that secretly creates three resources and emails a person is a workflow wearing a verb. Students either ban custom methods and overload update, or they make every button its own method until the standard methods are unused. The mix-up is between a domain transition and a new CRUD resource. The consequence of the wrong choice is either hidden side effects on update, which break retry assumptions, or a verb catalog no client can predict. Keep the standard methods for state you can read back, and use a custom method when the action is the point.
+
+### Ch 10 — Long-running operations
+
+An HTTP request is a bad place to hide a ten-minute job. The client will time out, retry, and start a second job. A long-running operation is a resource that represents the work. The client creates it and then gets it until the operation reaches a terminal state. Hierarchy matters: the operation should live somewhere the caller is allowed to see, often under the parent it affects. Resolution is how success returns the real result, and the error of the operation must not be confused with the error of "I could not fetch the operation resource." Progress, cancel, pause, and resume are optional behaviors with their own abuse cases. Listing operations is how an operator finds the stuck one. Persistence is the trade-off: if the process restarts and the operation was only in memory, the client polls a ghost. Students poll a boolean on the original resource and lose the failure reason. The mix-up is between the request that started the work and the work itself. The consequence is a client that cannot tell "still running" from "failed an hour ago," and a retry that doubles the side effect.
+
+### Ch 11 — Rerunnable jobs
+
+Some work is not a single operation on one resource. It is a job definition you want to run again later, with each execution recorded separately. A job resource holds the configuration. A custom run method starts an execution. A job execution resource holds one attempt: when it ran, whether it worked, and what it produced. That split is the whole pattern. If you only keep the job, the second run overwrites the evidence of the first. If you only keep executions, nobody can say what will happen on the next run. Students model this as a long-running operation with a loop counter. The mix-up is between one unit of work and a template that produces many units. The consequence of collapsing them is that a schedule and a history cannot evolve separately, so changing the job's parameters rewrites the audit of last night's run. Keep the definition stable and addressable, and let each execution be its own resource with its own lifetime.
+
+## Part 4 — Resource relationships
+
+### Ch 12 — Singleton sub-resources
+
+Sometimes a parent has exactly one related thing: one settings object, one billing profile, not a collection of them. Modeling that as a list of length one invites clients to create a second and forces you to define which one wins. A singleton sub-resource has a stable URL and no create-in-a-collection step. Standard methods still apply, often get and update, sometimes a reset that returns it to defaults. The hierarchy should make the lifetime obvious: delete the parent, and the singleton's story is part of that delete. The trade-off is atomicity. A separate resource can be read and written on its own, which is what you want for a large settings document, and it can also drift from the parent if your write path is not transactional. Students use a singleton because a table has one row today. The mix-up is between "we happen to have one" and "the domain forbids two." The consequence of a fake singleton is a migration when the second one appears, and every client hard-coded the single URL.
+
+### Ch 13 — Cross references
+
+A reference stores the identity of another resource instead of copying its body. The field name should say that it is a reference, not the thing itself. The integrity question is what happens when the target is deleted, renamed, or never existed. You either reject the write, allow a dangling id and define how reads behave, or cascade. Value versus reference is the same choice as copying a snapshot versus pointing at the live object. A snapshot stays stable for the caller and goes stale. A reference stays live and can break. Students embed the whole target to save the client a round trip and then call the embedded copy authoritative. The mix-up is between a convenience copy and the resource that owns the data. The consequence is two writers updating two copies, or a client that displays a name the user has already changed. Pick one owner, point at its id, and document the dangling case.
+
+### Ch 14 — Association resources
+
+A many-to-many relationship with its own data is a resource, not a pair of arrays buried in both sides. An association resource names the link, carries metadata that belongs to the link rather than to either end, and uses standard methods so clients can list and delete links without inventing verbs. Uniqueness has to be defined or clients will create two associations for the same pair. Some fields are read-only because the server, not the client, owns the relationship's identity. Alias methods can offer a shorter way to add a link if the full resource is clumsy, and they must not become a second source of truth. Referential integrity still applies to both ends. Students store an array of ids on each side and update them by hand. The mix-up is between a field and a relationship that has a life of its own. The consequence of the array is a partial update that adds a member on one side and not the other, and no place to put the role or the timestamp of the link.
+
+### Ch 15 — Add and remove custom methods
+
+Sometimes you do not want a full association resource. You want "add this existing member" and "remove it" on a parent, because the relationship has no metadata and both directions are not equally real. Add and remove custom methods express that smaller contract. Listing the associated resources still has to be possible, or the client cannot see what add did. Data integrity is the hard part: add of an id that does not exist, add that races a delete, and remove that should be idempotent so a retry does not look like a failure. The trade-off is a nonreciprocal relationship. The other resource might not point back, which is fine if you meant that, and a bug if clients assume symmetry. There is also no natural place for relationship metadata later. Students start here and then bolt metadata onto the parent. The mix-up is between a simple membership and an association you already know will grow fields. The consequence of the bolt-on is a second redesign, this time with clients already calling add and remove.
+
+### Ch 16 — Polymorphism
+
+One interface sometimes has to return or accept several concrete kinds of resource that share a shape and differ in the rest. Polymorphism lets a client treat the common part uniformly and then branch on a type discriminator. The structure question is where the shared fields live and where the type-specific fields live. The behavior question is which standard methods apply to every variant and which only make sense for one. Polymorphic methods, where the verb itself changes meaning by type, are a worse idea than polymorphic resources, because the client can no longer know what "update" does from the method alone. Students use polymorphism for a single optional field. The mix-up is between one type with a sparse field and several types that are different contracts. The consequence of a premature hierarchy is a client that must handle variants you do not have yet. The consequence of refusing a discriminator when you already have several types is a heap of optional fields and no safe way to know which set applies.
+
+### Ch 17 — Copy and move
+
+Copy and move look like create and delete until children, references, and permissions enter. A copy needs a new identity. A move keeps an identity or deliberately changes it, and callers must be told which. Child resources have to be copied, moved, or explicitly left behind. Related resources and external data, blobs in another system, may be too large or too shared to duplicate silently. Inherited metadata such as a parent ACL may or may not travel with the resource. Atomicity decides whether a failed copy leaves half the children. Students implement move as "export, then delete" in the client. The mix-up is between a server-side relocation, which can be one authorized operation, and a client-side reconstruction, which doubles traffic and races. The consequence of the client-side move is a partial failure: the new parent has a copy, the old parent still has the original, and nobody knows which id is live. If the operation cannot be atomic, return a long-running operation rather than a pretend success.
+
+## Part 5 — Collective operations
+
+### Ch 18 — Batch operations
+
+One HTTP call per id is correct and painfully slow when a UI must fetch or delete hundreds. A batch method applies the same standard operation to many resources and returns per-item results. Atomicity is the decision clients get wrong: all-or-nothing is easier to explain and worse when one bad id should not block ninety-nine good ones. Partial success needs a result entry per input, aligned by a stated order, not by a hope that the client will zip arrays correctly. Common fields, such as one parent, should not be repeated in every entry if the API can state them once. Operating across parents is a different authorization problem than operating inside one collection. Batch get, delete, create, and update do not have the same idempotency, so a batch create without a request id will duplicate on retry. Students loop in the client and call it good enough, or they make the batch silently all-or-nothing without saying so. The mix-up is between a transport optimization and a new transaction model. The consequence is a retry that creates a second copy of the whole batch.
+
+### Ch 19 — Criteria-based deletion
+
+Deleting by a list of ids requires the client to learn every id first. Deleting by a filter deletes what matches, which is what operators actually mean by "remove last year's drafts." It is also how you destroy a production collection with a too-wide filter. The safe shape is a filter the same way listing already filters, a default that validates and does not delete, a count of what would go, and a sample of the matches so a human can see the surprise. Consistency matters: the set you previewed and the set you delete a second later may differ if writers are active. Students ship a `deleteWhere` that executes immediately because the admin tool is in a hurry. The mix-up is between a preview and the destructive call. The consequence of an eager criteria delete is an incident whose only undo is a backup. Require an explicit execute after the dry run, and return enough of the match set that the caller can notice the filter was wrong.
+
+### Ch 20 — Anonymous writes
+
+Some inflows are not "create a resource the client will get back and edit." They are writes into a log, a queue, or a stream, where the server accepts bytes or entries and the client does not receive a durable resource URL as the point of the call. Forcing that into standard create invents ids nobody will read and implies get, update, and delete that you will not support. An anonymous write states the smaller contract. Consistency is the part that still has to be honest: does the acknowledgement mean the entry is durable, visible to readers, or only accepted into a buffer? Students model every POST as a resource create because the framework did. The mix-up is between accepting data and minting an addressable object. The consequence of fake resources is a storage system full of rows the API promised to support and the product never intended to read back. If the client must later refer to what it wrote, it was not an anonymous write. Give it an id.
+
+### Ch 21 — Pagination
+
+List endpoints that return "everything" work in the demo and fall over on the tenant that has a million rows. A page size caps a response. A page token is an opaque cursor the server minted, which the client sends back to get the next page and must not parse. Total count is optional and often a lie once the collection is large or live, so if you return it, say whether it is exact. Paging inside one resource, a huge repeated field, is a different problem from paging a collection. Bi-directional paging and arbitrary windows are trade-offs: they are convenient and they freeze you into offsets. Offset and limit are the anti-pattern on a changing collection. Rows inserted or deleted above the offset shift the window, the database still walks the skipped rows, and a client cannot safely resume. Students expose offset because it matches the SQL they already wrote. The mix-up is between a page number a human wants and a cursor a client can resume. The consequence of offsets on an unbounded table is skipped rows, duplicated rows, and a query cost that grows with the page index.
+
+### Ch 22 — Filtering
+
+Pagination without filtering forces the client to download the collection and throw most of it away. A filter belongs on the list method, with a structure you can validate and a syntax whose behavior is specified: which fields are filterable, what a missing field means, how AND and OR combine, and what happens when the value's type is wrong. A filter that is secretly a programming language will be used as one, including as an unexpected denial of service. The trade-off is expressiveness against a syntax you can implement, index, and keep stable. Students accept a query string that the server interpolates, or they add a new RPC for each common filter. The mix-up is between a predicate over documented fields and a general query language you did not mean to support. The consequence of the accidental query language is a compatibility promise you cannot keep, because a client depends on a parse quirk. Document the grammar you actually run, reject what you do not, and make sure the same filter means the same thing on list and on a criteria delete.
+
+### Ch 23 — Importing and exporting
+
+Bulk movement of data in or out of the API is not a loop of standard creates, and it is not a list call with a huge page. Import and export are their own methods, usually long-running, because bytes, conversion, and external storage dominate. The API has to say how it talks to the storage system, how resources become bytes and how bytes become resources, and what consistency a reader sees halfway through. Identifiers collide when an import brings an id that already exists. Related resources may or may not travel in the same blob. Failures need a retry story that does not duplicate the rows that already landed, which is why this pattern depends on the idempotency and operation patterns. Field masks and filters belong here so an export is not secretly "the entire product." Students tell clients to paginate and store the pages. The mix-up is between an interactive list and a bulk transfer with its own failure model. The consequence of the client-side loop is a partial dump with no record of where it stopped, and no server-side permission check on the export as a whole.
+
+## Part 6 — Safety and security
+
+### Ch 24 — Versioning and compatibility
+
+Compatibility is a promise about what existing clients may rely on. Backward compatibility means those clients keep working after you ship. It is not a vibe, and it is not "we incremented a number." Perpetual stability refuses breaks and pays for that with awkward new fields. Agile instability ships breaks often and pays with a client ecosystem that pins versions or leaves. Semantic versioning is one way to label the kind of change, and the label is useless if the policy that says what counts as a break is unwritten. Granularity versus simplicity shows up when every resource is a versioned island. Stability versus new functionality shows up when a clean redesign would break the caller who depends on an accident. Students version the URL on every release because a scheme said to. The mix-up is between a version identifier and a compatibility policy. The consequence of number-only versioning is v2 through v9, all still live, or a "minor" change that removed a field a client needed. Additive optional fields, tolerant readers that ignore unknown fields, and a deprecation window are the usual way to change a published surface without a flag day.
+
+### Ch 25 — Soft deletion
+
+A hard delete cannot be undone by the client who mis-clicked, and it complicates references that still point at the id. Soft deletion marks the resource deleted, hides it from ordinary lists, and keeps it until an expunge or an expiry. Standard methods have to change: get of a deleted id, list that excludes or includes deleted, and create that might revive an id you tombstoned. Undelete brings it back without forcing the client to remember the body. Expunge is the real delete. Expiration is how storage does not grow forever. Referential integrity still needs a rule for neighbors that pointed here. Adding soft delete to an API that did not have it is itself a compatibility change, because clients that expected a missing id will now see a deleted flag. Students set a `deleted` boolean and leave every other method untouched. The mix-up is between a flag in the database and a change to the contract of get, list, and create. The consequence is a "deleted" row that still appears in a list, still authorizes, or still blocks a new resource with the same id.
+
+### Ch 26 — Request deduplication
+
+A network timeout does not tell the client whether the server committed the create. Retrying a non-idempotent method can charge twice, ship twice, or open two accounts. A client-generated request identifier, an idempotency key, lets the server recognize the repeat. The implementation caches the first response and returns that same response for a retry with the same key, for as long as the cache entry lives. Consistency is the bug farm: the cache and the database can disagree if you record the response before the commit or after a crash window you did not define. Collisions happen if the key is too weak or reused across different requests. Expiration has to be long enough for the client's retry budget and short enough that you do not store every body forever. Students dedupe on a hash of the payload only. The mix-up is between "this looks similar" and "this is the same attempt." The consequence of a payload hash is two intentional identical creates that collapse into one, or a retry that changed one field and slips past the cache to double-apply. Key the attempt explicitly.
+
+### Ch 27 — Request validation
+
+Dangerous or expensive operations should be checkable before they commit. A validation request asks "what would this do?" and must not do it. That is harder than it sounds when the real method calls an external system, sends mail, or spends money. Those side effects have to be classified, and the validate path has to skip them while still reporting the failures they would have caused, or it has to say which checks it cannot perform without the side effect. A validate that only checks syntax while the real call fails on a remote constraint teaches clients to ignore validation. Students add a `dryRun` flag on the real method and then forget a branch, so the flag still charges the card. The mix-up is between a parameter on the destructive call and a separate inquiry that cannot reach the side effect. The consequence of the leaky flag is a test suite that "validates" in production. Keep the preview free of the external effect, and return the same structured errors the real method would have returned for the checks you did run.
+
+### Ch 28 — Resource revisions
+
+Some clients need yesterday's resource, not a backup of the whole database. A revision is an addressed past state of one resource. Creating revisions might be explicit, or it might happen on each update. Revision identifiers must not be confused with the resource id. Getting one revision, listing them, and restoring a previous one are different operations. A restore that overwrites history is a different product from a restore that creates a new current revision and keeps the old ones. Deleting revisions is a compliance tool and a foot-gun. Child resources need a rule: a revision of the parent does not automatically snapshot the children unless you say so. Students keep an audit log of free text and call it revisions. The mix-up is between a human narrative of what changed and a restorable representation. The consequence of the narrative-only log is an incident where you know who clicked and you cannot put the resource back. If you offer restore, define whether it is a new write with a new revision id.
+
+### Ch 29 — Request retrial
+
+Some failures are the request's fault. Sending the same body again will fail the same way: a validation error, a permission error, a conflict the client must change. Some failures are the world's fault. A short outage or a rate limit may succeed if the client waits. Retry eligibility is that distinction, and it belongs in the contract, not in each client's guess about which status codes feel temporary. Timing is the other half. Exponential back-off spreads retries so a blip does not become a herd, and jitter stops a fleet from waking on the same millisecond. A server that knows when it can accept work again should be able to say so, typically with a delay, rather than hoping every client invented the same schedule. Students retry every error, or they retry none and surface a single blip as a hard failure. The mix-up is between a transient failure and a deterministic rejection. The consequence of blind retries is a stampede on the recovering dependency, or a duplicated side effect on a method that was not safe to send twice. Retry only what is eligible, back off, and combine this chapter with deduplication when the method is not idempotent.
+
+### Ch 30 — Request authentication
+
+Authentication here is not "which user, according to a session cookie" alone. It is how the server decides a request is authentic: origin, integrity, and nonrepudiation. Origin is evidence of who sent it. Integrity is evidence it was not altered after signing. Nonrepudiation is evidence the sender cannot later pretend they did not send that body. The implementation pieces are credential generation, registration and exchange, signatures over a canonical form of the request, a fingerprint that defines which bytes are covered, and a place to put the signature where intermediaries do not strip it. Authenticating then means checking the signature against the credential you registered, and rejecting a mismatch rather than falling through to an anonymous path. Students put a bearer token in a header and assume the body is therefore trustworthy. The mix-up is between "we know the caller" and "this exact body came from that caller." The consequence of signing only the URL is a forwarded request whose body was swapped. Define the canonical bytes, include the parts that must not change, and treat a failed check as a failed request, not as a soft warning.
+
+## Why it belongs in Mithril
+
+- **Contracts:** names, standard methods, and additive compatibility are what keep a published surface from becoming a private dialect.
+- **Reliability:** page tokens, idempotency keys, retry eligibility, and long-running operations are the shapes that survive a timeout.
+- **Limits:** resource orientation is a tool for resource-shaped APIs. An event or streaming interface can reuse the safety patterns without pretending to be a row of CRUD.
+
+## Sources read
+
+- https://www.manning.com/books/api-design-patterns
+- https://livebook.manning.com/learn/api-design-patterns
+- https://www.amazon.com/API-Design-Patterns-JJ-Geewax/dp/161729585X
